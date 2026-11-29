@@ -68,3 +68,18 @@ def test_two_real_versions_are_addressed_by_native_commit_and_basis_survives(tmp
     recover(tmp_path,values.__getitem__)
     result=qualified((tmp_path/'receipt.json').read_bytes(), (tmp_path/'review-queue.jsonl').read_bytes(),42,1)
     assert len(result)==1 and next(iter(result.values()))['observation_basis']=='PUBLISHER_VERSION_REPLAY'
+
+
+def test_real_http_member_locator_is_metadata_and_review_uses_the_https_directory():
+    from spine.issuer_directories import GPA_MEMBERS
+    archive = json.loads(Path('reports/agency-directories-2026-11-29.json').read_bytes())
+    source = next(r.copy() for r in archive['sources'] if r['source']==GPA_MEMBERS)
+    site = next(row for row in source['directory_entries'] if row['directory_url'].startswith('http://'))
+    source.update(status='CANDIDATES', candidates=1)
+    receipt={'schema':'csoai.official-catalogue-observation/1','legal_applicability':'UNASSESSED','sources':[source],'candidates':1}
+    event={'source':GPA_MEMBERS,'identifier':site['identifier'],'url':site['directory_url'],'event':'ENTRY_ADDED_TO_INDEX','previous_digest':None,'digest':digest(encode(site))}
+    queue=qualified(encode(receipt),encode_rows([event]),1,1); row=next(iter(queue.values()))
+    assert row['publisher_listed_url']==site['directory_url'] and row['url']==SOURCES[GPA_MEMBERS][1]
+    assert row['request_id']==digest(encode([row[k] for k in ('source','identifier','event','previous_digest','digest','url')]))
+    source['source']='ca-justice-xml'; source['url']=SOURCES['ca-justice-xml'][1]; event['source']='ca-justice-xml'
+    with pytest.raises(ValueError): qualified(encode(receipt),encode_rows([event]),1,1)
