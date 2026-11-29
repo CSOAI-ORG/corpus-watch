@@ -12,8 +12,12 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 
+from . import issuer_directories
+
+
 # full = enumerated publisher collection, window = bounded publisher feed/page.
 SOURCES = {
+    **issuer_directories.SOURCES,
     'ca-justice-xml': ('full', 'https://api.github.com/repos/justicecanada/laws-lois-xml/git/trees/main?recursive=1'),
     'de-federal-xml': ('full', 'https://www.gesetze-im-internet.de/gii-toc.xml'),
     'jp-egov-lawlist': ('full', 'https://laws.e-gov.go.jp/api/1/lawlists/1'),
@@ -48,7 +52,10 @@ class ActLinks(HTMLParser):
 
 
 def rows(source, data):
-    if source == 'ca-justice-xml':
+    if source in issuer_directories.SOURCES:
+        for entry in issuer_directories.entries(source, data):
+            yield entry['identifier'], entry['directory_url'], entry
+    elif source == 'ca-justice-xml':
         body = json.loads(data)
         if body.get('truncated') is not False:
             raise ValueError('incomplete publisher tree')
@@ -168,6 +175,10 @@ def observe(source, previous, getter=fetch):
     try:
         data = getter(url)
         current = parse(source, data)
+        if source in issuer_directories.SOURCES:
+            receipt['observation_kind'] = 'INSTITUTIONAL_DIRECTORY'
+            receipt['mandate_and_current_law'] = 'UNASSESSED'
+            receipt['directory_entries'] = list(issuer_directories.entries(source, data))
         receipt['publisher_clock'] = publisher_clock(source, data)
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
         receipt.update(checked_at=dt.datetime.now(dt.timezone.utc).isoformat(), status='UNCHECKABLE', error=f'{type(exc).__name__}: {exc}'[:240])
