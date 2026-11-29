@@ -16,14 +16,21 @@ on:
         description: Optional configured publisher ID
         type: string
         required: false
+      replay_canada_previous_revision:
+        description: Compare one real previous Justice Canada publisher version without changing the live index baseline
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   observe:
+    outputs:
+      packet: ${{ steps.packet.outcome }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
       PROFILE: ${{ (inputs.profile == 'full' || github.event.client_payload.profile == 'full' || github.event.schedule == '7 3 * * *') && 'full' || 'window' }}
+      REPLAY_CANADA: ${{ github.event_name == 'workflow_dispatch' && inputs.replay_canada_previous_revision }}
       SOURCE: ${{ inputs.source || github.event.client_payload.source || '' }}
     concurrency:
       group: catalogue-${{ (inputs.profile == 'full' || github.event.client_payload.profile == 'full' || github.event.schedule == '7 3 * * *') && 'full' || 'window' }}
@@ -48,9 +55,19 @@ jobs:
           extra=()
           if [ -n "$SOURCE" ]; then extra=(--source "$SOURCE"); fi
           if [ "$GITHUB_EVENT_NAME" = repository_dispatch ] && [ -z "$SOURCE" ]; then exit 1; fi
-          python3 -m spine.discovery --profile "$PROFILE" --state "$state" --output receipts "${extra[@]}" || result=$?
-          test -f "$state" && test -f receipts/receipt.json
-          if [ "$(sha256sum "$state")" != "$before" ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+          if [ "$REPLAY_CANADA" = true ]; then
+            test "$PROFILE" = full && test "$SOURCE" = ca-justice-xml
+            python3 -m spine.canada_revision_replay --out receipts
+          else
+            python3 -m spine.discovery --profile "$PROFILE" --state "$state" --output receipts "${extra[@]}" || result=$?
+            test -f "$state"
+            if [ "$(sha256sum "$state")" != "$before" ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+          fi
+          test -f receipts/receipt.json
+          if [ -s receipts/review-queue.jsonl ]; then
+            jq -n --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" --arg sha "$GITHUB_SHA" '{run_id:$run,attempt:$attempt,sha:$sha}' > receipts/delivery.json
+            echo 'candidates=true' >> "$GITHUB_OUTPUT"
+          fi
           exit "$result"
       - name: Reconcile registered jurisdictions with the UN M49 country and area table
         if: ${{ !cancelled() && env.PROFILE == 'full' && env.SOURCE == '' }}
@@ -64,9 +81,34 @@ jobs:
           path: receipts/
           retention-days: 7
           if-no-files-found: error
+      - name: Deliver candidate packet to the provision-spine intake
+        id: packet
+        if: ${{ !cancelled() && steps.poll.outputs.candidates == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-catalogue-candidates-v1
+          path: |
+            receipts/delivery.json
+            receipts/receipt.json
+            receipts/review-queue.jsonl
+          retention-days: 90
+          if-no-files-found: error
       - name: Persist observed index only after its receipt is retained
-        if: ${{ !cancelled() && steps.poll.outputs.changed == 'true' && steps.receipts.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.poll.outputs.changed == 'true' && steps.receipts.outcome == 'success' && (steps.poll.outputs.candidates != 'true' || steps.packet.outcome == 'success') }}
         uses: actions/cache/save@v4
         with:
           path: .catalogue-state/
           key: official-index-v1-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  request-delivery:
+    needs: observe
+    if: ${{ !cancelled() && needs.observe.outputs.packet == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Request bounded review-queue delivery after the packet was retained
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run provision-spine.yml --repo "$GITHUB_REPOSITORY" --ref main -f discovery_delivery_only=true
