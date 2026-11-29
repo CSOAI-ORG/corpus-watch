@@ -567,6 +567,47 @@ class BOE(Adapter):
     note = "BOE open-data API legislacion-consolidada/texto (current consolidated text)"
 
 
+class RiigiTeataja(Adapter):
+    name = "ee_riigi_teataja"
+    latest_version = "resolved by official current-date search, exact IKS consolidation group and XML validity period"
+    note = "Estonian Personal Data Protection Act; provision identifiers checked against the native XML"
+
+    def matches(self, url):
+        from . import estonia
+        return url == estonia.URI
+
+    def fetch(self, url, ctx):
+        import datetime as dt
+        from zoneinfo import ZoneInfo
+        import xml.etree.ElementTree as ET
+        from . import estonia as EE
+        day = dt.datetime.now(ZoneInfo("Europe/Tallinn")).date()
+        search, final = http_get(EE.query(day), "application/json")
+        if urllib.parse.urlsplit(final).hostname != "www.riigiteataja.ee":
+            raise Unreachable("current edition lookup redirected away from State Gazette")
+        version = EE.edition(search, day)
+        target = EE.xml_url(version)
+        body, final = http_get(target, "application/xml, application/octet-stream")
+        if final != target:
+            raise Unreachable("edition XML redirected away from resolved State Gazette URL")
+        EE.validate(ET.fromstring(body), version, day)
+        return {"bytes": body, "sha256": hashlib.sha256(body).hexdigest(), "resolved_url": target,
+                "final_url": final, "format": "markup", "version_current": version}
+
+    def text(self, fetched):
+        return fetched["bytes"].decode("utf-8")
+
+    @staticmethod
+    def measure(rows, raw):
+        from .estonia import compare
+        return compare(rows, raw)
+
+    @staticmethod
+    def insertion_lister(raw):
+        from .estonia import sections
+        return sections(raw)
+
+
 class PinnedDocument(Adapter):
     name = "pinned_document"
     hosts = ()
@@ -587,7 +628,7 @@ class IdentifierOnly(Adapter):
 
 ADAPTERS: list[Adapter] = [Cellar(), LegislationGovUK(), ECFR(), FederalRegister(), GovInfo(), EGovJP(), LawGoKR(),
                            LegislationAU(), LawMojTW(), FlkNPC(), GovCN(), JusticeCA(), UtahLegislature(), LegInfoBulk(), ICO(), Normattiva(), IMPO(), BOE(),
-                           USStatePinned(), BCNChile(), PinnedDocument()]
+                           USStatePinned(), BCNChile(), RiigiTeataja(), PinnedDocument()]
 IDS = IdentifierOnly()
 BY_NAME = {a.name: a for a in ADAPTERS + [IDS]}
 

@@ -9,6 +9,7 @@ import re
 
 from .discovery import digest, encode, fetch
 from .inputs import load
+from . import legal_guides
 
 SOURCE = 'https://unstats.un.org/unsd/methodology/m49/overview/'
 HEADERS = ('Region Name', 'Country or Area', 'M49 Code', 'ISO-alpha2 Code')
@@ -100,6 +101,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--inputs', type=Path, default=Path('data/inputs'))
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--catalogue-receipt', type=Path)
     args = ap.parse_args()
     data = fetch(SOURCE)
     observed = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -112,6 +114,19 @@ def main():
               'input_files_sha256': input_hashes, 'instrument_count': len(rows), 'registry_conflicts': inputs['registry_conflicts'],
               'interpretation': 'Country and area codes where the registry directly lists an instrument. Regional instruments, territorial extension, case applicability and live regulatory coverage require separate evidence.',
               **coverage(area, rows)}
+    if args.catalogue_receipt:
+        receipt = json.loads(args.catalogue_receipt.read_bytes())
+        loc = next((r for r in receipt["sources"] if r["source"] == legal_guides.ID), {})
+        matched = legal_guides.locate(loc.get("directory_entries", []), area)
+        missing = [r for r in result["geographic_gaps"] if not r["registered_instruments"]]
+        for row in missing:
+            if row["code"] in matched:
+                row["legal_research_guide_url"] = matched[row["code"]]
+        result["legal_guide_discovery"] = {"source_url": legal_guides.HOME, "status": loc.get("status", "NOT_OBSERVED"),
+            "response_sha256": loc.get("response_sha256"), "checked_at": loc.get("checked_at"),
+            "published_guides": loc.get("entries"), "matched_m49_areas": len(matched),
+            "missing_registry_areas_with_guide": sum(r["code"] in matched for r in missing),
+            "interpretation": "Research locators. National publisher, promulgation, applicability and legal text require separate evidence."}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(result['counts']))
