@@ -52,6 +52,9 @@ jobs:
           test -f "$state" && test -f receipts/receipt.json
           if [ "$(sha256sum "$state")" != "$before" ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
           exit "$result"
+      - name: Reconcile registered jurisdictions with the UN M49 country and area table
+        if: ${{ !cancelled() && env.PROFILE == 'full' && env.SOURCE == '' }}
+        run: python3 -m spine.geography --out receipts/geographic-coverage.json
       - name: Retain source receipts and review candidates
         id: receipts
         if: always()
