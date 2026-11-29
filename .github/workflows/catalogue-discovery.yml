@@ -1,0 +1,69 @@
+name: Official catalogue discovery
+on:
+  schedule:
+    - cron: '7 3 * * *'
+    - cron: '*/5 * * * *'
+  repository_dispatch:
+    types: [official-catalogue-change]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Publisher collection to read
+        type: choice
+        options: [window, full]
+        default: window
+      source:
+        description: Optional configured publisher ID
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PROFILE: ${{ (inputs.profile == 'full' || github.event.client_payload.profile == 'full' || github.event.schedule == '7 3 * * *') && 'full' || 'window' }}
+      SOURCE: ${{ inputs.source || github.event.client_payload.source || '' }}
+    concurrency:
+      group: catalogue-${{ (inputs.profile == 'full' || github.event.client_payload.profile == 'full' || github.event.schedule == '7 3 * * *') && 'full' || 'window' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore latest observations for this collection
+        id: previous
+        uses: actions/cache/restore@v4
+        with:
+          path: .catalogue-state/
+          key: official-index-v1-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: official-index-v1-${{ env.PROFILE }}-
+      - name: Check official sources and compare their published identifiers
+        id: poll
+        shell: bash
+        run: |
+          set -eu
+          state=.catalogue-state/index.json
+          before=$(test ! -f "$state" || sha256sum "$state")
+          result=0
+          extra=()
+          if [ -n "$SOURCE" ]; then extra=(--source "$SOURCE"); fi
+          if [ "$GITHUB_EVENT_NAME" = repository_dispatch ] && [ -z "$SOURCE" ]; then exit 1; fi
+          python3 -m spine.discovery --profile "$PROFILE" --state "$state" --output receipts "${extra[@]}" || result=$?
+          test -f "$state" && test -f receipts/receipt.json
+          if [ "$(sha256sum "$state")" != "$before" ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+          exit "$result"
+      - name: Retain source receipts and review candidates
+        id: receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-catalogue-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipts/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Persist observed index only after its receipt is retained
+        if: ${{ !cancelled() && steps.poll.outputs.changed == 'true' && steps.receipts.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .catalogue-state/
+          key: official-index-v1-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
