@@ -71,7 +71,7 @@ ALIASES = {
     'guernsey british crown dependency':'GG', 'holy see vatican city':'VA', 'hong kong':'HK',
     'iran':'IR', 'isle of man british crown dependency':'IM', 'jersey british crown dependency':'JE',
     'laos':'LA', 'macau special administrative region of china':'MO', 'micronesia federated states of':'FM',
-    'moldova':'MD', 'netherlands':'NL', 'north korea':'KP', 'republic of the congo':'CG', 'russia':'RU',
+    'moldova':'MD', 'nauru':'NR', 'netherlands':'NL', 'north korea':'KP', 'republic of the congo':'CG', 'russia':'RU',
     'saint helena ascension and tristan da cunha':'SH', 'south korea':'KR', 'syria':'SY', 'tanzania':'TZ',
     'turkey':'TR', 'u s federal':'US', 'united kingdom':'GB', 'venezuela':'VE', 'vietnam':'VN',
 }
