@@ -1,0 +1,691 @@
+{
+  "schema": "csoai.official-catalogue-discovery-readback/1",
+  "scope": "Official publisher index records; article-level legal applicability unassessed.",
+  "live_reads": [
+    {
+      "candidates": 0,
+      "legal_applicability": "UNASSESSED",
+      "schema": "csoai.official-catalogue-observation/1",
+      "scope": "publisher index metadata",
+      "sources": [
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:44:56.736645+00:00",
+          "entries": 5874,
+          "index_sha256": "c97fa1e5dea6f10f45435d56603eb830dc24b28039945fb5680f845fd72f03c6",
+          "response_sha256": "61457022be7bbde5992fee7f2d86dc7071b7794d053371cd16436efa12078b5a",
+          "scope": "full",
+          "source": "ca-justice-xml",
+          "started_at": "2026-11-29T03:44:52.646861+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/trees/main?recursive=1"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:45:01.680346+00:00",
+          "entries": 6151,
+          "index_sha256": "a3c660849c5030ab19cbde9aaec1a2ab18bd391447402133ed188f4cc2ee702c",
+          "response_sha256": "f3846b1a93ab71e0061b91a7d20828066f78c3e61e64eb5aa0ed042b823c4e13",
+          "scope": "full",
+          "source": "de-federal-xml",
+          "started_at": "2026-11-29T03:44:56.745263+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://www.gesetze-im-internet.de/gii-toc.xml"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:45:09.801298+00:00",
+          "entries": 9009,
+          "index_sha256": "de531bdc5ea73aea200c23e5f606681a315398d688f4ecd25eb17c6941360a6a",
+          "response_sha256": "951aca90d61f0c28120bc43af9d4c2e67e49868086761f72ae6b44dc6e8f2c33",
+          "scope": "full",
+          "source": "jp-egov-lawlist",
+          "started_at": "2026-11-29T03:45:01.687173+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://laws.e-gov.go.jp/api/1/lawlists/1"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:45:14.478772+00:00",
+          "entries": 9869,
+          "index_sha256": "7c68a0efbaa9f7ca0047436bf7fc287da9a81e589e2f0264920b3ba39f981e56",
+          "response_sha256": "0fa5ca3116a6a47a8ba0de9706878aae64e1a15c98f0f3e0c826a8a639c6f499",
+          "scope": "full",
+          "source": "intl-rfc-index",
+          "started_at": "2026-11-29T03:45:09.813103+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://www.rfc-editor.org/rfc-index.xml"
+        }
+      ]
+    },
+    {
+      "candidates": 0,
+      "legal_applicability": "UNASSESSED",
+      "schema": "csoai.official-catalogue-observation/1",
+      "scope": "publisher index metadata",
+      "sources": [
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:47:33.744628+00:00",
+          "entries": 219,
+          "index_sha256": "334ab62483fbfb4708dad7720337b0e50492cc0cdfeb881772d511a22f584df5",
+          "publisher_clock": {
+            "kind": "rss_pubDate",
+            "value": "2026-11-28T06:30:01+00:00"
+          },
+          "response_sha256": "410ed88abb3670c5e4104c16e2cf0a1aa75453add02f6ce0529f832058470dce",
+          "scope": "window",
+          "source": "de-promulgations",
+          "started_at": "2026-11-29T03:47:29.667264+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://www.gesetze-im-internet.de/aktuDienst-rss-feed.xml"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:47:37.078766+00:00",
+          "entries": 20,
+          "index_sha256": "2e1815ccd40034bf40761d3287692b59979190e3f5dc9eec4da902c2b7efbfec",
+          "publisher_clock": {
+            "kind": "atom_feed_updated",
+            "value": "2026-11-29T03:39:03.93376Z"
+          },
+          "response_sha256": "6a5a1150fe41ba1ba9351263720d14e4691e13b3f057af9f59180bd05a6be8a5",
+          "scope": "window",
+          "source": "gb-legislation",
+          "started_at": "2026-11-29T03:47:33.745413+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://www.legislation.gov.uk/all/data.feed"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:47:40.134942+00:00",
+          "entries": 30,
+          "index_sha256": "2c3cf04a924cd2479d115980abd6160c931be1c0ff062f53b90637f245d7e90d",
+          "publisher_clock": {
+            "kind": "publication_date",
+            "value": "2026-11-30"
+          },
+          "response_sha256": "902a9564b9e86e6ee0f0cfdcc0b6df8ac7f3c96d8c7378b5e88f9039a4192523",
+          "scope": "window",
+          "source": "us-federal-register",
+          "started_at": "2026-11-29T03:47:37.078971+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=30&order=newest"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:47:44.554321+00:00",
+          "entries": 25,
+          "index_sha256": "a0d767055adf482a71678a7f5dcaeac0ad1b9e474dfa6106ed2d3f2a105b2db8",
+          "publisher_clock": {
+            "kind": "as_made_registered_at_as_published",
+            "value": "2026-11-27T21:45:57.0218489"
+          },
+          "response_sha256": "9ae34beb8d19df7884c10a30108b84e478e25b0cbfae0441027de84f5517d6ed",
+          "scope": "window",
+          "source": "au-registrations",
+          "started_at": "2026-11-29T03:47:40.135035+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://api.prod.legislation.gov.au/v1/titles?$top=25&$orderby=asMadeRegisteredAt%20desc&$select=id,name,asMadeRegisteredAt"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:47:49.168329+00:00",
+          "entries": 30,
+          "index_sha256": "5af8bfc38c0cbdb60455e1ba87c2dd8c93889c8c5729f9050e62c0d59e5a8b78",
+          "publisher_clock": null,
+          "response_sha256": "dc4c40b72ad3a14246dc5eb8a89130ffe2c9b3356226f99ac46019d3ec3edf7d",
+          "scope": "window",
+          "source": "za-acts",
+          "started_at": "2026-11-29T03:47:44.554388+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://www.gov.za/documents/acts"
+        },
+        {
+          "candidates": 0,
+          "checked_at": "2026-11-29T03:47:58.295297+00:00",
+          "entries": 1,
+          "index_sha256": "aea0e89b866e52ad6c563f14c78659d7c6bcfb4f1c644d4f2475e8027e1d6c5a",
+          "publisher_clock": {
+            "kind": "gazette_issue_date",
+            "value": "2026-11-27"
+          },
+          "response_sha256": "5f3ca49f80153de1470a3421daa70cf8fd18203f6038f4c4bc793a101a85f6f9",
+          "scope": "window",
+          "source": "uy-gazette-index",
+          "started_at": "2026-11-29T03:47:49.168438+00:00",
+          "status": "INDEX_UNCHANGED",
+          "url": "https://www.impo.com.uy/diariooficial"
+        }
+      ]
+    }
+  ],
+  "publisher_version_replay": {
+    "schema": "csoai.publisher-index-replay/1",
+    "publisher": "Canada Department of Justice consolidated XML",
+    "checked_at": "2026-11-29T03:44:38.170615+00:00",
+    "base": {
+      "commit": "0507465393c224c0491fc8c17c88340217acc656",
+      "tree_url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/trees/0507465393c224c0491fc8c17c88340217acc656?recursive=1",
+      "response_sha256": "d782828148d01ea32f215f419d0107ecf71d8ba06db2932158dc777a884b27c0",
+      "entries": 5868
+    },
+    "head": {
+      "commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+      "tree_url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/trees/855cdfc65207a6906c414e09a77d7f93267c5356?recursive=1",
+      "response_sha256": "61457022be7bbde5992fee7f2d86dc7071b7794d053371cd16436efa12078b5a",
+      "entries": 5874
+    },
+    "counts": {
+      "ENTRY_REVISED": 54,
+      "ENTRY_ADDED_TO_INDEX": 6
+    },
+    "candidates": [
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/A-1.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/0caeda07738355ff301b98808dd3a816e1f170a7",
+        "previous_digest": "1134a2dbd0386985e263c312cb196fa702474c71eefc8cbaa088849f3e6f7821",
+        "digest": "466d24a60a8e92d8874e96a50220db2f9bf17de108ff50fbded196ef79d57c17",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/B-1.01.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/3f35654a5ec4f013fe46fa2dfb5563aa7978f3ea",
+        "previous_digest": "f9895f3407cf3daa0d937ff2793f750e4b792c8fc268124b2f739990ea861575",
+        "digest": "13c2780b8aefc47f270493deedebb9f3d528ba2bc430cf63b2b886d33fb1ccb2",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/B-4.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/aca8a6e033d7ded326c81ea3df3a0ee899ea11bc",
+        "previous_digest": "99230ecbb202904fd4c76254e33cf5075ca6bd78211a71cde77447b07a6018b2",
+        "digest": "aeb67a04ae87ac295736f4ad7f60f60948d51980a8af75b04a19fbc14926706a",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/B-9.89.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/bf102aac042926e7db57a974ac69dfd674995b8a",
+        "previous_digest": "ff28b39cef2fa3b66650a0fce70cc7e7f78b8c679902ed9cc00961440a563996",
+        "digest": "9969a10afa267d06d4118c0db888d0b19cc96ae0fd705d513e44c94fdeb6ac28",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/C-15.31.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/a4931b21529fbc0b4cb9db3f1962a1bc14fb23b6",
+        "previous_digest": "f15ccfdfb2f72c1e319fd8a590a40ba1897aa78d5942769dfbbd6fb7df1aa65c",
+        "digest": "eb3c214de40e53d3419b4c7f59a8cb2cad64421215bc3ea0586a5e31e4ce6a52",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/C-38.8.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/5a99de8b97bde488df369871f2abc3a45424228b",
+        "previous_digest": "25c2972f62f121e41aeb6a9c88847a506e72dc42875edb73873ab547a3383a9e",
+        "digest": "4529be0e66ecf06f7ff29625b7edeef65a5cf129dd2333acdcabc01abd0bd738",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/C-8.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/5b3d35efd313b6a55fc892b278d44cfcb9066722",
+        "previous_digest": "008b1bc69a8bc68d3795886f67f5594f7c28fb3d7f7e6cb59b07f4b09dd36e6b",
+        "digest": "f77c7f51723bb21325b3f59b2fbdfe255cf817b6e72b54e2086140f942b6fe0b",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/E-15.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/b3cfd84ecbd25e5ad1c298a6cdc9342e091655bb",
+        "previous_digest": "048f5918f25dad92f047f9df26f16375f2d53db1bd74a8c0f6cdb223eb5701a3",
+        "digest": "690a056f1cb9b369f36fa93fc2f9d19363e02936f6dcaf646460510b939809f1",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/F-10.8.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/955552b7d1b96951c7afc015b3fba5bc0ac672aa",
+        "previous_digest": null,
+        "digest": "c3f6255525536e4331523eda4209e8eea6369d5f22fe72b25ad31265cbdd2056",
+        "event": "ENTRY_ADDED_TO_INDEX"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/F-11.65.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/4f86b548f7d856127e21242cc544721b7f1cf787",
+        "previous_digest": "ed92b96902c44296451e663904a314b109271ed75061f22e52be6d7e9c71a81c",
+        "digest": "131642af2a2916be3fca7d322b5836635f62c64c2870d7b9b621d6befa113430",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/F-11.67.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/0aa12fb79f5eedd0161e9c0529ed9a5d7ddffe36",
+        "previous_digest": "3cfec226492c09e1f246244d5ff93e588baf965b9f217c29eb5aa3608a457a98",
+        "digest": "45df4b0cd83967800afe4831751a326262b00ff8ede067fe259e1b221407e6fe",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/F-11.7.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/77cacf0000676fe2b115cd59d640bc84099fdf99",
+        "previous_digest": "94c1c5dfe49fc5b63da7d3056beba43095d8e8668bca095c76dbbedfe4969807",
+        "digest": "712a78130b5ec6838526abc60387c4ded5ec57a219198a548f5a8ffac4bddc9d",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/I-3.3.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/e5a70d7e781f43c2345d5087b595689d3d03d01c",
+        "previous_digest": "2f237a162179c95dc5fff3fddf2cffca1e6516752a6866560f70e34a90f2d098",
+        "digest": "243e9b00c49a57bfe33666eb76a7d259c309f28302b567529752575c54dd897b",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/L-2.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/1ba1251d4e32867fd7c2cce6362708ca229828dd",
+        "previous_digest": "1934b6c46171bdcf568b2ffde12d66099a891b662e3823b92209e9d9a8a9769e",
+        "digest": "d2c572876ed3643b91b2d1144a89cf9a78664c8c2cf075c94f1ac901250612de",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/M-0.2.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/a7e3690a8b0b5cc127299ac7195b8cbcbced7f3c",
+        "previous_digest": "927e7198a8d2f93ab1ed2671b51c3c667a0a62a11a51da6604b79906df5979b2",
+        "digest": "5c72df44534b861ded823aee38b9dff953764067253d24c6541d43bd574e3491",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/M-0.8.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/40f46b1eb87b47783dcfdc5e44c0ae47aac672b7",
+        "previous_digest": "2ac6d3ed2441b75f8f896062e48e32871cfce500da2696dfff4c349fcf6f32ec",
+        "digest": "c36ae51d4f539881d0a8a54ca26eee404f972da8a967ab065431efedc5e30af1",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/M-13.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/d62e71f2fc8e4b68c7c9dc151d151c9d67a6e1de",
+        "previous_digest": "e44b193d6a8aed5f9ab0aef748e24acb7cc197792d8acf545dadff867f395361",
+        "digest": "eca94c20561dd89839dc3870344dec6f92fd0ff560cf7c4ba309fbf6d98e859a",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/P-21.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/85682d92b55ee33e471c3775070968f9c02a6688",
+        "previous_digest": "f407af28a89129660bc42bed3902270a40c28f7e259621df214a1bc3b8721470",
+        "digest": "5ade38dff1edc689040cebbd0f259de3ef4ff8c5c2e53f55146f747faeb076f6",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/R-7.36.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/c7bf04f88439e1a681e42012ee929eb544f173c0",
+        "previous_digest": "dd2c09d3f2119eff4e397329745dee19e0d92c312e7ef8253aec69ce99edd16c",
+        "digest": "e4972526d905497d71aab34652dacb2f8d96655d99c0afd3d5110b237bd4ad21",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/R-9.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/841434119ee2baf121cf0150dca791932b34ea22",
+        "previous_digest": "f3320d81c841757869b1122e257dbb6d5c5f84e2a6de36db04411d883dd61035",
+        "digest": "4862dea75ff3da9e6dc262f22a44b046cadf9c1ccc1bd1563ad03643e0a821a1",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/acts/U-0.45.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/0754bb0da4414ef7f58befe028b5f1e33a1e6418",
+        "previous_digest": null,
+        "digest": "83d296981c161073d94b38b3ac98acc936a4d5ccf50073054c4c9c0ae3f876c4",
+        "event": "ENTRY_ADDED_TO_INDEX"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/C.R.C.,_c._1041.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/fd323d8d87d6695e4303473bd12aa6ecb26c2132",
+        "previous_digest": "c3b7ac6ff595eae8b32fec64d13b698b1b5cb88354a99650452c32a5baafe2db",
+        "digest": "7ab9343fbf40b35ccb17b09d96574143734d58136b4c6e8ddf3b437cbd538816",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/C.R.C.,_c._1274.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/1cc035cf13ffe0d44fd5275e7461a54f057ed30d",
+        "previous_digest": "887f6353bc0d09e1127901654af381a22c362692259bb00b1d4a018f79fed44a",
+        "digest": "e58b85675ca7f55e6713b3ad3676d7b81e621d1cd582c1a6575b80c3fde00aea",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/C.R.C.,_c._1296.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/59dff21f1a80acb3b21f76d12f85f73f53dc4fe0",
+        "previous_digest": "c807ae285f71e5473a58944435ac73719869ac548b6de5e6cd01cf6046614966",
+        "digest": "469545d4d94e16cf7c1058d7f32cf3857ba950b2a9d8ed8815f4d6997baf132b",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/C.R.C.,_c._870.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/b0d90e6493055bd3f7b2615f76fd80d60534994f",
+        "previous_digest": "aa80e3daff83866e2c5609e5cb0b582d4ddaa49120659bdeebad8747cbfc0ea3",
+        "digest": "340b834cc9ef15a5044be4d2fdde257a5652811f2fdf080874ddd4f2cf8b06d1",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/C.R.C.,_c._945.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/228e0a551238eeefa3e2a772b7091c812d2ee6ec",
+        "previous_digest": "f0d68e732121556ecfa0490591b3ff4e2ca9d5ff6fc41f2471a29bb4783ce1f3",
+        "digest": "553d3baced81f1286ff808cef9d7603cf82d513e072086b4549ca862a4f57763",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/C.R.C.,_c._986.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/7abf2faf681e9b915207b099f1d12230a8b1406c",
+        "previous_digest": "fb3da532a7fb9c60d9f06eb3138ebc5dd9737bafa2081b5f85e90d307b40f263",
+        "digest": "6d083d2c688cf52eff8af9900be22dcaadab6c36eafc2e6c18d1d867586ba40c",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SI-2026-60.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/aa3a6adf4846dd780c6b7fe53887d0e78df42565",
+        "previous_digest": null,
+        "digest": "fa140db772be01291767e749704fcb432fcc2fd88039eab46d5d9b3cdf2d64cd",
+        "event": "ENTRY_ADDED_TO_INDEX"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SI-2026-61.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/63a74da41fee92ac4b22c78a26cf7d14b41a65ae",
+        "previous_digest": null,
+        "digest": "801cd6ec778a8c6bd592023f2255d81804930c470f85c45d8db8caf4b5898494",
+        "event": "ENTRY_ADDED_TO_INDEX"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SI-83-72.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/9154f104db252605c0e664f034699f503c309bd0",
+        "previous_digest": "4efc18695d09a16cf7f5b0df437fb800b24cb1ce2e65c92a2293a5f7b6dc4704",
+        "digest": "b8d62edd5a421b63903331bf68335e25b38e4d6913f177babe80abcc51c6fd1f",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2000-217.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/03c0fc4b734272cee12f4ca6ca2448f3e9db2e6f",
+        "previous_digest": "2b5cdb8d2efe15937f533050e960e58b7739b1a1f92fa5e7e38367341ba20248",
+        "digest": "d7e96299301cb65f0e355dcdd18bb1dfeeb7a7997c5075c236511c8e7eab599c",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2002-22.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/a047f130a9522110faadbf6a2d1f927526247c14",
+        "previous_digest": "9ab9a2539889d109217c34ff1dd0704a151b64888231aae1ea0e67601807c4b6",
+        "digest": "2ca855e1c766e30e3542988726c8d2577ab3c18bc72aae972ddeeced98702ca3",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2002-227.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/51503ecf914edbccd8a07e89439586e618af65e7",
+        "previous_digest": "d0faf9168b7e65095518006d57c109e0577f37a325828333932055000b34b2d3",
+        "digest": "0fcfb388b350ff8ea4769c2b011dbe4f5641709e1dc6310cd33e91045f7305e4",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2002-35.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/165a311d32dc9e761aac6627588a7ba92af95232",
+        "previous_digest": "5717c79e4ad7e6be63d2f359b448d759e93f19be6927ed48a44b7e0ab8a03fe9",
+        "digest": "7ede3b0a01fa1dde911e4cb5006946b0c89fbf099a767fb6afcad7444034e782",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2002-359.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/55cc45cb95d2dac8d04966dc5e52b94eb59289aa",
+        "previous_digest": "412be065678ce60425b99f180deef3e8e045c41bc4d94258bd4757cf3f4e5be0",
+        "digest": "e441b5e6d3b6e42f9f9f483cb009f05364a3cc295e001e8eb7e222bdaed24856",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2002-36.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/e32b793eaa8f47b65e2c98f5db87096f7fb8bf9b",
+        "previous_digest": "5c02f453765531e0655e18676d805447c60057ec642b9445ef36c7893acb341a",
+        "digest": "483dbae9c3bc3f3f8588dddb703b82de4da38d40a04fef70120b0d6aeec83865",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2009-321.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/beaa47ea033e38de349d60de7198caba48bb7432",
+        "previous_digest": "4f5e9ec4b0611d5fad66c00bd7e2d714f28a4b0ee16c17eb491bcbc668988252",
+        "digest": "813a73c19ed29b254e50f03e0bb0b2d0d25098a9f02626a6035893aefdf45ab2",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2011-79.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/67a49b16f830280f5a809c3737acca0b6efdf3ff",
+        "previous_digest": "cd5769f8daffe2bccc5ba4c800bd035c8b291d4ef870cc48e4963ce92944673a",
+        "digest": "7e86f36735cd6a97f3f2e6b3307eff1d17aed7d39085c46f9f39116daf741381",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2012-134.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/21765cc3d2d93593b8eb45bd25cae24913d38704",
+        "previous_digest": "26426f0709e229253946da3e517a88c4292ac48cbcd7e64ed23cd3bfb3c58e2e",
+        "digest": "0a3c132af77a605e09d1c8606dbc79744f14b7bfbcdc64ca94bdca8d94d0cc18",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2012-230.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/4101e617255caf29e3e829249efaaacd3500fcdc",
+        "previous_digest": "25a2ae22b730749389cbf4c2ef1faeff0f8fc2cda6fd3855c4d8f7e42db240ea",
+        "digest": "95ec53a2c0b02fe0acb91a3e32e27166e787de8aee9d099fb75df8d36f959506",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2012-256.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/8c200488fd21b09d00fbc06b12fcc41150f65026",
+        "previous_digest": "5b8485bbac445c6c4dae684c734ac64d7faeb04b29a51a3708073c9b7721b2f4",
+        "digest": "15a3520a575baf8b3d66c8e044bcd61db77439c3b1e2ec63e8ebe71f62eef1b6",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2013-211.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/93ddfa95c2d9395e4f52c4942fd6b6c3cf5b996d",
+        "previous_digest": "ea788438a9ce27f278f2e3cc589d35445a3579475708ac715a15df4b225ce1b4",
+        "digest": "08749e1a4c92fd31eaacb38c98c60628198398a4a32b8dfeafad453c32728867",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2018-144.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/02ef70eae3cd68af7937156f12f3cf81238fb0d4",
+        "previous_digest": "7c4f74b5e910874ca71e507fe9a940a3bacd71c7534e5c468b44039c40e5687c",
+        "digest": "ccdf2b56b14c376f923a775246bea71fa41a96ed95eb141da208ba59b8d5bbfe",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2019-286.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/5e7eb789b7545cd7f96ddc7e4c5e6d2c78eca246",
+        "previous_digest": "6396b863b45c4c6035a275d639b82e4b0fde4d8e4ffa6f19d2e3764226bbc062",
+        "digest": "949ccde352f983b46397fa483f7c183b2718ab47be53a529e1d20f8dce6c41d4",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2019-319.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/6c1ad263ce9e5ab45e3c6b4ca342253640e1e808",
+        "previous_digest": "9797fe07512f6429b4148531a846cb97aa8cf5416cad1ba940f15a014c5eaa5d",
+        "digest": "d55e1d8927abe393d3668b49f020d363ba85d4974cd328aafebe8b0361fee737",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2020-260.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/4dd0b306cab21b09e6567d80725bae8fcc7cd8bf",
+        "previous_digest": "e00245638c4bf41c43ed2535febd95d96c476c98c6d0f1cf1bc83f2e6a4d52dc",
+        "digest": "dfa5e07c603a6b1fd572e9425a74afb1d4b13ad1415e16a379c4164bf0edfe70",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2025-242.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/31b90a510d76eb2e63e7f17d22ab71f80e0db788",
+        "previous_digest": "2f0782378a06dd4bfdc76432974c74ebc814f56fea71cfda7722cf9cc5b8949c",
+        "digest": "8c7ffc6410f42c9ca1e60bbcebf4702de0f2914ea5cfc5ca1df91bd3409cba27",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2026-204.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/7301b78d3ae15e40f5c8601166ca5bd631dae1e6",
+        "previous_digest": null,
+        "digest": "304d28ee1eb09626ab6fa8e0bf0fb834800c842daeb083e09d3093d307e245cd",
+        "event": "ENTRY_ADDED_TO_INDEX"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2026-226.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/6f6f78bcf1dd79264b2c9b88b82d05063ef79106",
+        "previous_digest": null,
+        "digest": "b114625915e8f073e8c71544bfe084d81854b5ecdd3957a36ee8f6c2ed90bd09",
+        "event": "ENTRY_ADDED_TO_INDEX"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-2026-34.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/d6fb7a5a15292007a2b667776d452264ebfc8d22",
+        "previous_digest": "63796edb2f47f83ff82862b8f279ed34052fac237a213665eee72fda125a7bf3",
+        "digest": "fc3b11a355cda18a30640e0fbe00268f9e80aa3259eda51e00871d15c956e930",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-83-807.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/80c2394a7de0a277c4cb2629bee3e39a64232c39",
+        "previous_digest": "45b4ffbdbc5c7717597beba46d6fc8df885128c5a138c7b977b42b41b43a81db",
+        "digest": "cead9fb64eff47caef5847335760ab0f3fd38ef39294182995bd8c7001150fd0",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-88-430.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/1313e88e1f8dec5126b1e7ae55e30ddd1acbe476",
+        "previous_digest": "12ad8bb6e73491e41aa2d267d6b5f6fbd8f03c9a47100e5460855e0037bb55a3",
+        "digest": "65ddaeb13f6405f285878d4b664d8c4dfce13601050555527c6bbec3033ceabc",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-91-155.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/e24febae8bb57a9003c3a1157e3eed3cba5648c9",
+        "previous_digest": "d3e5a3195430b7e3e0cd2586d1f8573e2f196e3d5bad4a3ab0f0e7a0ab17d389",
+        "digest": "1b2353cb4cc8515b19a2234b1eeb6b337453df43c64f85c1e572425a83ece2ca",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-91-620.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/8593bebc5f6f672ba55d22803f0ceea3e95bc9bd",
+        "previous_digest": "11e659503eefd5d18ea08486854c867eff59e75e3e1b619ac34a5484704b3d9f",
+        "digest": "a1f6b185862798214652905132ca6fd42d5a26938a967c37312c59727c102380",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-93-246.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/6ce08b306786540ecba1a5d453134f270e0a94ba",
+        "previous_digest": "344a3fdc74f206c7bff1669ece6bcfe13ad3b3f4790d1bf4de9298f7b5b1c51f",
+        "digest": "e81292d8e064d7cc9dd020d07d34652481c16281fbb4489b2eb22d26f3c1081b",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-96-332.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/7d7199f79d9c93d7bdb571bb302ce740dd5cb489",
+        "previous_digest": "6c7d59274e451ae214ec008783c6519b80c13edc3a2cd14939e27361bdd410c3",
+        "digest": "fafa5deab783b3d5a9cd05d853be8a8e4437493fa05619e1239f0b82226f5e58",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-97-138.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/2997ff4c39f21edeec08301d08c2b25f3a901037",
+        "previous_digest": "e5fb5c6ca4ef2949c8076c0077aabc88f01f60e6eebee93bcc9a5c2a4ad435db",
+        "digest": "1814659c602bd9fa51e6790965da7a401c26cac393cf14b8c48d7e19d8760ade",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-97-229.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/5a6685c8ea44a563b11803770fea02aeed9abd11",
+        "previous_digest": "dc744dcc2af899e8d6d168df0173f98cad5c9a776d3cd88304ee6b94b621decc",
+        "digest": "73167701941123b8d45023d67dc65886573f199308332f73613572bbf34c9abf",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-98-282.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/8f07832a12b16d59d306fe6258749f586bd1111e",
+        "previous_digest": "fd74ec61a8ead7b0e872ff24fa6a04278c507acbed2d676805b5b65a9a839c5c",
+        "digest": "fdc9be9e40d90f3d5146f948a3f3c43f9b22bff1000e8c3563972d164e629a4d",
+        "event": "ENTRY_REVISED"
+      },
+      {
+        "source": "ca-justice-xml",
+        "identifier": "eng/regulations/SOR-98-5.xml",
+        "url": "https://api.github.com/repos/justicecanada/laws-lois-xml/git/blobs/e35134d638cc8909949739b4058e4d8ba8bee878",
+        "previous_digest": "1cf2f1b9b4933283db0a9b52a13c0065109a27f0aaf8653fbd40002dbe108e4b",
+        "digest": "f76a82e8ef7ff59d98d6a546eb41afa93674c098abc99e49ca6fb80bd1c8e46e",
+        "event": "ENTRY_REVISED"
+      }
+    ],
+    "legal_applicability": "UNASSESSED"
+  },
+  "single_source_recheck": {
+    "candidates": 0,
+    "legal_applicability": "UNASSESSED",
+    "schema": "csoai.official-catalogue-observation/1",
+    "scope": "publisher index metadata",
+    "sources": [
+      {
+        "candidates": 0,
+        "checked_at": "2026-11-29T03:48:01.427285+00:00",
+        "entries": 20,
+        "index_sha256": "2e1815ccd40034bf40761d3287692b59979190e3f5dc9eec4da902c2b7efbfec",
+        "publisher_clock": {
+          "kind": "atom_feed_updated",
+          "value": "2026-11-29T03:39:03.93376Z"
+        },
+        "response_sha256": "6a5a1150fe41ba1ba9351263720d14e4691e13b3f057af9f59180bd05a6be8a5",
+        "scope": "window",
+        "source": "gb-legislation",
+        "started_at": "2026-11-29T03:47:58.347752+00:00",
+        "status": "INDEX_UNCHANGED",
+        "url": "https://www.legislation.gov.uk/all/data.feed"
+      }
+    ]
+  }
+}
