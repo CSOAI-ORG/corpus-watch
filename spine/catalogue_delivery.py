@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 import zipfile
 
 from .discovery import SOURCES, digest, encode
+from .issuer_directories import GPA_MEMBERS
 
 REPO = 'CSOAI-ORG/corpus-watch'
 PACKET = 'official-catalogue-candidates-v1'
@@ -45,8 +46,15 @@ def qualified(receipt_bytes, event_bytes, run_id, attempt):
         require(tag in RULES and source['status'] == 'CANDIDATES', 'unqualified publisher event')
         require(sha(source['response_sha256']) and sha(source['index_sha256']), 'source digests')
         require(isinstance(key, str) and 0 < len(key) <= 4096 and all(ord(c) >= 32 for c in key), 'invalid publisher identifier')
-        url = urlsplit(event['url'])
-        require(url.scheme == 'https' and url.hostname and not url.username and not url.password, 'invalid publisher URL')
+        publisher_url = event['url']
+        url = urlsplit(publisher_url)
+        require(url.hostname and not url.username and not url.password, 'invalid publisher URL')
+        if url.scheme == 'http' and name == GPA_MEMBERS and source.get('observation_kind') == 'INSTITUTIONAL_DIRECTORY':
+            # A member's historical locator is metadata. The HTTPS directory supplies the review evidence.
+            review_url = source['url']
+        else:
+            require(url.scheme == 'https', 'invalid publisher URL scheme')
+            review_url = publisher_url
         require(dt.datetime.fromisoformat(source['checked_at']).tzinfo is not None, 'missing observation time zone')
         before, after = event['previous_digest'], event['digest']
         require(all(sha(v) if present else v is None for v, present in zip((before, after), RULES[tag])), 'invalid event digests')
@@ -54,15 +62,17 @@ def qualified(receipt_bytes, event_bytes, run_id, attempt):
             require(source['scope'] == 'full', 'index event from a bounded window')
         if tag == 'ENTERED_OBSERVED_WINDOW':
             require(source['scope'] == 'window', 'window event from a full collection')
-        ident = digest(encode([name, key, tag, before, after, event['url']]))
+        ident = digest(encode([name, key, tag, before, after, review_url]))
         require(ident not in result, 'duplicate event in source packet')
-        result[ident] = {'request_id': ident, 'source': name, 'identifier': key, 'url': event['url'], 'event': tag,
+        result[ident] = {'request_id': ident, 'source': name, 'identifier': key, 'url': review_url, 'event': tag,
                          'previous_digest': before, 'digest': after, 'observed_at': source['checked_at'],
                          'source_response_sha256': source['response_sha256'], 'source_index_sha256': source['index_sha256'],
                          'run_id': run_id, 'run_attempt': attempt, 'receipt_sha256': digest(receipt_bytes),
                          'observation_basis': source.get('observation_basis','PUBLISHER_INDEX_OBSERVATION'),
                          'publication_kind': source.get('observation_kind', 'PUBLISHER_INDEX_METADATA'),
                          'route': ROUTE, 'legal_applicability': 'UNASSESSED'}
+        if review_url != publisher_url:
+            result[ident]['publisher_listed_url'] = publisher_url
         counters[name] += 1
     require(len(result) == receipt['candidates'] and all(counters[n] == r.get('candidates', 0) for n, r in sources.items()), 'event totals disagree')
     return result
