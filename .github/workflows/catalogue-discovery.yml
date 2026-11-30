@@ -26,6 +26,7 @@ jobs:
   observe:
     outputs:
       packet: ${{ steps.packet.outcome }}
+      japan_change: ${{ steps.poll.outputs.japan_change }}
       policy_index: ${{ steps.policy-index.outcome }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -65,6 +66,9 @@ jobs:
             if [ "$(sha256sum "$state")" != "$before" ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
           fi
           test -f receipts/receipt.json
+          if jq -s -e 'any(.[]; .source == "jp-egov-xml-updates")' receipts/review-queue.jsonl >/dev/null; then
+            echo 'japan_change=true' >> "$GITHUB_OUTPUT"
+          fi
           if [ -s receipts/review-queue.jsonl ]; then
             jq -n --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" --arg sha "$GITHUB_SHA" '{run_id:$run,attempt:$attempt,sha:$sha}' > receipts/delivery.json
             echo 'candidates=true' >> "$GITHUB_OUTPUT"
@@ -209,3 +213,50 @@ jobs:
           tree=$(git write-tree)
           tip=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Retain OECD.AI publisher comparison")
           git push origin "$tip:$ref"
+
+  japan-articles:
+    needs: observe
+    if: >-
+      !cancelled() && (
+        needs.observe.outputs.japan_change == 'true' ||
+        (github.event_name == 'schedule' && github.event.schedule == '7 3 * * *') ||
+        (github.event_name == 'workflow_dispatch' && inputs.profile == 'full' && (inputs.source == 'jp-egov-lawlist' || inputs.source == '')) ||
+        (github.event_name == 'repository_dispatch' && github.event.client_payload.source == 'jp-egov-lawlist'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: japan-egov-article-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Acquire and reconcile every XML edition with the publisher CSV
+        run: python -m spine.japan_articles --out "$RUNNER_TEMP/egov-xml"
+      - name: Check and retain the complete article index and scoped edition comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/egov-xml"
+          ref=refs/heads/publisher-data/japan-egov
+          parents=()
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --depth=1 origin "$ref"
+            previous=$(git rev-parse FETCH_HEAD)
+            if git show "$previous:manifest.json" | jq -e --slurpfile current "$out/manifest.json" '.archive_sha256 == $current[0].archive_sha256 and .method_sha256 == $current[0].method_sha256' >/dev/null; then
+              echo "The complete distribution and indexing method match the previous observation." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            parents=(-p "$previous")
+          fi
+          (cd "$out" && jq -r '.files | to_entries[] | (.value.sha256 + "  " + .key)' manifest.json | sha256sum -c -)
+          (cd "$out" && split -b 24M -d -a 3 articles.jsonl.gz article-stream.part- && sha256sum article-stream.part-* > parts.sha256)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/egov-data-index"
+          git read-tree --empty
+          git --work-tree="$out" add -f -- manifest.json documents.jsonl.gz differences.jsonl.gz parts.sha256 'article-stream.part-*'
+          tree=$(git write-tree)
+          commit=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Retain Japan e-Gov XML article index")
+          git push origin "$commit:$ref"
+          echo "Japan XML article observations are retained at $commit. Concatenate numbered parts to reconstruct articles.jsonl.gz." >> "$GITHUB_STEP_SUMMARY"
