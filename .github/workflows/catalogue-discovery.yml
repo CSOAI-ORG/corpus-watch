@@ -71,7 +71,7 @@ jobs:
           exit "$result"
       - name: Reconcile registered jurisdictions with the UN M49 country and area table
         if: ${{ !cancelled() && env.PROFILE == 'full' && env.SOURCE == '' }}
-        run: python3 -m spine.geography --out receipts/geographic-coverage.json
+        run: python3 -m spine.geography --catalogue-receipt receipts/receipt.json --out receipts/geographic-coverage.json
       - name: Retain source receipts and review candidates
         id: receipts
         if: always()

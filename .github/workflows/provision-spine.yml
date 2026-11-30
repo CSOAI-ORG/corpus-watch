@@ -13,6 +13,10 @@ on:
     - cron: '41 4 * * *'          # daily 04:41 UTC
   workflow_dispatch:
     inputs:
+      measure_estonia_only:
+        description: Measure the Estonian current-law shard and retain evidence without changing global aggregates
+        default: false
+        type: boolean
       discovery_delivery_only:
         description: Refresh only publisher review work on the existing spine review branch
         default: false
@@ -36,7 +40,14 @@ jobs:
       - name: offline tests (fail-closed guards)
         run: PYTHONPATH=. pytest -q tests
       - id: p
-        run: echo "adapters=$(PYTHONPATH=. python -m spine.engine --inputs data/inputs --out /tmp/plan --list-adapters)" >> "$GITHUB_OUTPUT"
+        env:
+          ESTONIA_ONLY: ${{ inputs.measure_estonia_only }}
+        run: |
+          if [ "$ESTONIA_ONLY" = true ]; then
+            echo 'adapters=["ee_riigi_teataja"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "adapters=$(PYTHONPATH=. python -m spine.engine --inputs data/inputs --out /tmp/plan --list-adapters)" >> "$GITHUB_OUTPUT"
+          fi
 
   shard:
     needs: plan
@@ -69,7 +80,7 @@ jobs:
 
   aggregate:
     needs: [plan, shard]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && !inputs.measure_estonia_only
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

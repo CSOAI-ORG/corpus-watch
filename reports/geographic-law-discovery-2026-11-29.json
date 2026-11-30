@@ -1,0 +1,1996 @@
+{
+  "schema": "csoai.geographic-registry-gaps/1",
+  "source_url": "https://unstats.un.org/unsd/methodology/m49/overview/",
+  "retrieved_at": "2026-11-29T04:21:10.202285+00:00",
+  "response_sha256": "b9048114f6e7f2abda83bf03d4263c9d7cd1bd7230e3d0461025ee7839a7a1fb",
+  "parsed_reference_sha256": "67c37ebd91e7d25932b03be273593de2d4831b35dbc39e554c570499373130bd",
+  "input_files_sha256": {
+    "registry_americas.jsonl": "37becbafafb0b06cf7cffcefc405fd6a4f5c2b7a7d051c76a56afc93d226ce95",
+    "registry_apac_standards.jsonl": "119a44fab4af2293147440c79068d6c339409075d8ea380ad22f8d2e561c3138",
+    "registry_asia_pacific.jsonl": "7ec65a668438b26b1ccadd6ee28f480c12cb8b6eef603180aba7a59be1fab62c",
+    "registry_estonia.jsonl": "51e19a7a6eab570bb7b842cb2c3a7105ac68bc9619bae2ce12ed676a82170419",
+    "registry_eu_six.jsonl": "a1305824a895157a1b51cc29cf42a01f3d0336c4fc323fa70a09527c0c21f2ae",
+    "registry_europe_intl.jsonl": "072456bcbd13598c7e2defd5bdaa9fa96abbf31ad3b861f9aaa3f8a134c9264b",
+    "registry_europe_national.jsonl": "d3ef520807c3564162a5b0d96ec458cb264d011005f1bace4d94da8fb95b91e5",
+    "registry_latam_africa_me.jsonl": "cf71d0d6cd10c0f3a3dc7881ef2570216777f4cccc11eb6132e8cde1ebee5969",
+    "registry_us.jsonl": "6f5d87f7e3b01552adff4b88998b45e3103122057fbd0df907d3ebca9f198dc0",
+    "provisions_americas.jsonl": "8f39bcb6f4ae24861e1187b86317f73e87f2e357d188aa51a2cce021baaaa766",
+    "provisions_apac_standards.jsonl": "d415d8b96da422f33fdb6bee7e33b7cebe62be95f9903424f1ef7cf4baf83485",
+    "provisions_asia_pacific.jsonl": "9445b2ae4abbd426db7d46f6e169d2c2c4c47c1336d436b80606805ff2fec689",
+    "provisions_estonia.jsonl": "c3b7f01fb4da2f82e24d8877ccbb8869652e950f35c93429dbc5226ef2bb3d36",
+    "provisions_eu_six.jsonl": "3bfe45e630644f082c4f28cc217349a35194e382bd843624d9978cc2f7ff5760",
+    "provisions_europe_intl.jsonl": "1e40bca2b29de784737fd2419692dbdbd398ca4ca114eb9bb83698c9491d5098",
+    "provisions_europe_national.jsonl": "e059c99522f7026e3301923c1641b02287aca1e587a96d014a7c8034e07bfd04",
+    "provisions_latam_africa_me.jsonl": "56ad1bc5322eae79ae64036bcd15d45b1dd8c81cc25a61a4b785cb4457133196",
+    "provisions_us.jsonl": "7b3c0370df3bdf280cb2b11898a6b95f0119c1126858eac2395f5a3b514d92a3"
+  },
+  "instrument_count": 679,
+  "registry_conflicts": [
+    {
+      "instrument_id": "US-12CFR1002-RegB-1977",
+      "files": [
+        "registry_americas.jsonl",
+        "registry_us.jsonl"
+      ]
+    },
+    {
+      "instrument_id": "US-15USC1691-ECOA-1974",
+      "files": [
+        "registry_americas.jsonl",
+        "registry_us.jsonl"
+      ]
+    },
+    {
+      "instrument_id": "US-NIST-AI600-1-GenAI-2024",
+      "files": [
+        "registry_americas.jsonl",
+        "registry_us.jsonl"
+      ]
+    },
+    {
+      "instrument_id": "US-NIST-AIRMF-1.0-2023",
+      "files": [
+        "registry_americas.jsonl",
+        "registry_us.jsonl"
+      ]
+    }
+  ],
+  "interpretation": "Country and area codes where the registry directly lists an instrument. Regional instruments, territorial extension, case applicability and live regulatory coverage require separate evidence.",
+  "counts": {
+    "reference_areas": 248,
+    "with_registry_entry": 129,
+    "with_full_text_instrument": 29
+  },
+  "by_region": {
+    "Europe": {
+      "reference_areas": 51,
+      "with_registry_entry": 24,
+      "with_full_text_instrument": 12
+    },
+    "Asia": {
+      "reference_areas": 50,
+      "with_registry_entry": 27,
+      "with_full_text_instrument": 5
+    },
+    "Americas": {
+      "reference_areas": 57,
+      "with_registry_entry": 29,
+      "with_full_text_instrument": 8
+    },
+    "Africa": {
+      "reference_areas": 60,
+      "with_registry_entry": 47,
+      "with_full_text_instrument": 3
+    },
+    "NO_REGION_ASSIGNED": {
+      "reference_areas": 1,
+      "with_registry_entry": 0,
+      "with_full_text_instrument": 0
+    },
+    "Oceania": {
+      "reference_areas": 29,
+      "with_registry_entry": 2,
+      "with_full_text_instrument": 1
+    }
+  },
+  "registry_codes_outside_reference": [
+    {
+      "registry_code": "AU-union",
+      "instruments_by_freeze_mode": {
+        "NOT_FROZEN": 3
+      }
+    },
+    {
+      "registry_code": "CoE",
+      "instruments_by_freeze_mode": {
+        "NOT_FROZEN": 1,
+        "FULL_TEXT": 1
+      }
+    },
+    {
+      "registry_code": "EU",
+      "instruments_by_freeze_mode": {
+        "FULL_TEXT": 33,
+        "NOT_FROZEN": 15,
+        "IDS_ONLY": 1
+      }
+    },
+    {
+      "registry_code": "INTL",
+      "instruments_by_freeze_mode": {
+        "IDS_ONLY": 36,
+        "FULL_TEXT": 8,
+        "NOT_FROZEN": 4
+      }
+    },
+    {
+      "registry_code": "OECD",
+      "instruments_by_freeze_mode": {
+        "FULL_TEXT": 1,
+        "NOT_FROZEN": 1
+      }
+    },
+    {
+      "registry_code": "TW",
+      "instruments_by_freeze_mode": {
+        "FULL_TEXT": 2
+      }
+    },
+    {
+      "registry_code": "UN",
+      "instruments_by_freeze_mode": {
+        "FULL_TEXT": 7,
+        "IDS_ONLY": 1
+      }
+    }
+  ],
+  "geographic_gaps": [
+    {
+      "code": "AD",
+      "country_or_area": "Andorra",
+      "region": "Europe",
+      "m49": "020",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-andorra"
+    },
+    {
+      "code": "AE",
+      "country_or_area": "United Arab Emirates",
+      "region": "Asia",
+      "m49": "784",
+      "registered_instruments": 7,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "AF",
+      "country_or_area": "Afghanistan",
+      "region": "Asia",
+      "m49": "004",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-afghanistan"
+    },
+    {
+      "code": "AG",
+      "country_or_area": "Antigua and Barbuda",
+      "region": "Americas",
+      "m49": "028",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "AI",
+      "country_or_area": "Anguilla",
+      "region": "Americas",
+      "m49": "660",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-anguilla"
+    },
+    {
+      "code": "AL",
+      "country_or_area": "Albania",
+      "region": "Europe",
+      "m49": "008",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-albania"
+    },
+    {
+      "code": "AM",
+      "country_or_area": "Armenia",
+      "region": "Asia",
+      "m49": "051",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-armenia"
+    },
+    {
+      "code": "AO",
+      "country_or_area": "Angola",
+      "region": "Africa",
+      "m49": "024",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "AQ",
+      "country_or_area": "Antarctica",
+      "region": null,
+      "m49": "010",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-antarctica"
+    },
+    {
+      "code": "AS",
+      "country_or_area": "American Samoa",
+      "region": "Oceania",
+      "m49": "016",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "AT",
+      "country_or_area": "Austria",
+      "region": "Europe",
+      "m49": "040",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "AW",
+      "country_or_area": "Aruba",
+      "region": "Americas",
+      "m49": "533",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "AX",
+      "country_or_area": "Åland Islands",
+      "region": "Europe",
+      "m49": "248",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "AZ",
+      "country_or_area": "Azerbaijan",
+      "region": "Asia",
+      "m49": "031",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-azerbaijan"
+    },
+    {
+      "code": "BA",
+      "country_or_area": "Bosnia and Herzegovina",
+      "region": "Europe",
+      "m49": "070",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-bosnia-herzegovina"
+    },
+    {
+      "code": "BB",
+      "country_or_area": "Barbados",
+      "region": "Americas",
+      "m49": "052",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "BD",
+      "country_or_area": "Bangladesh",
+      "region": "Asia",
+      "m49": "050",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-bangladesh"
+    },
+    {
+      "code": "BE",
+      "country_or_area": "Belgium",
+      "region": "Europe",
+      "m49": "056",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-belgium"
+    },
+    {
+      "code": "BF",
+      "country_or_area": "Burkina Faso",
+      "region": "Africa",
+      "m49": "854",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "BG",
+      "country_or_area": "Bulgaria",
+      "region": "Europe",
+      "m49": "100",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-bulgaria"
+    },
+    {
+      "code": "BH",
+      "country_or_area": "Bahrain",
+      "region": "Asia",
+      "m49": "048",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "BI",
+      "country_or_area": "Burundi",
+      "region": "Africa",
+      "m49": "108",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "BJ",
+      "country_or_area": "Benin",
+      "region": "Africa",
+      "m49": "204",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "BL",
+      "country_or_area": "Saint Barthélemy",
+      "region": "Americas",
+      "m49": "652",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "BM",
+      "country_or_area": "Bermuda",
+      "region": "Americas",
+      "m49": "060",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-bermuda"
+    },
+    {
+      "code": "BN",
+      "country_or_area": "Brunei Darussalam",
+      "region": "Asia",
+      "m49": "096",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-brunei"
+    },
+    {
+      "code": "BO",
+      "country_or_area": "Bolivia (Plurinational State of)",
+      "region": "Americas",
+      "m49": "068",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-bolivia"
+    },
+    {
+      "code": "BQ",
+      "country_or_area": "Bonaire, Sint Eustatius and Saba",
+      "region": "Americas",
+      "m49": "535",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "BS",
+      "country_or_area": "Bahamas",
+      "region": "Americas",
+      "m49": "044",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "BT",
+      "country_or_area": "Bhutan",
+      "region": "Asia",
+      "m49": "064",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-bhutan"
+    },
+    {
+      "code": "BV",
+      "country_or_area": "Bouvet Island",
+      "region": "Americas",
+      "m49": "074",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "BW",
+      "country_or_area": "Botswana",
+      "region": "Africa",
+      "m49": "072",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "BY",
+      "country_or_area": "Belarus",
+      "region": "Europe",
+      "m49": "112",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-belarus"
+    },
+    {
+      "code": "BZ",
+      "country_or_area": "Belize",
+      "region": "Americas",
+      "m49": "084",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CC",
+      "country_or_area": "Cocos (Keeling) Islands",
+      "region": "Oceania",
+      "m49": "166",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "CD",
+      "country_or_area": "Democratic Republic of the Congo",
+      "region": "Africa",
+      "m49": "180",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-democratic-republic-congo"
+    },
+    {
+      "code": "CF",
+      "country_or_area": "Central African Republic",
+      "region": "Africa",
+      "m49": "140",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CG",
+      "country_or_area": "Congo",
+      "region": "Africa",
+      "m49": "178",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CI",
+      "country_or_area": "Côte d’Ivoire",
+      "region": "Africa",
+      "m49": "384",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CK",
+      "country_or_area": "Cook Islands",
+      "region": "Oceania",
+      "m49": "184",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-cook-islands"
+    },
+    {
+      "code": "CM",
+      "country_or_area": "Cameroon",
+      "region": "Africa",
+      "m49": "120",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CO",
+      "country_or_area": "Colombia",
+      "region": "Americas",
+      "m49": "170",
+      "registered_instruments": 6,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CR",
+      "country_or_area": "Costa Rica",
+      "region": "Americas",
+      "m49": "188",
+      "registered_instruments": 4,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CU",
+      "country_or_area": "Cuba",
+      "region": "Americas",
+      "m49": "192",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CV",
+      "country_or_area": "Cabo Verde",
+      "region": "Africa",
+      "m49": "132",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-cabo-verde"
+    },
+    {
+      "code": "CW",
+      "country_or_area": "Curaçao",
+      "region": "Americas",
+      "m49": "531",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "CX",
+      "country_or_area": "Christmas Island",
+      "region": "Oceania",
+      "m49": "162",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "CY",
+      "country_or_area": "Cyprus",
+      "region": "Asia",
+      "m49": "196",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "CZ",
+      "country_or_area": "Czechia",
+      "region": "Europe",
+      "m49": "203",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "DJ",
+      "country_or_area": "Djibouti",
+      "region": "Africa",
+      "m49": "262",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "DM",
+      "country_or_area": "Dominica",
+      "region": "Americas",
+      "m49": "212",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-dominica"
+    },
+    {
+      "code": "DO",
+      "country_or_area": "Dominican Republic",
+      "region": "Americas",
+      "m49": "214",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "DZ",
+      "country_or_area": "Algeria",
+      "region": "Africa",
+      "m49": "012",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "EC",
+      "country_or_area": "Ecuador",
+      "region": "Americas",
+      "m49": "218",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "EG",
+      "country_or_area": "Egypt",
+      "region": "Africa",
+      "m49": "818",
+      "registered_instruments": 5,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "EH",
+      "country_or_area": "Western Sahara",
+      "region": "Africa",
+      "m49": "732",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "ER",
+      "country_or_area": "Eritrea",
+      "region": "Africa",
+      "m49": "232",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-eritrea"
+    },
+    {
+      "code": "ET",
+      "country_or_area": "Ethiopia",
+      "region": "Africa",
+      "m49": "231",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "FJ",
+      "country_or_area": "Fiji",
+      "region": "Oceania",
+      "m49": "242",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-fiji"
+    },
+    {
+      "code": "FK",
+      "country_or_area": "Falkland Islands (Malvinas)",
+      "region": "Americas",
+      "m49": "238",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-falkland-malvinas"
+    },
+    {
+      "code": "FM",
+      "country_or_area": "Micronesia (Federated States of)",
+      "region": "Oceania",
+      "m49": "583",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-micronesia"
+    },
+    {
+      "code": "FO",
+      "country_or_area": "Faroe Islands",
+      "region": "Europe",
+      "m49": "234",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-faroe-islands"
+    },
+    {
+      "code": "FR",
+      "country_or_area": "France",
+      "region": "Europe",
+      "m49": "250",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GA",
+      "country_or_area": "Gabon",
+      "region": "Africa",
+      "m49": "266",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GD",
+      "country_or_area": "Grenada",
+      "region": "Americas",
+      "m49": "308",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GE",
+      "country_or_area": "Georgia",
+      "region": "Asia",
+      "m49": "268",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-georgia"
+    },
+    {
+      "code": "GF",
+      "country_or_area": "French Guiana",
+      "region": "Americas",
+      "m49": "254",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "GG",
+      "country_or_area": "Guernsey",
+      "region": "Europe",
+      "m49": "831",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-guernsey"
+    },
+    {
+      "code": "GH",
+      "country_or_area": "Ghana",
+      "region": "Africa",
+      "m49": "288",
+      "registered_instruments": 4,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GI",
+      "country_or_area": "Gibraltar",
+      "region": "Europe",
+      "m49": "292",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-gibraltar"
+    },
+    {
+      "code": "GL",
+      "country_or_area": "Greenland",
+      "region": "Americas",
+      "m49": "304",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-greenland"
+    },
+    {
+      "code": "GM",
+      "country_or_area": "Gambia",
+      "region": "Africa",
+      "m49": "270",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GN",
+      "country_or_area": "Guinea",
+      "region": "Africa",
+      "m49": "324",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GP",
+      "country_or_area": "Guadeloupe",
+      "region": "Americas",
+      "m49": "312",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "GQ",
+      "country_or_area": "Equatorial Guinea",
+      "region": "Africa",
+      "m49": "226",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GR",
+      "country_or_area": "Greece",
+      "region": "Europe",
+      "m49": "300",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GS",
+      "country_or_area": "South Georgia and the South Sandwich Islands",
+      "region": "Americas",
+      "m49": "239",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "GT",
+      "country_or_area": "Guatemala",
+      "region": "Americas",
+      "m49": "320",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "GU",
+      "country_or_area": "Guam",
+      "region": "Oceania",
+      "m49": "316",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "GW",
+      "country_or_area": "Guinea-Bissau",
+      "region": "Africa",
+      "m49": "624",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-guinea-bissau"
+    },
+    {
+      "code": "GY",
+      "country_or_area": "Guyana",
+      "region": "Americas",
+      "m49": "328",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "HM",
+      "country_or_area": "Heard Island and McDonald Islands",
+      "region": "Oceania",
+      "m49": "334",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "HN",
+      "country_or_area": "Honduras",
+      "region": "Americas",
+      "m49": "340",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "HR",
+      "country_or_area": "Croatia",
+      "region": "Europe",
+      "m49": "191",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-croatia"
+    },
+    {
+      "code": "HT",
+      "country_or_area": "Haiti",
+      "region": "Americas",
+      "m49": "332",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-haiti"
+    },
+    {
+      "code": "ID",
+      "country_or_area": "Indonesia",
+      "region": "Asia",
+      "m49": "360",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "IL",
+      "country_or_area": "Israel",
+      "region": "Asia",
+      "m49": "376",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "IM",
+      "country_or_area": "Isle of Man",
+      "region": "Europe",
+      "m49": "833",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-isle-of-man"
+    },
+    {
+      "code": "IN",
+      "country_or_area": "India",
+      "region": "Asia",
+      "m49": "356",
+      "registered_instruments": 7,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "IO",
+      "country_or_area": "British Indian Ocean Territory",
+      "region": "Africa",
+      "m49": "086",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "IQ",
+      "country_or_area": "Iraq",
+      "region": "Asia",
+      "m49": "368",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-iraq"
+    },
+    {
+      "code": "IR",
+      "country_or_area": "Iran (Islamic Republic of)",
+      "region": "Asia",
+      "m49": "364",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-iran"
+    },
+    {
+      "code": "IS",
+      "country_or_area": "Iceland",
+      "region": "Europe",
+      "m49": "352",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-iceland"
+    },
+    {
+      "code": "JE",
+      "country_or_area": "Jersey",
+      "region": "Europe",
+      "m49": "832",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-jersey"
+    },
+    {
+      "code": "JM",
+      "country_or_area": "Jamaica",
+      "region": "Americas",
+      "m49": "388",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "JO",
+      "country_or_area": "Jordan",
+      "region": "Asia",
+      "m49": "400",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "KE",
+      "country_or_area": "Kenya",
+      "region": "Africa",
+      "m49": "404",
+      "registered_instruments": 4,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "KG",
+      "country_or_area": "Kyrgyzstan",
+      "region": "Asia",
+      "m49": "417",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "KH",
+      "country_or_area": "Cambodia",
+      "region": "Asia",
+      "m49": "116",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-cambodia"
+    },
+    {
+      "code": "KI",
+      "country_or_area": "Kiribati",
+      "region": "Oceania",
+      "m49": "296",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-kiribati"
+    },
+    {
+      "code": "KM",
+      "country_or_area": "Comoros",
+      "region": "Africa",
+      "m49": "174",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-comoros"
+    },
+    {
+      "code": "KN",
+      "country_or_area": "Saint Kitts and Nevis",
+      "region": "Americas",
+      "m49": "659",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "KP",
+      "country_or_area": "Democratic People's Republic of Korea",
+      "region": "Asia",
+      "m49": "408",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-north-korea"
+    },
+    {
+      "code": "KW",
+      "country_or_area": "Kuwait",
+      "region": "Asia",
+      "m49": "414",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "KY",
+      "country_or_area": "Cayman Islands",
+      "region": "Americas",
+      "m49": "136",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-cayman-islands"
+    },
+    {
+      "code": "KZ",
+      "country_or_area": "Kazakhstan",
+      "region": "Asia",
+      "m49": "398",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LA",
+      "country_or_area": "Lao People's Democratic Republic",
+      "region": "Asia",
+      "m49": "418",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-laos"
+    },
+    {
+      "code": "LB",
+      "country_or_area": "Lebanon",
+      "region": "Asia",
+      "m49": "422",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LC",
+      "country_or_area": "Saint Lucia",
+      "region": "Americas",
+      "m49": "662",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LI",
+      "country_or_area": "Liechtenstein",
+      "region": "Europe",
+      "m49": "438",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-liechtenstein"
+    },
+    {
+      "code": "LK",
+      "country_or_area": "Sri Lanka",
+      "region": "Asia",
+      "m49": "144",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LR",
+      "country_or_area": "Liberia",
+      "region": "Africa",
+      "m49": "430",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LS",
+      "country_or_area": "Lesotho",
+      "region": "Africa",
+      "m49": "426",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LT",
+      "country_or_area": "Lithuania",
+      "region": "Europe",
+      "m49": "440",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LU",
+      "country_or_area": "Luxembourg",
+      "region": "Europe",
+      "m49": "442",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "LY",
+      "country_or_area": "Libya",
+      "region": "Africa",
+      "m49": "434",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MA",
+      "country_or_area": "Morocco",
+      "region": "Africa",
+      "m49": "504",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MC",
+      "country_or_area": "Monaco",
+      "region": "Europe",
+      "m49": "492",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-monaco"
+    },
+    {
+      "code": "MD",
+      "country_or_area": "Republic of Moldova",
+      "region": "Europe",
+      "m49": "498",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-moldova"
+    },
+    {
+      "code": "ME",
+      "country_or_area": "Montenegro",
+      "region": "Europe",
+      "m49": "499",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-montenegro"
+    },
+    {
+      "code": "MF",
+      "country_or_area": "Saint Martin (French Part)",
+      "region": "Americas",
+      "m49": "663",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "MG",
+      "country_or_area": "Madagascar",
+      "region": "Africa",
+      "m49": "450",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MH",
+      "country_or_area": "Marshall Islands",
+      "region": "Oceania",
+      "m49": "584",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-marshall-Islands"
+    },
+    {
+      "code": "MK",
+      "country_or_area": "North Macedonia",
+      "region": "Europe",
+      "m49": "807",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-north-macedonia"
+    },
+    {
+      "code": "ML",
+      "country_or_area": "Mali",
+      "region": "Africa",
+      "m49": "466",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MM",
+      "country_or_area": "Myanmar",
+      "region": "Asia",
+      "m49": "104",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-burma"
+    },
+    {
+      "code": "MN",
+      "country_or_area": "Mongolia",
+      "region": "Asia",
+      "m49": "496",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-mongolia"
+    },
+    {
+      "code": "MO",
+      "country_or_area": "China, Macao Special Administrative Region",
+      "region": "Asia",
+      "m49": "446",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-macau"
+    },
+    {
+      "code": "MP",
+      "country_or_area": "Northern Mariana Islands",
+      "region": "Oceania",
+      "m49": "580",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "MQ",
+      "country_or_area": "Martinique",
+      "region": "Americas",
+      "m49": "474",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "MR",
+      "country_or_area": "Mauritania",
+      "region": "Africa",
+      "m49": "478",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MS",
+      "country_or_area": "Montserrat",
+      "region": "Americas",
+      "m49": "500",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-montserrat"
+    },
+    {
+      "code": "MV",
+      "country_or_area": "Maldives",
+      "region": "Asia",
+      "m49": "462",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-maldives"
+    },
+    {
+      "code": "MW",
+      "country_or_area": "Malawi",
+      "region": "Africa",
+      "m49": "454",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MX",
+      "country_or_area": "Mexico",
+      "region": "Americas",
+      "m49": "484",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MY",
+      "country_or_area": "Malaysia",
+      "region": "Asia",
+      "m49": "458",
+      "registered_instruments": 4,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "MZ",
+      "country_or_area": "Mozambique",
+      "region": "Africa",
+      "m49": "508",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "NA",
+      "country_or_area": "Namibia",
+      "region": "Africa",
+      "m49": "516",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "NC",
+      "country_or_area": "New Caledonia",
+      "region": "Oceania",
+      "m49": "540",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "NE",
+      "country_or_area": "Niger",
+      "region": "Africa",
+      "m49": "562",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "NF",
+      "country_or_area": "Norfolk Island",
+      "region": "Oceania",
+      "m49": "574",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-norfolk-island"
+    },
+    {
+      "code": "NI",
+      "country_or_area": "Nicaragua",
+      "region": "Americas",
+      "m49": "558",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "NL",
+      "country_or_area": "Netherlands (Kingdom of the)",
+      "region": "Europe",
+      "m49": "528",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "NO",
+      "country_or_area": "Norway",
+      "region": "Europe",
+      "m49": "578",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "NP",
+      "country_or_area": "Nepal",
+      "region": "Asia",
+      "m49": "524",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-nepal"
+    },
+    {
+      "code": "NR",
+      "country_or_area": "Naoero",
+      "region": "Oceania",
+      "m49": "520",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-nauru"
+    },
+    {
+      "code": "NU",
+      "country_or_area": "Niue",
+      "region": "Oceania",
+      "m49": "570",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-niue"
+    },
+    {
+      "code": "NZ",
+      "country_or_area": "New Zealand",
+      "region": "Oceania",
+      "m49": "554",
+      "registered_instruments": 5,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "OM",
+      "country_or_area": "Oman",
+      "region": "Asia",
+      "m49": "512",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "PA",
+      "country_or_area": "Panama",
+      "region": "Americas",
+      "m49": "591",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "PF",
+      "country_or_area": "French Polynesia",
+      "region": "Oceania",
+      "m49": "258",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "PG",
+      "country_or_area": "Papua New Guinea",
+      "region": "Oceania",
+      "m49": "598",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-papua-new-guinea"
+    },
+    {
+      "code": "PH",
+      "country_or_area": "Philippines",
+      "region": "Asia",
+      "m49": "608",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "PK",
+      "country_or_area": "Pakistan",
+      "region": "Asia",
+      "m49": "586",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "PL",
+      "country_or_area": "Poland",
+      "region": "Europe",
+      "m49": "616",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "PM",
+      "country_or_area": "Saint Pierre and Miquelon",
+      "region": "Americas",
+      "m49": "666",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "PN",
+      "country_or_area": "Pitcairn",
+      "region": "Oceania",
+      "m49": "612",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "PR",
+      "country_or_area": "Puerto Rico",
+      "region": "Americas",
+      "m49": "630",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "PS",
+      "country_or_area": "State of Palestine",
+      "region": "Asia",
+      "m49": "275",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "PT",
+      "country_or_area": "Portugal",
+      "region": "Europe",
+      "m49": "620",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "PW",
+      "country_or_area": "Palau",
+      "region": "Oceania",
+      "m49": "585",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-palau"
+    },
+    {
+      "code": "QA",
+      "country_or_area": "Qatar",
+      "region": "Asia",
+      "m49": "634",
+      "registered_instruments": 4,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "RE",
+      "country_or_area": "Réunion",
+      "region": "Africa",
+      "m49": "638",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "RO",
+      "country_or_area": "Romania",
+      "region": "Europe",
+      "m49": "642",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-romania"
+    },
+    {
+      "code": "RS",
+      "country_or_area": "Serbia",
+      "region": "Europe",
+      "m49": "688",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-serbia"
+    },
+    {
+      "code": "RU",
+      "country_or_area": "Russian Federation",
+      "region": "Europe",
+      "m49": "643",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-russia"
+    },
+    {
+      "code": "SB",
+      "country_or_area": "Solomon Islands",
+      "region": "Oceania",
+      "m49": "090",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-solomon-Islands"
+    },
+    {
+      "code": "SC",
+      "country_or_area": "Seychelles",
+      "region": "Africa",
+      "m49": "690",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SD",
+      "country_or_area": "Sudan",
+      "region": "Africa",
+      "m49": "729",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-sudan"
+    },
+    {
+      "code": "SE",
+      "country_or_area": "Sweden",
+      "region": "Europe",
+      "m49": "752",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SG",
+      "country_or_area": "Singapore",
+      "region": "Asia",
+      "m49": "702",
+      "registered_instruments": 8,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SH",
+      "country_or_area": "Saint Helena",
+      "region": "Africa",
+      "m49": "654",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-saint-helena"
+    },
+    {
+      "code": "SI",
+      "country_or_area": "Slovenia",
+      "region": "Europe",
+      "m49": "705",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SJ",
+      "country_or_area": "Svalbard and Jan Mayen Islands",
+      "region": "Europe",
+      "m49": "744",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "SK",
+      "country_or_area": "Slovakia",
+      "region": "Europe",
+      "m49": "703",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-slovakia"
+    },
+    {
+      "code": "SL",
+      "country_or_area": "Sierra Leone",
+      "region": "Africa",
+      "m49": "694",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SM",
+      "country_or_area": "San Marino",
+      "region": "Europe",
+      "m49": "674",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-san-marino"
+    },
+    {
+      "code": "SN",
+      "country_or_area": "Senegal",
+      "region": "Africa",
+      "m49": "686",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SO",
+      "country_or_area": "Somalia",
+      "region": "Africa",
+      "m49": "706",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SR",
+      "country_or_area": "Suriname",
+      "region": "Americas",
+      "m49": "740",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-suriname"
+    },
+    {
+      "code": "SS",
+      "country_or_area": "South Sudan",
+      "region": "Africa",
+      "m49": "728",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-south-sudan"
+    },
+    {
+      "code": "ST",
+      "country_or_area": "Sao Tome and Principe",
+      "region": "Africa",
+      "m49": "678",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SV",
+      "country_or_area": "El Salvador",
+      "region": "Americas",
+      "m49": "222",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "SX",
+      "country_or_area": "Sint Maarten (Dutch part)",
+      "region": "Americas",
+      "m49": "534",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "SY",
+      "country_or_area": "Syrian Arab Republic",
+      "region": "Asia",
+      "m49": "760",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-syria"
+    },
+    {
+      "code": "SZ",
+      "country_or_area": "Eswatini",
+      "region": "Africa",
+      "m49": "748",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "TC",
+      "country_or_area": "Turks and Caicos Islands",
+      "region": "Americas",
+      "m49": "796",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-turks-and-caicos-islands"
+    },
+    {
+      "code": "TD",
+      "country_or_area": "Chad",
+      "region": "Africa",
+      "m49": "148",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "TF",
+      "country_or_area": "French Southern Territories",
+      "region": "Africa",
+      "m49": "260",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "TG",
+      "country_or_area": "Togo",
+      "region": "Africa",
+      "m49": "768",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "TH",
+      "country_or_area": "Thailand",
+      "region": "Asia",
+      "m49": "764",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "TJ",
+      "country_or_area": "Tajikistan",
+      "region": "Asia",
+      "m49": "762",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-tajikistan"
+    },
+    {
+      "code": "TK",
+      "country_or_area": "Tokelau",
+      "region": "Oceania",
+      "m49": "772",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "TL",
+      "country_or_area": "Timor-Leste",
+      "region": "Asia",
+      "m49": "626",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-timor-leste"
+    },
+    {
+      "code": "TM",
+      "country_or_area": "Turkmenistan",
+      "region": "Asia",
+      "m49": "795",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-turkmenistan"
+    },
+    {
+      "code": "TN",
+      "country_or_area": "Tunisia",
+      "region": "Africa",
+      "m49": "788",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "TO",
+      "country_or_area": "Tonga",
+      "region": "Oceania",
+      "m49": "776",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-tonga"
+    },
+    {
+      "code": "TR",
+      "country_or_area": "Türkiye",
+      "region": "Asia",
+      "m49": "792",
+      "registered_instruments": 6,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "TT",
+      "country_or_area": "Trinidad and Tobago",
+      "region": "Americas",
+      "m49": "780",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "TV",
+      "country_or_area": "Tuvalu",
+      "region": "Oceania",
+      "m49": "798",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-tuvalu"
+    },
+    {
+      "code": "TZ",
+      "country_or_area": "United Republic of Tanzania",
+      "region": "Africa",
+      "m49": "834",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "UA",
+      "country_or_area": "Ukraine",
+      "region": "Europe",
+      "m49": "804",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-ukraine"
+    },
+    {
+      "code": "UG",
+      "country_or_area": "Uganda",
+      "region": "Africa",
+      "m49": "800",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "UM",
+      "country_or_area": "United States Minor Outlying Islands",
+      "region": "Oceania",
+      "m49": "581",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "UZ",
+      "country_or_area": "Uzbekistan",
+      "region": "Asia",
+      "m49": "860",
+      "registered_instruments": 1,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "VA",
+      "country_or_area": "Holy See",
+      "region": "Europe",
+      "m49": "336",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-holy-see"
+    },
+    {
+      "code": "VC",
+      "country_or_area": "Saint Vincent and the Grenadines",
+      "region": "Americas",
+      "m49": "670",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-saint-vincent-and-the-grenadines"
+    },
+    {
+      "code": "VE",
+      "country_or_area": "Venezuela (Bolivarian Republic of)",
+      "region": "Americas",
+      "m49": "862",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-venezuela"
+    },
+    {
+      "code": "VG",
+      "country_or_area": "British Virgin Islands",
+      "region": "Americas",
+      "m49": "092",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-british-virgin-islands"
+    },
+    {
+      "code": "VI",
+      "country_or_area": "United States Virgin Islands",
+      "region": "Americas",
+      "m49": "850",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "VN",
+      "country_or_area": "Viet Nam",
+      "region": "Asia",
+      "m49": "704",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "VU",
+      "country_or_area": "Vanuatu",
+      "region": "Oceania",
+      "m49": "548",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-vanuatu"
+    },
+    {
+      "code": "WF",
+      "country_or_area": "Wallis and Futuna Islands",
+      "region": "Oceania",
+      "m49": "876",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "WS",
+      "country_or_area": "Samoa",
+      "region": "Oceania",
+      "m49": "882",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-samoa"
+    },
+    {
+      "code": "YE",
+      "country_or_area": "Yemen",
+      "region": "Asia",
+      "m49": "887",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT",
+      "legal_research_guide_url": "https://guides.loc.gov/law-yemen"
+    },
+    {
+      "code": "YT",
+      "country_or_area": "Mayotte",
+      "region": "Africa",
+      "m49": "175",
+      "registered_instruments": 0,
+      "next_evidence": "LOCATE_OFFICIAL_INSTRUMENT"
+    },
+    {
+      "code": "ZA",
+      "country_or_area": "South Africa",
+      "region": "Africa",
+      "m49": "710",
+      "registered_instruments": 3,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "ZM",
+      "country_or_area": "Zambia",
+      "region": "Africa",
+      "m49": "894",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    },
+    {
+      "code": "ZW",
+      "country_or_area": "Zimbabwe",
+      "region": "Africa",
+      "m49": "716",
+      "registered_instruments": 2,
+      "next_evidence": "ACQUIRE_VERIFIABLE_PROVISION_TEXT"
+    }
+  ],
+  "legal_guide_discovery": {
+    "source_url": "https://guides.loc.gov/nations-world",
+    "status": "BASELINE",
+    "response_sha256": "5217d00602ade8021d42d5bee21d5c571ea67c1201b066d4cd99611581edfbfd",
+    "checked_at": "2026-11-29T04:21:04.300346+00:00",
+    "published_guides": 220,
+    "matched_m49_areas": 214,
+    "missing_registry_areas_with_guide": 85,
+    "interpretation": "Research locators. National publisher, promulgation, applicability and legal text require separate evidence."
+  }
+}
