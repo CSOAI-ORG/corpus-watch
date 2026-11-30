@@ -26,6 +26,7 @@ jobs:
   observe:
     outputs:
       packet: ${{ steps.packet.outcome }}
+      policy_index: ${{ steps.policy-index.outcome }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -81,6 +82,15 @@ jobs:
           path: receipts/
           retention-days: 7
           if-no-files-found: error
+      - name: Retain verified OECD policy comparison
+        id: policy-index
+        if: ${{ !cancelled() && hashFiles('receipts/oecd-ai-policies/manifest.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: oecd-ai-policy-comparison
+          path: receipts/oecd-ai-policies/
+          if-no-files-found: error
+          retention-days: 7
       - name: Deliver candidate packet to the provision-spine intake
         id: packet
         if: ${{ !cancelled() && steps.poll.outputs.candidates == 'true' }}
@@ -159,3 +169,43 @@ jobs:
           commit=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Compare Justice Canada federal Section elements at $revision")
           git push origin "$commit:$data_ref"
           echo "Federal section artifact commit $commit, publisher revision $revision." >> "$GITHUB_STEP_SUMMARY"
+
+  publish-oecd-policy-index:
+    needs: observe
+    if: ${{ !cancelled() && needs.observe.outputs.policy_index == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: oecd-ai-policy-observations
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: oecd-ai-policy-comparison
+          path: ${{ runner.temp }}/policy-observation
+      - name: Retain a monotonic observation on the publisher data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/policy-observation"
+          ref=refs/heads/publisher-data/oecd-ai-policies
+          jq -e '.schema == "csoai.oecd-policy-comparison/1" and .legal_applicability == "UNASSESSED"' "$out/manifest.json" >/dev/null
+          (cd "$out" && jq -r '.files | to_entries[] | (.value.sha256 + "  " + .key)' manifest.json | sha256sum -c -)
+          parents=()
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --depth=1 origin "$ref"
+            prior=$(git rev-parse FETCH_HEAD)
+            before=$(git show "$prior:manifest.json" | jq -r '.observed_at')
+            current=$(jq -r '.observed_at' "$out/manifest.json")
+            if [[ "$current" < "$before" || "$current" == "$before" ]]; then exit 0; fi
+            parents=(-p "$prior")
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/policy-data-index"
+          git read-tree --empty
+          git --work-tree="$out" add -f -- manifest.json index.json.gz differences.json.gz
+          tree=$(git write-tree)
+          tip=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Retain OECD.AI publisher comparison")
+          git push origin "$tip:$ref"

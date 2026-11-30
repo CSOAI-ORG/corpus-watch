@@ -238,6 +238,8 @@ def main():
         current, receipt, candidates = observe(source, previous)
         if current is not None:
             state[source] = current
+        if source == oecd_ai.SOURCE and receipt["status"] != "UNCHECKABLE":
+            oecd_ai.export_receipt(args.output / "oecd-ai-policies", current, receipt)
         receipts.append(receipt)
         events.extend(candidates)
     args.output.mkdir(parents=True, exist_ok=True)
