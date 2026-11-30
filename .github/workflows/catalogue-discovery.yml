@@ -112,3 +112,50 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run provision-spine.yml --repo "$GITHUB_REPOSITORY" --ref main -f discovery_delivery_only=true
+
+  canada-sections:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '7 3 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.profile == 'full' && (inputs.source == 'ca-justice-xml' || inputs.source == '')) ||
+      (github.event_name == 'repository_dispatch' && github.event.client_payload.source == 'ca-justice-xml')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: canada-federal-section-publisher
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Resolve the publisher revision and compare both federal language editions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          revision=$(gh api repos/justicecanada/laws-lois-xml/commits/main --jq .sha)
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          method=$(sha256sum spine/canada_sections.py | cut -d' ' -f1)
+          data_ref=refs/heads/publisher-data/canada-federal
+          prior=$(git ls-remote --heads origin "$data_ref" | cut -f1)
+          parents=()
+          if [ -n "$prior" ]; then
+            git fetch --depth=1 origin "$data_ref"
+            prior=$(git rev-parse FETCH_HEAD)
+            if git show "$prior:manifest.json" | jq -e --arg sha "$revision" --arg method "$method" '.observed_publisher_commit == $sha and .method_sha256 == $method' > /dev/null; then
+              echo "Publisher HEAD still matches $revision. Last observation revision $prior." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            parents=(-p "$prior")
+          fi
+          out="$RUNNER_TEMP/canada-sections"
+          python -m spine.canada_sections --work "$RUNNER_TEMP/justice-canada" --out "$out" --revision "$revision"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/canada-data-index"
+          git read-tree --empty
+          git --work-tree="$out" add -f -- manifest.json documents.jsonl.gz eng.jsonl.gz fra.jsonl.gz differences.jsonl.gz
+          tree=$(git write-tree)
+          commit=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Compare Justice Canada federal Section elements at $revision")
+          git push origin "$commit:$data_ref"
+          echo "Federal section artifact commit $commit, publisher revision $revision." >> "$GITHUB_STEP_SUMMARY"
