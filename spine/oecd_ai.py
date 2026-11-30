@@ -85,3 +85,37 @@ def frozen_index():
     if len(rows) != meta["rows"]:
         raise ValueError("Incomplete frozen OECD index")
     return rows
+
+
+def export_receipt(directory, current, observation):
+    """Publish a dated comparison to the retained 30 November baseline."""
+    baseline = frozen_index()
+    current_bytes = encode(current)
+    if (sha256(current_bytes).hexdigest() != observation["index_sha256"]
+            or len(current) != observation["identified_entries"]):
+        raise ValueError("OECD observation and exported identifiers disagree")
+    states = Counter()
+    changes = []
+    for ident in sorted(set(baseline) | set(current)):
+        before = baseline.get(ident)
+        after = current.get(ident)
+        state = ("ADDED" if before is None else "ABSENT" if after is None else
+                 "UNCHANGED" if before == after else "REVISED")
+        states[state] += 1
+        if state != "UNCHANGED":
+            changes.append([ident, state, before, after])
+    directory.mkdir(parents=True, exist_ok=True)
+    artifacts = {}
+    for name, raw in [("index.json.gz", current_bytes), ("differences.json.gz", encode(changes))]:
+        packed = gzip.compress(raw, mtime=0)
+        (directory / name).write_bytes(packed)
+        artifacts[name] = {"sha256":sha256(packed).hexdigest(), "bytes":len(packed),
+                           "decompressed_sha256":sha256(raw).hexdigest()}
+    manifest = {"schema":"csoai.oecd-policy-comparison/1", "source":URL,
+                "observed_at":observation["checked_at"], "entries":len(current),
+                "country_codes":observation["country_codes"], "organisation_codes":observation["organisation_codes"],
+                "binding_labels_as_published":observation["binding_labels_as_published"],
+                "baseline_sha256":sha256(encode(baseline)).hexdigest(), "current_sha256":observation["index_sha256"],
+                "full_page_count":observation["pages"], "page_observations_sha256":observation["page_observations_sha256"],
+                "comparison_counts":dict(states), "files":artifacts, "legal_applicability":"UNASSESSED"}
+    (directory / "manifest.json").write_bytes(encode(manifest) + b"\n")
