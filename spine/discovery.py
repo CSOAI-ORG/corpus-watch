@@ -12,12 +12,13 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 
-from . import eu_amending_acts, issuer_directories, legal_guides
+from . import eu_amending_acts, issuer_directories, legal_guides, oecd_ai
 
 
 # full = enumerated publisher collection, window = bounded publisher feed/page.
 SOURCES = {
     **issuer_directories.SOURCES,
+    oecd_ai.SOURCE: ("full", oecd_ai.URL),
     eu_amending_acts.SOURCE: ('window', eu_amending_acts.URL),
     legal_guides.ID: ("full", legal_guides.URL),
     'ca-justice-xml': ('full', 'https://api.github.com/repos/justicecanada/laws-lois-xml/git/trees/main?recursive=1'),
@@ -54,7 +55,10 @@ class ActLinks(HTMLParser):
 
 
 def rows(source, data):
-    if source == legal_guides.ID:
+    if source == oecd_ai.SOURCE:
+        for key, row in json.loads(data)["entries"].items():
+            yield key, row[0], row[1:]
+    elif source == legal_guides.ID:
         for guide in legal_guides.entries(data):
             yield guide["identifier"], guide["directory_url"], guide
     elif source in issuer_directories.SOURCES:
@@ -180,7 +184,9 @@ def observe(source, previous, getter=fetch):
     scope, url = SOURCES[source]
     receipt = {'source': source, 'scope': scope, 'url': url, 'started_at': dt.datetime.now(dt.timezone.utc).isoformat()}
     try:
-        data = getter(url)
+        data = oecd_ai.fetch_collection(getter) if source == oecd_ai.SOURCE else getter(url)
+        if source == oecd_ai.SOURCE:
+            receipt.update(oecd_ai.describe(data))
         current = parse(source, data)
         if source in issuer_directories.SOURCES:
             receipt['observation_kind'] = 'INSTITUTIONAL_DIRECTORY'
@@ -226,7 +232,10 @@ def main():
     for source, (scope, _) in SOURCES.items():
         if scope != args.profile or (args.source and source != args.source):
             continue
-        current, receipt, candidates = observe(source, state.get(source))
+        previous = state.get(source)
+        if source == oecd_ai.SOURCE and previous is None:
+            previous = oecd_ai.frozen_index()
+        current, receipt, candidates = observe(source, previous)
         if current is not None:
             state[source] = current
         receipts.append(receipt)
