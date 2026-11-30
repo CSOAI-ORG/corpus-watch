@@ -12,12 +12,13 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 
-from . import eu_amending_acts, issuer_directories, legal_guides, oecd_ai
+from . import eu_amending_acts, issuer_directories, japan_updates, legal_guides, oecd_ai
 
 
 # full = enumerated publisher collection, window = bounded publisher feed/page.
 SOURCES = {
     **issuer_directories.SOURCES,
+    japan_updates.SOURCE: ("window", japan_updates.URL),
     oecd_ai.SOURCE: ("full", oecd_ai.URL),
     eu_amending_acts.SOURCE: ('window', eu_amending_acts.URL),
     legal_guides.ID: ("full", legal_guides.URL),
@@ -58,6 +59,8 @@ def rows(source, data):
     if source == oecd_ai.SOURCE:
         for key, row in json.loads(data)["entries"].items():
             yield key, row[0], row[1:]
+    elif source == japan_updates.SOURCE:
+        yield from japan_updates.entries(data)
     elif source == legal_guides.ID:
         for guide in legal_guides.entries(data):
             yield guide["identifier"], guide["directory_url"], guide
