@@ -1,0 +1,56 @@
+{
+ "schema": "csoai.provision/0.1",
+ "provision_id": "EU-mdr-2017:59",
+ "label": "EU-mdr-2017 Article 59",
+ "instrument": "EU-mdr-2017",
+ "ladder": "HASH_ONLY",
+ "evidence_kind": "UNTRIAGED",
+ "frozen_sha256": "78b77e362c7779d942b52b8179b6996081c183cb20d1fe9d8505acfeb9d3d086",
+ "sha256_v1": "",
+ "sha256_v2": "",
+ "source_state": "UNKNOWN",
+ "truncated_in_v1": false,
+ "jurisdiction": "EU",
+ "change_since_oj": "NOT_CHECKED",
+ "change_edits": null,
+ "sha256_current": "",
+ "agent_register_kinds": [],
+ "predicate_shortlist": false,
+ "related_axes": [],
+ "predicates": [],
+ "capsules_bound": 0,
+ "obligations": [
+  {
+   "obligation_id": "EU-mdr-2017:59/p2/s1",
+   "paragraph": "2",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "The Member State shall inform the Commission and the other Member States of any decision to authorise the placing on the market or putting into service of a device in accordance with paragraph 1 where such authorisation is granted for use other than for a single patient."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:59/p3/s1",
+   "paragraph": "3",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 114(3)."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:59/p3/s2",
+   "paragraph": "3",
+   "addressee": "AUTHORITY",
+   "modality": "duty",
+   "evidence_kind": "AUTHORITY",
+   "rule": "addressee-is-public-body",
+   "status": "DRAFT",
+   "text": "On duly justified imperative grounds of urgency relating to the health and safety of humans, the Commission shall adopt immediately applicable implementing acts in accordance with the procedure referred to in Article 114(4)."
+  }
+ ],
+ "door": "/api/evidence-bundle?provision=EU-mdr-2017:59",
+ "disclaimer": "Obligation rows are DRAFT machine cuts (counsel_confirmed=false). Measurement, not certification."
+}

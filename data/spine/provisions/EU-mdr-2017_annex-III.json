@@ -1,0 +1,76 @@
+{
+ "schema": "csoai.provision/0.1",
+ "provision_id": "EU-mdr-2017:annex-III",
+ "label": "EU-mdr-2017 Annex III",
+ "instrument": "EU-mdr-2017",
+ "ladder": "HASH_ONLY",
+ "evidence_kind": "SUBMITTED",
+ "frozen_sha256": "78b2781cedcc8f92c50890c50a3a1fe9ba46bfcf41226b739253df5b244b48d4",
+ "sha256_v1": "",
+ "sha256_v2": "",
+ "source_state": "UNKNOWN",
+ "truncated_in_v1": false,
+ "jurisdiction": "EU",
+ "change_since_oj": "NOT_CHECKED",
+ "change_edits": null,
+ "sha256_current": "",
+ "agent_register_kinds": [],
+ "predicate_shortlist": false,
+ "related_axes": [],
+ "predicates": [],
+ "capsules_bound": 0,
+ "obligations": [
+  {
+   "obligation_id": "EU-mdr-2017:annex-III/p0/s1",
+   "paragraph": "0",
+   "addressee": "manufacturer",
+   "modality": "duty",
+   "evidence_kind": "SUBMITTED",
+   "rule": "documentation",
+   "status": "DRAFT",
+   "text": "ANNEX III\nTECHNICAL DOCUMENTATION ON POST-MARKET SURVEILLANCE\nThe technical documentation on post-market surveillance to be drawn up by the manufacturer in accordance with Articles 83 to 86 shall be presented in a clear, organised, readily searchable and unambiguous manner and shall include in particular the elements described in this Annex.\n1.1."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-III/p84/s1",
+   "paragraph": "84",
+   "addressee": "manufacturer",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "The manufacturer shall prove in a post-market surveillance plan that it complies with the obligation referred to in Article 83."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-III/p84/s2",
+   "paragraph": "84",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "(a)\nThe post-market surveillance plan shall address the collection and utilization of available information, in particular:\n—\ninformation concerning serious incidents, including information from PSURs, and field safety corrective actions;\n—\nrecords referring to non-serious incidents and data on any undesirable side-effects;\n—\ninformation from trend reporting;\n—\nrelevant specialist or technical literature, databases and/or registers;\n—\ninformation, including feedbacks and complaints, provided by users, distributors and importers; and\n—\npublicly available information about similar medical devices."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-III/p84/s3",
+   "paragraph": "84",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "(b)\nThe post-market surveillance plan shall cover at least:\n—\na proactive and systematic process to collect any information referred to in point (a)."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-III/p84/s4",
+   "paragraph": "84",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "SUBMITTED",
+   "rule": "risk-management",
+   "status": "DRAFT",
+   "text": "The process shall allow a correct characterisation of the performance of the devices and shall also allow a comparison to be made between the device and similar products available on the market;\n—\neffective and appropriate methods and processes to assess the collected data;\n—\nsuitable indicators and threshold values that shall be used in the continuous reassessment of the benefit-risk analysis and of the risk management as referred to in Section 3 of Annex I;\n—\neffective and appropriate methods and tools to investigate complaints and analyse market-related experience collected in the field;\n—\nmethods and protocols to manage the events subject to the trend report as provided for in Article 88"
+  }
+ ],
+ "door": "/api/evidence-bundle?provision=EU-mdr-2017:annex-III",
+ "disclaimer": "Obligation rows are DRAFT machine cuts (counsel_confirmed=false). Measurement, not certification."
+}
