@@ -1,6 +1,6 @@
 {
-  "archive_bytes": 284969374,
-  "archive_sha256": "fe666262f2e3718ca1ed4ebc78f29ba81516b66877ee8ef280c94e6fdb8379ff",
+  "archive_bytes": 276452805,
+  "archive_sha256": "319b8cf11174d4d2c172d1f7d37572cb38c51c4bb4785dfb698749a00030e174",
   "columns": {
     "articles": [
       "revision",
@@ -28,39 +28,39 @@
     ]
   },
   "comparison_counts": {
-    "ABSENT_LOCATOR": 269,
-    "ADDED_LOCATOR": 2797,
-    "MATCHED": 416717,
-    "TEXT_DIFFERED": 5499
+    "ABSENT_LOCATOR": 267,
+    "ADDED_LOCATOR": 2696,
+    "MATCHED": 396337,
+    "TEXT_DIFFERED": 5301
   },
   "counts": {
     "ambiguous_adjacent_pairs_skipped": 218,
-    "article_elements": 987962,
-    "compared_edition_pairs": 1160,
-    "editions": 10373,
-    "future_flag_editions": 1321,
-    "without_article_elements": 846
+    "article_elements": 967384,
+    "compared_edition_pairs": 1102,
+    "editions": 10316,
+    "future_flag_editions": 1319,
+    "without_article_elements": 847
   },
   "files": {
     "articles.jsonl.gz": {
-      "bytes": 41443205,
-      "sha256": "4688a144b1aacba6c27bb48b0aa67ae4a2cac38ad741f0d0454e4532bd72056d"
+      "bytes": 40649328,
+      "sha256": "eaa6a601e351a99cea8ef568237f06d8a669033eddec7542bc79f0ad4ee0593a"
     },
     "differences.jsonl.gz": {
-      "bytes": 625031,
-      "sha256": "6008e281b6165640a4edc27ed3862c3f368671655ca2140e899a732fe3ee2878"
+      "bytes": 601935,
+      "sha256": "3cec560a5cd9318f0170ce3b3783a784469fd2660f5aa4c0207199b8f2d56299"
     },
     "documents.jsonl.gz": {
-      "bytes": 615963,
-      "sha256": "0db8272d8f096ada82080ea8c18280f1a54e5befffdc55ac523f7d5a7a6f0ced"
+      "bytes": 612800,
+      "sha256": "c3555b4f9813708d06eb0ab20d977edcf25090ae103cb5538b690a6f9551362e"
     }
   },
   "images_forms": "OUTSIDE_XML_ONLY_DISTRIBUTION",
-  "laws_in_distribution": 8995,
+  "laws_in_distribution": 8996,
   "legal_effect": "UNASSESSED",
   "locator_method": "Law revision, top-level LawBody division and occurrence, Article Num and occurrence. Moving a provision can change its locator. Comparison uses NFC rendered Article text with collapsed whitespace.",
   "method_sha256": "f20d4bdca08d019fb657d245228acaccca4298be404e9854cd603c36daf09141",
-  "observed_at": "2026-12-01T03:00:27.378962+00:00",
+  "observed_at": "2026-12-01T20:53:11.477841+00:00",
   "schema": "csoai.egov-jp-article-index/1",
   "scope": "XML-only bulk distribution, including publisher-marked prospective editions. Co-published adjacent dated editions are compared within the same law. The official bulk CSV and every XML edition are reconciled.",
   "source_url": "https://laws.e-gov.go.jp/bulkdownload?file_section=1&only_xml_flag=true"
