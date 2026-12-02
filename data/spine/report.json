@@ -670,7 +670,7 @@
    "32024R2847:13",
    "32024R2847:19"
   ],
-  "discovery_candidates": 186
+  "discovery_candidates": 218
  },
  "drift": {
   "baseline": true
@@ -808,12 +808,12 @@
   "obligations.jsonl": "e80565e1d1daa57ca06a568087afb508206d99512059486a527876510981492d",
   "provision_state.jsonl": "8463515c68131530e4d0258bd92183d54e824744de5fb963c9b3020f4dfd86b6",
   "stale_drafts.jsonl": "6f72cde854880b3bfe741cbfe37d0a885fd475bf26c867e1de0917de60bc6c0d",
-  "discovery_candidates.jsonl": "ab356a32c1b2e17b95501760f1930f956a13e5b126750ff98f8f1a3f4f8b4753"
+  "discovery_candidates.jsonl": "04130c5a1423a8b7c96c78d91b5c04ac97903853f75872e871af8d5fe5137e27"
  },
  "catalogue_delivery": {
   "state": "REVIEW_QUEUE_AVAILABLE",
   "predecessor": "HASH_VERIFIED",
-  "packets_verified": 9,
+  "packets_verified": 10,
   "scope": "retained official publisher candidate artifacts plus the hash-verified predecessor ledger",
   "authority": "review_intake_only"
  }
