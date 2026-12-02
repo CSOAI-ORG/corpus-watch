@@ -84,7 +84,8 @@ def _jsonl(path: str | None) -> list[dict]:
 
 ENGINE_FIELDS = ("instrument_id", "wave", "adapter", "source_url", "resolved_url", "gate", "bytes_identical_to_frozen",
                  "change_vs_frozen", "method", "reproduced", "current_sha256", "resplit_class", "resplit_method",
-                 "current_law_source", "licence_republish", "licence_basis", "carried_forward")
+                 "current_law_source", "current_law_method", "current_law_reference", "licence_republish", "licence_basis",
+                 "carried_forward")
 
 
 def run(out: str, frozen_src: str = FROZEN_URL, coverage_src: str = COVERAGE_URL,
@@ -219,8 +220,8 @@ def run(out: str, frozen_src: str = FROZEN_URL, coverage_src: str = COVERAGE_URL
 
     # ── agent register: join, flag stale drafts, two-method agreement ───────
     llm = _jsonl(llm_register)
-    cls_by = {p["provision_id"]: ("AMENDED" if "AMENDED" in (p.get("v3_class"), p.get("current_law_class"), p.get("change_vs_frozen"))
-                                  else "DELETED" if "DELETED" in (p.get("v3_class"), p.get("current_law_class")) else p.get("v3_class"))
+    cls_by = {p["provision_id"]: ("AMENDED" if {"AMENDED", "AMENDED_BY_REFERENCE"} & {p.get("v3_class"), p.get("current_law_class"), p.get("change_vs_frozen")}
+                                  else "DELETED" if {"DELETED", "REVOKED_BY_REFERENCE"} & {p.get("v3_class"), p.get("current_law_class")} else p.get("v3_class"))
               for p in built["provisions"]}
     pmap = {p["provision_id"]: p for p in built["provisions"]}
     stale_rows = []
@@ -383,6 +384,7 @@ def state_row(p: dict) -> dict:
     keep = ("provision_id", "instrument_id", "jurisdiction", "label", "wave", "adapter", "source_url", "resolved_url",
             "gate", "bytes_identical_to_frozen", "frozen_sha256", "change_vs_frozen", "method", "reproduced",
             "current_sha256", "resplit_class", "resplit_method", "current_law_class", "current_law_source",
+            "current_law_method", "current_law_reference",
             "ladder", "evidence_kind", "licence_republish", "licence_basis", "carried_forward",
             "v1_sha256", "v2_sha256", "v3_sha256", "v1_recipe", "truncated_in_v1", "state")
     r = {k: p.get(k) for k in keep}
