@@ -1,0 +1,36 @@
+{
+ "schema": "csoai.provision/0.1",
+ "provision_id": "EE-iks-2018:para40",
+ "label": "EE-iks-2018 § 40",
+ "instrument": "EE-iks-2018",
+ "ladder": "SOURCE_RECOVERED",
+ "evidence_kind": "NONE",
+ "frozen_sha256": "ed035cda6fd5eb28541810c07b9fb9a284f57827a6ca39b7a74281540a222097",
+ "sha256_v1": "",
+ "sha256_v2": "ed035cda6fd5eb28541810c07b9fb9a284f57827a6ca39b7a74281540a222097",
+ "source_state": "REPRODUCED",
+ "truncated_in_v1": false,
+ "jurisdiction": "EE",
+ "change_since_oj": "UNCHANGED",
+ "change_edits": 0,
+ "sha256_current": "ed035cda6fd5eb28541810c07b9fb9a284f57827a6ca39b7a74281540a222097",
+ "agent_register_kinds": [],
+ "predicate_shortlist": false,
+ "related_axes": [],
+ "predicates": [],
+ "capsules_bound": 0,
+ "obligations": [
+  {
+   "obligation_id": "EE-iks-2018:para40/none",
+   "paragraph": null,
+   "addressee": null,
+   "modality": null,
+   "evidence_kind": "NONE",
+   "rule": "no-duty-sentence",
+   "status": "DRAFT",
+   "text": null
+  }
+ ],
+ "door": "/api/evidence-bundle?provision=EE-iks-2018:para40",
+ "disclaimer": "Obligation rows are DRAFT machine cuts (counsel_confirmed=false). Measurement, not certification."
+}
