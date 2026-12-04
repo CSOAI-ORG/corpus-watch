@@ -11,13 +11,24 @@ name: provision-spine
 on:
   schedule:
     - cron: '41 4 * * *'          # daily 04:41 UTC
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      measure_estonia_only:
+        description: Measure the Estonian current-law shard and retain evidence without changing global aggregates
+        default: false
+        type: boolean
+      discovery_delivery_only:
+        description: Refresh only publisher review work on the existing spine review branch
+        default: false
+        type: boolean
 permissions:
+  actions: read
   contents: write
   pull-requests: write
 concurrency: { group: provision-spine, cancel-in-progress: false }
 jobs:
   plan:
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.discovery_delivery_only }}
     runs-on: ubuntu-latest
     outputs:
       adapters: ${{ steps.p.outputs.adapters }}
@@ -29,7 +40,14 @@ jobs:
       - name: offline tests (fail-closed guards)
         run: PYTHONPATH=. pytest -q tests
       - id: p
-        run: echo "adapters=$(PYTHONPATH=. python -m spine.engine --inputs data/inputs --out /tmp/plan --list-adapters)" >> "$GITHUB_OUTPUT"
+        env:
+          ESTONIA_ONLY: ${{ inputs.measure_estonia_only }}
+        run: |
+          if [ "$ESTONIA_ONLY" = true ]; then
+            echo 'adapters=["ee_riigi_teataja"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "adapters=$(PYTHONPATH=. python -m spine.engine --inputs data/inputs --out /tmp/plan --list-adapters)" >> "$GITHUB_OUTPUT"
+          fi
 
   shard:
     needs: plan
@@ -62,7 +80,7 @@ jobs:
 
   aggregate:
     needs: [plan, shard]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && !inputs.measure_estonia_only
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -83,6 +101,27 @@ jobs:
           [ -f data/inputs/agent_register_index.jsonl ] && ARGS="--agent-register data/inputs/agent_register_index.jsonl"
           # exit 2 here = CELLAR (EU-six) unreachable or unstable: red, no PR
           PYTHONPATH=. python -m spine.pipeline --out data/spine --inputs data/inputs --shards shards $ARGS
+      - name: Deliver retained publisher candidates into the hash-bound spine report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          args=()
+          previous=$(git ls-remote --heads origin refs/heads/spine/daily)
+          prior_ref=HEAD
+          if [ -n "$previous" ]; then
+            git fetch --depth=1 origin refs/heads/spine/daily
+            prior_ref=FETCH_HEAD
+          fi
+          if git cat-file -e "$prior_ref:data/spine/report.json"; then
+            git show "$prior_ref:data/spine/report.json" > "$RUNNER_TEMP/previous-report.json"
+            args+=(--previous-report "$RUNNER_TEMP/previous-report.json")
+            if jq -e '.files_sha256["discovery_candidates.jsonl"] != null' "$RUNNER_TEMP/previous-report.json" >/dev/null; then
+              git show "$prior_ref:data/spine/discovery_candidates.jsonl" > "$RUNNER_TEMP/previous-rows.jsonl"
+              args+=(--previous-rows "$RUNNER_TEMP/previous-rows.jsonl")
+            fi
+          fi
+          python -m spine.catalogue_delivery --out data/spine "${args[@]}"
       - name: anything moved?
         id: diff
         run: |
@@ -105,3 +144,44 @@ jobs:
         run: |
           echo "::error::at least one authority shard failed (unreachable or unstable); see report.md missing_shards"
           exit 1
+
+  catalogue-delivery:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.discovery_delivery_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: spine/daily
+          path: review
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/spine/report.json
+            /data/spine/discovery_candidates.jsonl
+      - name: Verify source packets and update the existing review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/delivery-input"
+          target=review/data/spine
+          cp "$target/report.json" "$RUNNER_TEMP/delivery-input/report.json"
+          args=(--previous-report "$RUNNER_TEMP/delivery-input/report.json")
+          if jq -e '.files_sha256["discovery_candidates.jsonl"] != null' "$target/report.json" >/dev/null; then
+            cp "$target/discovery_candidates.jsonl" "$RUNNER_TEMP/delivery-input/previous.jsonl"
+            args+=(--previous-rows "$RUNNER_TEMP/delivery-input/previous.jsonl")
+          fi
+          python -m spine.catalogue_delivery --out "$target" "${args[@]}"
+          cd review
+          git add --sparse -- data/spine/report.json data/spine/discovery_candidates.jsonl
+          if ! git diff --cached --quiet; then
+            git -c user.name='Council provision spine' -c user.email='research@councilof.ai' commit -m 'Receive publisher candidates for scope review'
+            git push origin HEAD:refs/heads/spine/daily
+          fi
+          echo "Review snapshot: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

@@ -27,6 +27,7 @@ from . import corpus as C
 # an explicit 'not verified' / 'unknown' always wins (withhold), whatever else the string says.
 LICENCE_RULES = [
     ("WITHHOLD", r"not verified|not re-verified|not re-read|unknown|not separately verified|not stated|all rights reserved|proprietary|paywall", None),
+    ("PERMIT", r"estonia copyright act § 5\(3\)", "Estonia Copyright Act § 5(3), legislation excluded"),
     ("PERMIT", r"2011/833", "EU reuse Decision 2011/833/EU"),
     ("PERMIT", r"open government licence", "Open Government Licence v3.0"),
     ("PERMIT", r"17 u\.s\.c\. 105|us public domain", "US federal government work, 17 U.S.C. 105"),

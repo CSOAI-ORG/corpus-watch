@@ -1,0 +1,45 @@
+{
+  "schema": "csoai.estonia-current-law-readback/1",
+  "measured_at": "2026-11-29T04:20:49.558131+00:00",
+  "readback_document": {
+    "adapter": "ee_riigi_teataja",
+    "bytes": 160236,
+    "bytes_identical_to_frozen": true,
+    "bytes_stable": true,
+    "celex": null,
+    "classes": {
+      "UNCHANGED": 78
+    },
+    "format": "markup",
+    "frozen_document_sha256": "89b2112319a0c4282aa0ab1ff85174abfcc6b1d7a827c32fdd6f2ca2aba8f387",
+    "gate": "STABLE",
+    "instrument_id": "EE-iks-2018",
+    "jurisdiction": "EE",
+    "provisions_frozen": 78,
+    "resolved_url": "https://www.riigiteataja.ee/public-api/api/v1/akt/130062026052/xml",
+    "sha256_fetch1": "89b2112319a0c4282aa0ab1ff85174abfcc6b1d7a827c32fdd6f2ca2aba8f387",
+    "sha256_fetch2": "89b2112319a0c4282aa0ab1ff85174abfcc6b1d7a827c32fdd6f2ca2aba8f387",
+    "url": "https://www.riigiteataja.ee/et/akt/IKS",
+    "version_current": "130062026052"
+  },
+  "distinct_reproduced_provision_digests": 78,
+  "legal_applicability": "UNASSESSED",
+  "historical_version_comparison": {
+    "earlier_edition": "https://www.riigiteataja.ee/public-api/api/v1/akt/106032026010/xml",
+    "earlier_xml_sha256": "349db0fa98cc5931767fdb28e9358485c69f95d8771df1bc991de1ebdd6b1cf7",
+    "later_edition": "https://www.riigiteataja.ee/public-api/api/v1/akt/130062026052/xml",
+    "later_xml_sha256": "89b2112319a0c4282aa0ab1ff85174abfcc6b1d7a827c32fdd6f2ca2aba8f387",
+    "section_text_sha256_algorithm": "SHA-256 on UTF-8 extracted section for this historical pair",
+    "source_sections_before": 78,
+    "source_sections_after": 78,
+    "only_in_earlier": [],
+    "only_in_later": [],
+    "changed_in_both": [
+      {
+        "section": "para53",
+        "previous_sha256": "3033bbccf40f2e76d6dc90f51f95ce300af19b3e27e894af208af3f1d7be48f4",
+        "current_sha256": "7de37921714bef85b1044c8b71530d34cb0000693622108db81fbf355f732f60"
+      }
+    ]
+  }
+}

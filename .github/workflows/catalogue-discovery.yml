@@ -1,0 +1,262 @@
+name: Official catalogue discovery
+on:
+  schedule:
+    - cron: '7 3 * * *'
+    - cron: '*/5 * * * *'
+  repository_dispatch:
+    types: [official-catalogue-change]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Publisher collection to read
+        type: choice
+        options: [window, full]
+        default: window
+      source:
+        description: Optional configured publisher ID
+        type: string
+        required: false
+      replay_canada_previous_revision:
+        description: Compare one real previous Justice Canada publisher version without changing the live index baseline
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  observe:
+    outputs:
+      packet: ${{ steps.packet.outcome }}
+      japan_change: ${{ steps.poll.outputs.japan_change }}
+      policy_index: ${{ steps.policy-index.outcome }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PROFILE: ${{ (inputs.profile == 'full' || github.event.client_payload.profile == 'full' || github.event.schedule == '7 3 * * *') && 'full' || 'window' }}
+      REPLAY_CANADA: ${{ github.event_name == 'workflow_dispatch' && inputs.replay_canada_previous_revision }}
+      SOURCE: ${{ inputs.source || github.event.client_payload.source || '' }}
+    concurrency:
+      group: catalogue-${{ (inputs.profile == 'full' || github.event.client_payload.profile == 'full' || github.event.schedule == '7 3 * * *') && 'full' || 'window' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore latest observations for this collection
+        id: previous
+        uses: actions/cache/restore@v4
+        with:
+          path: .catalogue-state/
+          key: official-index-v1-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: official-index-v1-${{ env.PROFILE }}-
+      - name: Check official sources and compare their published identifiers
+        id: poll
+        shell: bash
+        run: |
+          set -eu
+          state=.catalogue-state/index.json
+          before=$(test ! -f "$state" || sha256sum "$state")
+          result=0
+          extra=()
+          if [ -n "$SOURCE" ]; then extra=(--source "$SOURCE"); fi
+          if [ "$GITHUB_EVENT_NAME" = repository_dispatch ] && [ -z "$SOURCE" ]; then exit 1; fi
+          if [ "$REPLAY_CANADA" = true ]; then
+            test "$PROFILE" = full && test "$SOURCE" = ca-justice-xml
+            python3 -m spine.canada_revision_replay --out receipts
+          else
+            python3 -m spine.discovery --profile "$PROFILE" --state "$state" --output receipts "${extra[@]}" || result=$?
+            test -f "$state"
+            if [ "$(sha256sum "$state")" != "$before" ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+          fi
+          test -f receipts/receipt.json
+          if jq -s -e 'any(.[]; .source == "jp-egov-xml-updates")' receipts/review-queue.jsonl >/dev/null; then
+            echo 'japan_change=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [ -s receipts/review-queue.jsonl ]; then
+            jq -n --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" --arg sha "$GITHUB_SHA" '{run_id:$run,attempt:$attempt,sha:$sha}' > receipts/delivery.json
+            echo 'candidates=true' >> "$GITHUB_OUTPUT"
+          fi
+          exit "$result"
+      - name: Reconcile registered jurisdictions with the UN M49 country and area table
+        if: ${{ !cancelled() && env.PROFILE == 'full' && env.SOURCE == '' }}
+        run: python3 -m spine.geography --catalogue-receipt receipts/receipt.json --out receipts/geographic-coverage.json
+      - name: Retain source receipts and review candidates
+        id: receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-catalogue-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipts/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Retain verified OECD policy comparison
+        id: policy-index
+        if: ${{ !cancelled() && hashFiles('receipts/oecd-ai-policies/manifest.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: oecd-ai-policy-comparison
+          path: receipts/oecd-ai-policies/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Deliver candidate packet to the provision-spine intake
+        id: packet
+        if: ${{ !cancelled() && steps.poll.outputs.candidates == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-catalogue-candidates-v1
+          path: |
+            receipts/delivery.json
+            receipts/receipt.json
+            receipts/review-queue.jsonl
+          retention-days: 90
+          if-no-files-found: error
+      - name: Persist observed index only after its receipt is retained
+        if: ${{ !cancelled() && steps.poll.outputs.changed == 'true' && steps.receipts.outcome == 'success' && (steps.poll.outputs.candidates != 'true' || steps.packet.outcome == 'success') }}
+        uses: actions/cache/save@v4
+        with:
+          path: .catalogue-state/
+          key: official-index-v1-${{ env.PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  request-delivery:
+    needs: observe
+    if: ${{ !cancelled() && needs.observe.outputs.packet == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Request bounded review-queue delivery after the packet was retained
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run provision-spine.yml --repo "$GITHUB_REPOSITORY" --ref main -f discovery_delivery_only=true
+
+  canada-sections:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '7 3 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.profile == 'full' && (inputs.source == 'ca-justice-xml' || inputs.source == '')) ||
+      (github.event_name == 'repository_dispatch' && github.event.client_payload.source == 'ca-justice-xml')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: canada-federal-section-publisher
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Resolve the publisher revision and compare both federal language editions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          revision=$(gh api repos/justicecanada/laws-lois-xml/commits/main --jq .sha)
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          method=$(sha256sum spine/canada_sections.py | cut -d' ' -f1)
+          data_ref=refs/heads/publisher-data/canada-federal
+          prior=$(git ls-remote --heads origin "$data_ref" | cut -f1)
+          parents=()
+          if [ -n "$prior" ]; then
+            git fetch --depth=1 origin "$data_ref"
+            prior=$(git rev-parse FETCH_HEAD)
+            if git show "$prior:manifest.json" | jq -e --arg sha "$revision" --arg method "$method" '.observed_publisher_commit == $sha and .method_sha256 == $method' > /dev/null; then
+              echo "Publisher HEAD still matches $revision. Last observation revision $prior." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            parents=(-p "$prior")
+          fi
+          out="$RUNNER_TEMP/canada-sections"
+          python -m spine.canada_sections --work "$RUNNER_TEMP/justice-canada" --out "$out" --revision "$revision"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/canada-data-index"
+          git read-tree --empty
+          git --work-tree="$out" add -f -- manifest.json documents.jsonl.gz eng.jsonl.gz fra.jsonl.gz differences.jsonl.gz
+          tree=$(git write-tree)
+          commit=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Compare Justice Canada federal Section elements at $revision")
+          git push origin "$commit:$data_ref"
+          echo "Federal section artifact commit $commit, publisher revision $revision." >> "$GITHUB_STEP_SUMMARY"
+
+  publish-oecd-policy-index:
+    needs: observe
+    if: ${{ !cancelled() && needs.observe.outputs.policy_index == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: oecd-ai-policy-observations
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: oecd-ai-policy-comparison
+          path: ${{ runner.temp }}/policy-observation
+      - name: Retain a monotonic observation on the publisher data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/policy-observation"
+          ref=refs/heads/publisher-data/oecd-ai-policies
+          jq -e '.schema == "csoai.oecd-policy-comparison/1" and .legal_applicability == "UNASSESSED"' "$out/manifest.json" >/dev/null
+          (cd "$out" && jq -r '.files | to_entries[] | (.value.sha256 + "  " + .key)' manifest.json | sha256sum -c -)
+          parents=()
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --depth=1 origin "$ref"
+            prior=$(git rev-parse FETCH_HEAD)
+            before=$(git show "$prior:manifest.json" | jq -r '.observed_at')
+            current=$(jq -r '.observed_at' "$out/manifest.json")
+            if [[ "$current" < "$before" || "$current" == "$before" ]]; then exit 0; fi
+            parents=(-p "$prior")
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/policy-data-index"
+          git read-tree --empty
+          git --work-tree="$out" add -f -- manifest.json index.json.gz differences.json.gz
+          tree=$(git write-tree)
+          tip=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Retain OECD.AI publisher comparison")
+          git push origin "$tip:$ref"
+
+  japan-articles:
+    needs: observe
+    if: >-
+      !cancelled() && (
+        needs.observe.outputs.japan_change == 'true' ||
+        (github.event_name == 'schedule' && github.event.schedule == '7 3 * * *') ||
+        (github.event_name == 'workflow_dispatch' && inputs.profile == 'full' && (inputs.source == 'jp-egov-lawlist' || inputs.source == '')) ||
+        (github.event_name == 'repository_dispatch' && github.event.client_payload.source == 'jp-egov-lawlist'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: japan-egov-article-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Acquire and reconcile every XML edition with the publisher CSV
+        run: python -m spine.japan_articles --out "$RUNNER_TEMP/egov-xml"
+      - name: Check and retain the complete article index and scoped edition comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/egov-xml"
+          ref=refs/heads/publisher-data/japan-egov
+          parents=()
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --depth=1 origin "$ref"
+            previous=$(git rev-parse FETCH_HEAD)
+            if git show "$previous:manifest.json" | jq -e --slurpfile current "$out/manifest.json" '.archive_sha256 == $current[0].archive_sha256 and .method_sha256 == $current[0].method_sha256' >/dev/null; then
+              echo "The complete distribution and indexing method match the previous observation." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            parents=(-p "$previous")
+          fi
+          (cd "$out" && jq -r '.files | to_entries[] | (.value.sha256 + "  " + .key)' manifest.json | sha256sum -c -)
+          (cd "$out" && split -b 24M -d -a 3 articles.jsonl.gz article-stream.part- && sha256sum article-stream.part-* > parts.sha256)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/egov-data-index"
+          git read-tree --empty
+          git --work-tree="$out" add -f -- manifest.json documents.jsonl.gz differences.jsonl.gz parts.sha256 'article-stream.part-*'
+          tree=$(git write-tree)
+          commit=$(git -c user.name='Council provision spine' -c user.email='research@csoai.org' commit-tree "$tree" "${parents[@]}" -m "Retain Japan e-Gov XML article index")
+          git push origin "$commit:$ref"
+          echo "Japan XML article observations are retained at $commit. Concatenate numbered parts to reconstruct articles.jsonl.gz." >> "$GITHUB_STEP_SUMMARY"

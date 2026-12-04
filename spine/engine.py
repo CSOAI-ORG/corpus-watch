@@ -88,14 +88,15 @@ def measure_doc(d: dict, gate: bool = True, fetch=None) -> dict:
     try:
         f1 = do(ad, d["url"], ctx)
         t1 = ad.text(f1)
-        m1 = R.measure(d["rows"], t1)
+        measure = getattr(ad, "measure", R.measure)
+        m1 = measure(d["rows"], t1)
         if gate:
             f2 = do(ad, d["url"], ctx)
             if f2["sha256"] == f1["sha256"]:
                 m2 = m1        # identical bytes, deterministic extraction: same hashes by construction
             else:
                 t2 = ad.text(f2)
-                m2 = R.measure(d["rows"], t2)
+                m2 = measure(d["rows"], t2)
     except A.Unreachable as exc:
         # The authority itself refuses automated clients (HTTP 401/403/451 or a bot challenge):
         # BLOCKED, a known route limit. Provisions stay UNKNOWN (never 'unchanged') and are
@@ -118,6 +119,8 @@ def measure_doc(d: dict, gate: bool = True, fetch=None) -> dict:
         rec["sha256_fetch2"] = f2["sha256"]
         rec["bytes_stable"] = f1["sha256"] == f2["sha256"]
         same = R.gate_key(m1) == R.gate_key(m2)
+        if same and f1["sha256"] != f2["sha256"] and ad.name == "ee_riigi_teataja":
+            same = ad.insertion_lister(t1) == ad.insertion_lister(t2)
         rec["gate"] = "STABLE" if same else "UNSTABLE"
         if not same:
             g1, g2 = R.gate_key(m1), R.gate_key(m2)
