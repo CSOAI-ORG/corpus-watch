@@ -1,6 +1,6 @@
 {
-  "archive_bytes": 276969894,
-  "archive_sha256": "e165d4c2f8456be6c2bd79f9c3e17057b95a79df6ca43962e012248e48b698f0",
+  "archive_bytes": 276973410,
+  "archive_sha256": "8c393cb7393581552f54cfb039af8b565a52692e729f6619c86c31cb0b380512",
   "columns": {
     "articles": [
       "revision",
@@ -35,32 +35,32 @@
   },
   "counts": {
     "ambiguous_adjacent_pairs_skipped": 218,
-    "article_elements": 970563,
+    "article_elements": 970567,
     "compared_edition_pairs": 1110,
-    "editions": 10325,
+    "editions": 10327,
     "future_flag_editions": 1327,
     "without_article_elements": 848
   },
   "files": {
     "articles.jsonl.gz": {
-      "bytes": 40772016,
-      "sha256": "4f747bdcb0c9ba9e8f4240d826e574b0a9006f9caa2a351f001ea6794ecf6bf6"
+      "bytes": 40772205,
+      "sha256": "4782927c7576d6c071921c569b5b6ea123384999a7b50a17778017338c1e71c6"
     },
     "differences.jsonl.gz": {
       "bytes": 604007,
       "sha256": "4aab37316419bbeb43c167cc3e1676ee538887158f20f7b5a0fdd3cb569dfa85"
     },
     "documents.jsonl.gz": {
-      "bytes": 613361,
-      "sha256": "e03a7f1b71ba3c8363e076dac54a097c21fee8ee9cbb1b60d38f470a122f77c8"
+      "bytes": 613486,
+      "sha256": "3e7d45f39199a02af041e5b16a89f5bb6aecec9ff3d7bb0337bf11293f31264c"
     }
   },
   "images_forms": "OUTSIDE_XML_ONLY_DISTRIBUTION",
-  "laws_in_distribution": 8997,
+  "laws_in_distribution": 8999,
   "legal_effect": "UNASSESSED",
   "locator_method": "Law revision, top-level LawBody division and occurrence, Article Num and occurrence. Moving a provision can change its locator. Comparison uses NFC rendered Article text with collapsed whitespace.",
   "method_sha256": "f20d4bdca08d019fb657d245228acaccca4298be404e9854cd603c36daf09141",
-  "observed_at": "2026-12-03T18:30:48.870636+00:00",
+  "observed_at": "2026-12-04T18:32:43.018361+00:00",
   "schema": "csoai.egov-jp-article-index/1",
   "scope": "XML-only bulk distribution, including publisher-marked prospective editions. Co-published adjacent dated editions are compared within the same law. The official bulk CSV and every XML edition are reconciled.",
   "source_url": "https://laws.e-gov.go.jp/bulkdownload?file_section=1&only_xml_flag=true"
