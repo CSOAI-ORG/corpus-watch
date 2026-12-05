@@ -263,6 +263,7 @@ class GovInfo(Adapter):
     hosts = ("www.govinfo.gov",)
     latest_version = ("resolved per document: USCODE packages -> newest annual U.S. Code edition on govinfo "
                       "(lags current law by up to one edition); PLAW enrolled laws stay pinned")
+    edition_lags = True   # engine: UNCHANGED vs the newest edition is PINNED_NOT_CHECKED, not current law
 
     def fetch(self, url, ctx):
         cands = CV.govinfo_candidates(url)

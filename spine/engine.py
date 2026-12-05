@@ -229,6 +229,13 @@ def current_law_of(row: dict, m: dict, cur: dict, c3: dict | None, doc: dict, re
         cls, meth = CV.reference_class(ref, row.get("number"), m["class"])
         return cls, meth, ref.get("source")
     if doc.get("current_route", current_route_of(ad)):
+        if getattr(ad, "edition_lags", False) and doc.get("version_current"):
+            # An annual edition lags current law (2 Dec 2026: title 15 newest edition 2024, yet Pub. L.
+            # 119-36 amended 15 U.S.C. 1681b in 2026). A difference from the frozen text is a real
+            # change; "unchanged" against a lagging edition says nothing about current law.
+            cls = m["class"]
+            return (("PINNED_NOT_CHECKED" if cls == "UNCHANGED" else cls), "latest-annual-edition",
+                    doc.get("resolved_url"))
         if doc.get("version_current"):
             return m["class"], "resolved-current-version", doc.get("resolved_url")
         return m["class"], "current-route", None

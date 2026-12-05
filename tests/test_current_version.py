@@ -248,8 +248,10 @@ def test_govinfo_resolves_newest_edition_and_plaw_stays_pinned(tmp_path, monkeyp
     _write(tmp_path, [_row("US-T-USC45:s45", USC_TEXT, "s45", USC), _row("US-T-PL:s1", USC_TEXT, "s1", PLAW)])
     CV._GOVINFO_YEAR.clear()
     got = {r["provision_id"]: r for r in E.run(str(tmp_path), consolidated=False, log=None)["records"]}
-    assert got["US-T-USC45:s45"]["current_law_class"] == "UNCHANGED"
-    assert got["US-T-USC45:s45"]["current_law_method"] == "resolved-current-version"
+    # unchanged against a lagging annual edition is not a statement about current law
+    assert got["US-T-USC45:s45"]["current_law_class"] == "PINNED_NOT_CHECKED"
+    assert got["US-T-USC45:s45"]["current_law_method"] == "latest-annual-edition"
+    assert got["US-T-USC45:s45"]["change_vs_frozen"] == "UNCHANGED"
     assert got["US-T-PL:s1"]["current_law_class"] == "PINNED_NOT_CHECKED"
 
 
@@ -279,3 +281,16 @@ def test_route_without_resolver_stays_pinned_not_checked(tmp_path):
     r = E.run(str(tmp_path), fetch=_inject({u: _html(t)}), consolidated=False, log=None)["records"][0]
     assert r["adapter"] == "us_state_pinned" and r["current_law_class"] == "PINNED_NOT_CHECKED"
     assert r["current_law_method"] == "pinned"
+
+
+def test_govinfo_edition_class_rule():
+    """Newest annual edition lags current law: a measured change is reported; UNCHANGED is not current law."""
+    ad = A.BY_NAME["us_govinfo"]
+    doc = {"current_route": True, "version_current": "USCODE-2024", "resolved_url": "u"}
+    for measured, want in (("AMENDED", "AMENDED"), ("INSERTED", "INSERTED"), ("UNKNOWN", "UNKNOWN"),
+                           ("UNCHANGED", "PINNED_NOT_CHECKED")):
+        cls, meth, src = E.current_law_of({"number": "s45"}, {"class": measured}, {}, None, doc, None, ad)
+        assert (cls, meth, src) == (want, "latest-annual-edition", "u")
+    # resolvers that do serve current law are unaffected
+    au = A.BY_NAME["au_legislation_gov_au"]
+    assert E.current_law_of({"number": "s1"}, {"class": "UNCHANGED"}, {}, None, doc, None, au)[:2] == ("UNCHANGED", "resolved-current-version")
