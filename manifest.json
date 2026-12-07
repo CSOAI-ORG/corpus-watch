@@ -1,6 +1,6 @@
 {
-  "archive_bytes": 276973410,
-  "archive_sha256": "2fe2c944642eed187e1814aca288a5da20eee02f33bb151557d0015bce9db83e",
+  "archive_bytes": 276973430,
+  "archive_sha256": "4f8bcec405f4fe9611eeefcc91a6884d4f442a0172f6d435fdb4aae603c28d15",
   "columns": {
     "articles": [
       "revision",
@@ -43,16 +43,16 @@
   },
   "files": {
     "articles.jsonl.gz": {
-      "bytes": 40772205,
-      "sha256": "4782927c7576d6c071921c569b5b6ea123384999a7b50a17778017338c1e71c6"
+      "bytes": 40772201,
+      "sha256": "769b7338e168ccd527ae4766051b2e480fb1dd53be74b8a6bfd8fffde08f8b5e"
     },
     "differences.jsonl.gz": {
       "bytes": 604007,
       "sha256": "4aab37316419bbeb43c167cc3e1676ee538887158f20f7b5a0fdd3cb569dfa85"
     },
     "documents.jsonl.gz": {
-      "bytes": 613486,
-      "sha256": "3e7d45f39199a02af041e5b16a89f5bb6aecec9ff3d7bb0337bf11293f31264c"
+      "bytes": 613485,
+      "sha256": "22d6e7765db01d03d5e104e66c98379798a5d1f9a4a92d0eece33f256bc2df29"
     }
   },
   "images_forms": "OUTSIDE_XML_ONLY_DISTRIBUTION",
@@ -60,7 +60,7 @@
   "legal_effect": "UNASSESSED",
   "locator_method": "Law revision, top-level LawBody division and occurrence, Article Num and occurrence. Moving a provision can change its locator. Comparison uses NFC rendered Article text with collapsed whitespace.",
   "method_sha256": "f20d4bdca08d019fb657d245228acaccca4298be404e9854cd603c36daf09141",
-  "observed_at": "2026-12-07T13:06:51.027015+00:00",
+  "observed_at": "2026-12-07T15:58:56.322671+00:00",
   "schema": "csoai.egov-jp-article-index/1",
   "scope": "XML-only bulk distribution, including publisher-marked prospective editions. Co-published adjacent dated editions are compared within the same law. The official bulk CSV and every XML edition are reconciled.",
   "source_url": "https://laws.e-gov.go.jp/bulkdownload?file_section=1&only_xml_flag=true"
