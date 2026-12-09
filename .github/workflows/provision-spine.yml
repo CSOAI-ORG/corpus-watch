@@ -52,7 +52,9 @@ jobs:
   shard:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # eu_cellar (33 documents, 1,694 provisions, two fetches each) did not finish in 45 min in a local
+    # run on 5 Dec 2026, and its shard plus the aggregate were cancelled on the failed scheduled runs.
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -82,7 +84,7 @@ jobs:
     needs: [plan, shard]
     if: always() && needs.plan.result == 'success' && !inputs.measure_estonia_only
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
