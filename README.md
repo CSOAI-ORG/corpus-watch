@@ -109,11 +109,28 @@ clients to a challenge page. The adapters use the official machine routes on the
 | INSERTED | a provision present today that the frozen slice did not have (EU consolidations; structural listers on current-text routes only) |
 | UNKNOWN | unreachable, unstable between the two fetches, anchor missing, text withheld and changed, or IDS_ONLY. **Never folded into UNCHANGED** |
 
-`current_law_class` is separate. For EU instruments it is the diff of the OJ original against
-the latest CELLAR consolidation. On routes that serve the current text (legislation.gov.uk,
-e-Gov, law.moj.gov.tw, Justice Laws, eCFR, Utah current version) it equals the class vs frozen.
-On pinned routes (an enrolled bill, an effective-date version, a published PDF) it is
-`PINNED_NOT_CHECKED`.
+`current_law_class` is separate, and `current_law_method` says how it was reached:
+
+| current_law_method | routes | current_law_class |
+|---|---|---|
+| `consolidated-version` | EU CELEX instruments | diff of the OJ original against the latest CELLAR consolidation |
+| `current-route` | legislation.gov.uk, e-Gov, law.moj.gov.tw, Justice Laws, eCFR, Utah xcode, BOE, IMPO, BCN, Riigi Teataja, ICO | the class vs frozen (the route serves today's text) |
+| `resolved-current-version` | AU Federal Register of Legislation (latest registered compilation via `Versions/Find(asAtSpecification='Latest')`); Normattiva (`dataVigenza` = today, Europe/Rome) | the class vs frozen, measured on the resolved version (`resolved_url`, `version_pinned` -> `version_current` on the document) |
+| `latest-annual-edition` | govinfo `USCODE-<year>` (newest annual edition published; it lags current law by up to one edition, e.g. title 15's newest edition on 5 Dec 2026 is 2024 while Pub. L. 119-36 amended 15 U.S.C. 1681b in 2026) | a change vs frozen measured on that edition is reported as such; UNCHANGED becomes `PINNED_NOT_CHECKED`, because an unchanged lagging edition says nothing about current law |
+| `ofr-eo-disposition: ...` | US executive orders on the Federal Register route | from the Office of the Federal Register disposition notes (FR API `executive_order_notes`); see below |
+| `frl-commenced-uncompiled: ...` | AU, when a version has commenced but no compilation is registered yet | `AMENDED_BY_REFERENCE` (scope: instrument) unless the text diff already says AMENDED |
+| `pinned` | every route below with no official current version | `PINNED_NOT_CHECKED` |
+
+Two classes come from an official register, not from a text diff:
+
+| class | meaning |
+|---|---|
+| AMENDED_BY_REFERENCE | the official register records a later instrument amending this provision (`current_law_reference.scope = sections`: the amending order names its section) or this instrument (`scope = instrument`: the provision affected is not stated). The served text does not carry the change |
+| REVOKED_BY_REFERENCE | the official register records that the instrument was revoked or superseded in full |
+
+For executive orders, "Amended by", "Revoked in part by" and "Superseded in part by" are amendments. "Revoked by" and "Superseded by" are full revocations. "See", "Supplemented by" and "Amends" are not acted on. When every amending order is an executive order whose FR text can be read, the sections it names (quoted replacement text removed first) narrow the class to those provisions. Provisions not named keep the class vs frozen. Otherwise the class applies to the whole instrument. An order with no acting relation keeps the class vs frozen: an executive order is never consolidated, so the published text is current law. A text diff always outranks a reference, and an unreachable register gives `UNKNOWN` (method `reference-unreachable`), never UNCHANGED. **These classes are not AMENDED.** The frozen recall scorer counts only AMENDED and INSERTED as detections, so a reference class is reported but is not a detection under that pre-registered rule.
+
+Routes that stay `PINNED_NOT_CHECKED` (no official current version reachable by this engine yet): CA leginfo bill versions, Texas/Colorado enrolled bills and CPPA approved text (`us_state_pinned`), Utah enrolled-bill PDFs (counted as current before this change, which was wrong), Washington session laws, govinfo `PLAW` enrolled laws, KR law.go.kr effective-date versions, CN flk.npc.gov.cn and gov.cn, EU documents with no consolidation (international agreements, guidelines, ESRB warnings), and every other `pinned_document` source (NIST, UN, OMB, FDA, standards, national gazette PDFs).
 
 ## What is committed, and the licence basis per instrument
 
@@ -199,9 +216,11 @@ A reviewer decides. The NOISE row is LV AI Centre Law Article 7: a footnote mark
   DRAFT until a human reviewer sets `counsel_confirmed`. Non-English cuts (ZH/JA/KO/ES) use small
   marker lists and are weaker than the English cut. 2347 provisions have duty sentences that no evidence rule matched (UNTRIAGED).
 - UNCHANGED means *the frozen text is still present*. It does not mean the instrument is
-  unamended. On pinned routes (AU, KR, CN, Normattiva, the US Federal Register, govinfo editions, CA leginfo bill
-  versions, Texas, Colorado, CPPA, and every `pinned_document` source) a newer version would not be seen; that is
-  what `PINNED_NOT_CHECKED` says (3424 provisions).
+  unamended. On pinned routes (KR, CN, CA leginfo bill versions, Texas, Colorado, CPPA, Utah enrolled bills, govinfo
+  PLAW, non-consolidated EU documents, and every `pinned_document` source) a newer version would not be seen; that is
+  what `PINNED_NOT_CHECKED` says (3891 provisions in the committed inputs as of 2 December 2026). AU, Normattiva and
+  govinfo USCODE are resolved to their current version. US executive orders are checked against the OFR
+  disposition notes (see `current_law_method`).
 - 1224 provisions are UNCHANGED because the document bytes are identical to the frozen fetch
   (by adapter: {'pinned_document': 759, 'us_ecfr': 128, 'uy_impo': 112, 'us_state_utah': 99, 'us_state_pinned': 96, 'it_normattiva_akn': 25, 'us_govinfo': 5}). Their per-provision re-split does not
   reproduce the original PDF extractor's boundaries. If those PDFs change, those provisions become UNKNOWN, not AMENDED.

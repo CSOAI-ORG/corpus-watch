@@ -7,6 +7,8 @@
      -> per provision: change class vs frozen (REPRODUCED/UNCHANGED/NOISE/AMENDED/UNKNOWN)
      -> per document: INSERTED ids from the adapter's structural lister (where validated)
      -> EU CELEX instruments (non EU-six): current-law class vs latest CELLAR consolidation
+     -> pinned routes: current-version resolver (route re-pointed at today's version) or an
+        amended-by lookup in the official register (spine.current_version); else PINNED_NOT_CHECKED
 
 Fail-closed rules:
   * unreachable or unstable source -> every provision in it UNKNOWN, gate recorded, exit 2
@@ -29,6 +31,7 @@ import re
 
 from . import adapters as A
 from . import corpus as C
+from . import current_version as CV
 from . import inputs as I
 from . import resplit as R
 from .textx import decode, extract
@@ -115,6 +118,11 @@ def measure_doc(d: dict, gate: bool = True, fetch=None) -> dict:
     for k in ("version_pinned", "version_current"):
         if k in f1:
             rec[k] = f1[k]
+    # current route per DOCUMENT: an adapter may resolve some documents to today's version and
+    # leave others pinned (govinfo USCODE vs PLAW, Utah xcode vs enrolled-bill PDF)
+    rec["current_route"] = bool(f1.get("current_route", current_route_of(ad)))
+    if f1.get("reference") is not None:
+        rec["current_law_reference"] = f1["reference"]
     if gate:
         rec["sha256_fetch2"] = f2["sha256"]
         rec["bytes_stable"] = f1["sha256"] == f2["sha256"]
@@ -141,7 +149,7 @@ def measure_doc(d: dict, gate: bool = True, fetch=None) -> dict:
     # Insertions are only measurable on routes that serve the CURRENT text. Pinned routes
     # (an OJ original, an enrolled bill, an effective-date version) cannot gain provisions;
     # EU insertions arrive through the consolidated-version diff instead.
-    current_route = current_route_of(ad)
+    current_route = rec["current_route"]
     if ad.insertion_lister and current_route and not ident:
         raw = decode(f1["bytes"]) if f1.get("format") == "markup" else t1
         now = _lister_ids(ad, raw, t1)
@@ -195,8 +203,47 @@ def current_route_of(ad) -> bool:
     return ad.latest_version == "inherent" or ad.latest_version.startswith("resolved")
 
 
+def reference(d: dict, doc: dict, get=None) -> dict | None:
+    """Amended-by lookup for a pinned document whose route has no current version (adapter hook
+    `current_law_reference`). Fails closed: an unreachable register -> status UNREACHABLE (UNKNOWN)."""
+    if doc.get("current_law_reference") is not None:
+        return doc["current_law_reference"]
+    ad = ad_of(d)
+    if doc.get("current_route", current_route_of(ad)) or not hasattr(ad, "current_law_reference"):
+        return None
+    if doc.get("gate") == "NO_FETCH":
+        return None
+    try:
+        return ad.current_law_reference(d, get)
+    except A.Unreachable as exc:
+        return {"status": "UNREACHABLE", "method": "reference-lookup", "error": str(exc)[:200]}
+    except Exception as exc:
+        return {"status": "UNREACHABLE", "method": "reference-lookup", "error": f"{type(exc).__name__}: {str(exc)[:160]}"}
+
+
+def current_law_of(row: dict, m: dict, cur: dict, c3: dict | None, doc: dict, ref: dict | None, ad) -> tuple:
+    """(current_law_class, current_law_method, current_law_source) for one frozen provision."""
+    if cur.get("_source"):
+        return ((c3 or {}).get("class") or "UNKNOWN"), "consolidated-version", cur["_source"].get("consolidated")
+    if ref:
+        cls, meth = CV.reference_class(ref, row.get("number"), m["class"])
+        return cls, meth, ref.get("source")
+    if doc.get("current_route", current_route_of(ad)):
+        if getattr(ad, "edition_lags", False) and doc.get("version_current"):
+            # An annual edition lags current law (2 Dec 2026: title 15 newest edition 2024, yet Pub. L.
+            # 119-36 amended 15 U.S.C. 1681b in 2026). A difference from the frozen text is a real
+            # change; "unchanged" against a lagging edition says nothing about current law.
+            cls = m["class"]
+            return (("PINNED_NOT_CHECKED" if cls == "UNCHANGED" else cls), "latest-annual-edition",
+                    doc.get("resolved_url"))
+        if doc.get("version_current"):
+            return m["class"], "resolved-current-version", doc.get("resolved_url")
+        return m["class"], "current-route", None
+    return "PINNED_NOT_CHECKED", "pinned", None
+
+
 def run(inputs_dir: str, only: set[str] | None = None, gate: bool = True, fetch=None,
-        consolidated: bool = True, log=print) -> dict:
+        consolidated: bool = True, log=print, ref_get=None) -> dict:
     inp = I.load(inputs_dir)
     docs = plan(inp, only)
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
@@ -207,6 +254,9 @@ def run(inputs_dir: str, only: set[str] | None = None, gate: bool = True, fetch=
         doc = res["doc"]
         if cur.get("_source"):
             doc["current_law"] = cur["_source"]
+        ref = reference(d, doc, ref_get)
+        if ref is not None:
+            doc["current_law_reference"] = ref
         doc_recs.append(doc)
         if log:
             log(f"[{i + 1}/{len(docs)}] {d['adapter']:22} {d['instrument_id'][:40]:40} {doc['gate']:11} {doc.get('classes', '')}")
@@ -224,6 +274,7 @@ def run(inputs_dir: str, only: set[str] | None = None, gate: bool = True, fetch=
                     c3 = {**c3, "class": cls, "edits": ed}
                 else:
                     c3 = {**c3, "class": "UNKNOWN"}
+            cl_class, cl_method, cl_source = current_law_of(r, m, cur, c3, doc, ref, ad_of(d))
             records.append({
                 "provision_id": r["provision_id"], "instrument_id": r["instrument_id"], "number": r.get("number"),
                 "label": r.get("label"), "jurisdiction": d["jurisdiction"], "wave": r["_wave"],
@@ -233,9 +284,9 @@ def run(inputs_dir: str, only: set[str] | None = None, gate: bool = True, fetch=
                 "method": m.get("method"), "reproduced": bool(m.get("reproduced")),
                 "current_sha256": m.get("current_sha256"), "edits": m.get("edits"),
                 "resplit_class": m.get("resplit_class"), "resplit_method": m.get("resplit_method"),
-                "current_law_class": ((c3 or {}).get("class") or "UNKNOWN") if cur.get("_source") else
-                                     (m["class"] if current_route_of(ad_of(d)) else "PINNED_NOT_CHECKED"),
-                "current_law_source": (cur.get("_source") or {}).get("consolidated") if cur else None,
+                "current_law_class": cl_class, "current_law_method": cl_method, "current_law_source": cl_source,
+                "current_law_reference": ({k: ref.get(k) for k in ("method", "scope", "sections", "relations", "status")
+                                           if ref.get(k) is not None} if ref else None),
                 "licence_republish": lic["republish"], "licence_basis": lic["basis"],
                 "_text": r.get("text"), "_current_text": m.get("current_text") or ((c3 or {}).get("v3_text") if c3 and c3.get("class") == "AMENDED" else None)})
         for k, txt in res["inserted"].items():

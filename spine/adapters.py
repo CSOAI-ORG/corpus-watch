@@ -21,6 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from . import current_version as CV
 from . import textx
 
 UA = "csoai-provision-spine/0.2 (+https://councilof.ai/mechanism/; read-only daily check)"
@@ -323,8 +324,14 @@ def ecfr_current_date(title: int) -> str | None:
 class FederalRegister(Adapter):
     name = "us_federal_register"
     hosts = ("www.federalregister.gov",)
-    latest_version = "pinned (a published FR document does not change)"
+    latest_version = ("pinned text (a published FR document does not change); executive orders: current law by "
+                      "reference to the OFR disposition notes (Amended by / Revoked by)")
     note = "FR full_text HTML route; document pages redirect automated clients to a challenge"
+
+    def current_law_reference(self, d: dict, get=None) -> dict | None:
+        """Executive orders are never consolidated: the OFR disposition notes say which later orders
+        amend or revoke this one. None for FR documents that are not executive orders."""
+        return CV.eo_reference(d["url"], get or http_get)
 
     def resolve(self, url, ctx):
         m = re.search(r"/documents/(\d{4})/(\d{2})/(\d{2})/([0-9\-]+)/", url)
@@ -342,7 +349,27 @@ class FederalRegister(Adapter):
 class GovInfo(Adapter):
     name = "us_govinfo"
     hosts = ("www.govinfo.gov",)
-    latest_version = "pinned (USCODE edition in URL)"
+    latest_version = ("resolved per document: USCODE packages -> newest annual U.S. Code edition on govinfo "
+                      "(lags current law by up to one edition); PLAW enrolled laws stay pinned")
+    edition_lags = True   # engine: UNCHANGED vs the newest edition is PINNED_NOT_CHECKED, not current law
+
+    def fetch(self, url, ctx):
+        cands = CV.govinfo_candidates(url)
+        if not cands:                     # a public law as enacted: one version, pinned
+            return {**Adapter.fetch(self, url, ctx), "current_route": False}
+        pinned_year = cands[-1][0]
+        known = CV._GOVINFO_YEAR.get(url)
+        for year, target in cands:
+            if known and year > known:
+                continue                  # newer editions already probed absent in this run
+            body, final = http_get(target, self.accept)
+            if urllib.parse.urlparse(final).path.rstrip("/") == "/error":
+                continue                  # govinfo redirects an unpublished edition to /error
+            CV._GOVINFO_YEAR[url] = year
+            return {"bytes": body, "final_url": final, "resolved_url": target, "sha256": hashlib.sha256(body).hexdigest(),
+                    "format": textx.sniff(body), "current_route": True,
+                    "version_pinned": f"USCODE-{pinned_year}", "version_current": f"USCODE-{year}"}
+        raise Unreachable("govinfo serves no USCODE edition at or after the pinned one")
 
 
 class EGovJP(Adapter):
@@ -378,8 +405,15 @@ class LawGoKR(Adapter):
 class LegislationAU(Adapter):
     name = "au_legislation_gov_au"
     hosts = ("api.prod.legislation.gov.au",)
-    latest_version = "pinned (compilation start date in URL)"
+    latest_version = ("resolved per document: Versions/Find(asAtSpecification='Latest') -> latest registered "
+                      "compilation; commenced-but-uncompiled versions reported by reference")
     note = "Federal Register of Legislation API, Word compilation"
+
+    def fetch(self, url, ctx):
+        r = CV.au_latest(url, http_get)
+        f = Adapter.fetch(self, r["url"], ctx)
+        f.update({k: r[k] for k in ("current_route", "version_pinned", "version_current", "reference") if k in r})
+        return f
 
 
 class LawMojTW(Adapter):
@@ -444,12 +478,12 @@ class JusticeCA(Adapter):
 class UtahLegislature(Adapter):
     name = "us_state_utah"
     hosts = ("le.utah.gov",)
-    latest_version = "resolved: page shell's versionDefault = 'Current Version'"
+    latest_version = "resolved: page shell's versionDefault = 'Current Version' (xcode); enrolled-bill PDFs stay pinned"
     note = "xcode shell page names the current version; its .xml holds history + catchline + text (as frozen)"
 
     def fetch(self, url, ctx):
-        if "/xcode/" not in url:          # enrolled bills etc.: a pinned document
-            return Adapter.fetch(self, url, ctx)
+        if "/xcode/" not in url:          # enrolled bills etc.: a pinned document, not current law
+            return {**Adapter.fetch(self, url, ctx), "current_route": False}
         shell, _ = http_get(url.split("?")[0])
         m = re.search(rb'versionDefault="([^"]+)"', shell)
         if not m:
@@ -591,7 +625,7 @@ class Normattiva(Adapter):
     name = "it_normattiva_akn"
     hosts = ("www.normattiva.it",)
     accept = "application/xml"
-    latest_version = "pinned (dataVigenza in URL)"
+    latest_version = "resolved per document: dataVigenza set to today's date (Europe/Rome)"
     note = "Normattiva Akoma Ntoso export; authorialNote (editorial notes) removed as frozen"
 
     def fetch(self, url, ctx):
@@ -599,6 +633,8 @@ class Normattiva(Adapter):
         first (ordinary session cookie, same User-Agent), then request the export. A portal
         HTML page instead of Akoma Ntoso is UNREACHABLE, never a re-split of the wrong document."""
         import http.cookiejar
+        cur = CV.normattiva_current(url)
+        url = cur["url"]
         q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         dgu, cod = q.get("dataGU", [""])[0], q.get("codiceRedaz", [""])[0]
         op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -614,7 +650,7 @@ class Normattiva(Adapter):
         if b"akomaNtoso" not in body[:4000]:
             raise Unreachable("caricaAKN returned the portal page, not Akoma Ntoso")
         return {"bytes": body, "final_url": url, "resolved_url": url, "sha256": hashlib.sha256(body).hexdigest(),
-                "format": "markup"}
+                "format": "markup", **{k: cur[k] for k in ("current_route", "version_pinned", "version_current") if k in cur}}
 
     def text(self, fetched):
         x = textx.decode(fetched["bytes"])
