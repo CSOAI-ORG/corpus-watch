@@ -1,6 +1,6 @@
 {
-  "archive_bytes": 277385124,
-  "archive_sha256": "f1069b836bb12151a1ede06cfdae84c3abca0ff361949b0efca76e9546d1f65e",
+  "archive_bytes": 277562764,
+  "archive_sha256": "74ecff7a66e54e005a782fe529ab6429bda62d1ca4c7f2669e4840d24cedfe44",
   "columns": {
     "articles": [
       "revision",
@@ -30,37 +30,37 @@
   "comparison_counts": {
     "ABSENT_LOCATOR": 270,
     "ADDED_LOCATOR": 2710,
-    "MATCHED": 400256,
-    "TEXT_DIFFERED": 5363
+    "MATCHED": 400470,
+    "TEXT_DIFFERED": 5400
   },
   "counts": {
     "ambiguous_adjacent_pairs_skipped": 218,
-    "article_elements": 971508,
-    "compared_edition_pairs": 1119,
-    "editions": 10337,
-    "future_flag_editions": 1336,
+    "article_elements": 971783,
+    "compared_edition_pairs": 1120,
+    "editions": 10340,
+    "future_flag_editions": 1311,
     "without_article_elements": 850
   },
   "files": {
     "articles.jsonl.gz": {
-      "bytes": 40805265,
-      "sha256": "e4731e83aae3145471a9495830885d12da6806b9be142d1b14aadb6d85562b28"
+      "bytes": 40817482,
+      "sha256": "9a256b8bbc8b23213cb26875503cab6f0bf99b1bb2ab2b702d62839a5577bb18"
     },
     "differences.jsonl.gz": {
-      "bytes": 608621,
-      "sha256": "db072df14812979a5703cea7237bbab4942ec54392b6d7a0d21a654aca317962"
+      "bytes": 611819,
+      "sha256": "b03d6da8e36927cb8bd2b1571bfbc0c92098698e85cbaeffedc6ce6ffd10db72"
     },
     "documents.jsonl.gz": {
-      "bytes": 614019,
-      "sha256": "52b1a227598f513e494de5c42784834fbcd6f1e869c8e2535ebf6b85bdb36a5e"
+      "bytes": 614216,
+      "sha256": "f482f874ee8b792771546ddbfa66f8ed07da7bb700458aacd802f93a7c20b144"
     }
   },
   "images_forms": "OUTSIDE_XML_ONLY_DISTRIBUTION",
-  "laws_in_distribution": 9000,
+  "laws_in_distribution": 9002,
   "legal_effect": "UNASSESSED",
   "locator_method": "Law revision, top-level LawBody division and occurrence, Article Num and occurrence. Moving a provision can change its locator. Comparison uses NFC rendered Article text with collapsed whitespace.",
   "method_sha256": "f20d4bdca08d019fb657d245228acaccca4298be404e9854cd603c36daf09141",
-  "observed_at": "2026-12-09T16:26:32.998845+00:00",
+  "observed_at": "2026-12-10T17:59:56.745443+00:00",
   "schema": "csoai.egov-jp-article-index/1",
   "scope": "XML-only bulk distribution, including publisher-marked prospective editions. Co-published adjacent dated editions are compared within the same law. The official bulk CSV and every XML edition are reconciled.",
   "source_url": "https://laws.e-gov.go.jp/bulkdownload?file_section=1&only_xml_flag=true"
