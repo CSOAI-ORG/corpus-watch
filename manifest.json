@@ -1,6 +1,6 @@
 {
-  "archive_bytes": 277562764,
-  "archive_sha256": "74ecff7a66e54e005a782fe529ab6429bda62d1ca4c7f2669e4840d24cedfe44",
+  "archive_bytes": 273624057,
+  "archive_sha256": "053526b2efec61c5ca12cadf1ca5f1ea4bd23a8873dc13ab611a08fe652bf7dd",
   "columns": {
     "articles": [
       "revision",
@@ -29,38 +29,38 @@
   },
   "comparison_counts": {
     "ABSENT_LOCATOR": 270,
-    "ADDED_LOCATOR": 2710,
-    "MATCHED": 400470,
-    "TEXT_DIFFERED": 5400
+    "ADDED_LOCATOR": 2612,
+    "MATCHED": 389656,
+    "TEXT_DIFFERED": 5353
   },
   "counts": {
     "ambiguous_adjacent_pairs_skipped": 218,
-    "article_elements": 971783,
-    "compared_edition_pairs": 1120,
-    "editions": 10340,
+    "article_elements": 960968,
+    "compared_edition_pairs": 1094,
+    "editions": 10315,
     "future_flag_editions": 1311,
-    "without_article_elements": 850
+    "without_article_elements": 849
   },
   "files": {
     "articles.jsonl.gz": {
-      "bytes": 40817482,
-      "sha256": "9a256b8bbc8b23213cb26875503cab6f0bf99b1bb2ab2b702d62839a5577bb18"
+      "bytes": 40347522,
+      "sha256": "b5bbbca7489410daa70d2e8bf6cfd88130170a95b2842205c6a74eb3ac71d963"
     },
     "differences.jsonl.gz": {
-      "bytes": 611819,
-      "sha256": "b03d6da8e36927cb8bd2b1571bfbc0c92098698e85cbaeffedc6ce6ffd10db72"
+      "bytes": 603372,
+      "sha256": "cf723adf4a4b787a35d96264d89a8d5dc90eac1cd1d350a8843b286b2ba4d27e"
     },
     "documents.jsonl.gz": {
-      "bytes": 614216,
-      "sha256": "f482f874ee8b792771546ddbfa66f8ed07da7bb700458aacd802f93a7c20b144"
+      "bytes": 612812,
+      "sha256": "422e5274a0b239b23490180fc0b35efb85ac067d124722219435aa25606d37a0"
     }
   },
   "images_forms": "OUTSIDE_XML_ONLY_DISTRIBUTION",
-  "laws_in_distribution": 9002,
+  "laws_in_distribution": 9003,
   "legal_effect": "UNASSESSED",
   "locator_method": "Law revision, top-level LawBody division and occurrence, Article Num and occurrence. Moving a provision can change its locator. Comparison uses NFC rendered Article text with collapsed whitespace.",
   "method_sha256": "f20d4bdca08d019fb657d245228acaccca4298be404e9854cd603c36daf09141",
-  "observed_at": "2026-12-10T17:59:56.745443+00:00",
+  "observed_at": "2026-12-11T19:22:03.907509+00:00",
   "schema": "csoai.egov-jp-article-index/1",
   "scope": "XML-only bulk distribution, including publisher-marked prospective editions. Co-published adjacent dated editions are compared within the same law. The official bulk CSV and every XML edition are reconciled.",
   "source_url": "https://laws.e-gov.go.jp/bulkdownload?file_section=1&only_xml_flag=true"
