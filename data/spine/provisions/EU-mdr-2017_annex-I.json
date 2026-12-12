@@ -3,17 +3,17 @@
  "provision_id": "EU-mdr-2017:annex-I",
  "label": "EU-mdr-2017 Annex I",
  "instrument": "EU-mdr-2017",
- "ladder": "HASH_ONLY",
+ "ladder": "OBLIGATIONS_DRAFTED",
  "evidence_kind": "OBSERVED",
  "frozen_sha256": "507bf2d5dd99a6af0529de4feaed16874f21ce70c4ba817b85328046a462be67",
  "sha256_v1": "",
- "sha256_v2": "",
- "source_state": "UNKNOWN",
+ "sha256_v2": "507bf2d5dd99a6af0529de4feaed16874f21ce70c4ba817b85328046a462be67",
+ "source_state": "REPRODUCED",
  "truncated_in_v1": false,
  "jurisdiction": "EU",
- "change_since_oj": "NOT_CHECKED",
+ "change_since_oj": "AMENDED",
  "change_edits": null,
- "sha256_current": "",
+ "sha256_current": "507bf2d5dd99a6af0529de4feaed16874f21ce70c4ba817b85328046a462be67",
  "agent_register_kinds": [],
  "predicate_shortlist": false,
  "related_axes": [],
@@ -178,7 +178,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Particular attention shall be paid to tissues exposed to those contaminants and residues and to the duration and frequency of exposure.\n10.3."
+   "text": "Particular attention shall be paid to tissues exposed to those contaminants and residues and to the duration and frequency of exposure. 10.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s5",
@@ -188,7 +188,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way that they can be used safely with the materials and substances, including gases, with which they enter into contact during their intended use; if the devices are intended to administer medicinal products they shall be designed and manufactured in such a way as to be compatible with the medicinal products concerned in accordance with the provisions and restrictions governing those medicinal products and that the performance of both the medicinal products and of the devices is maintained in accordance with their respective indications and intended use.\n10.4."
+   "text": "Devices shall be designed and manufactured in such a way that they can be used safely with the materials and substances, including gases, with which they enter into contact during their intended use; if the devices are intended to administer medicinal products they shall be designed and manufactured in such a way as to be compatible with the medicinal products concerned in accordance with the provisions and restrictions governing those medicinal products and that the performance of both the medicinal products and of the devices is maintained in accordance with their respective indications and intended use. 10.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s6",
@@ -198,7 +198,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Design and manufacture of devices\nDevices shall be designed and manufactured in such a way as to reduce as far as possible the risks posed by substances or particles, including wear debris, degradation products and processing residues, that may be released from the device."
+   "text": "Design and manufacture of devices Devices shall be designed and manufactured in such a way as to reduce as far as possible the risks posed by substances or particles, including wear debris, degradation products and processing residues, that may be released from the device."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s7",
@@ -208,7 +208,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices, or those parts thereof or those materials used therein that:\n—\nare invasive and come into direct contact with the human body,\n—\n(re)administer medicines, body liquids or other substances, including gases, to/from the body, or\n—\ntransport or store such medicines, body fluids or substances, including gases, to be (re)administered to the body,\nshall only contain the following substances in a concentration that is above 0,1 % weight by weight (w/w) where justified pursuant to Section 10.4.2:"
+   "text": "Devices, or those parts thereof or those materials used therein that: — are invasive and come into direct contact with the human body, — (re)administer medicines, body liquids or other substances, including gases, to/from the body, or — transport or store such medicines, body fluids or substances, including gases, to be (re)administered to the body, shall only contain the following substances in a concentration that is above 0,1 % weight by weight (w/w) where justified pursuant to Section 10.4.2:"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s8",
@@ -218,7 +218,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Justification regarding the presence of CMR and/or endocrine-disrupting substances\nThe justification for the presence of such substances shall be based upon:"
+   "text": "Justification regarding the presence of CMR and/or endocrine-disrupting substances The justification for the presence of such substances shall be based upon:"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s9",
@@ -228,7 +228,7 @@
    "evidence_kind": "AUTHORITY",
    "rule": "addressee-is-public-body",
    "status": "DRAFT",
-   "text": "Guidelines on phthalates\nFor the purposes of Section 10.4., the Commission shall, as soon as possible and by 26 May 2018, provide the relevant scientific committee with a mandate to prepare guidelines that shall be ready before 26 May 2020."
+   "text": "Guidelines on phthalates When deemed appropriate based on the latest scientific evidence, but at least every 5 years, the Commission shall request the European Chemicals Agency (ECHA) to prepare and update guidelines on the benefit-risk assessment of the presence of phthalates which belong to either of the groups of substances referred to in Section 10.4.1, points (a) and (b)."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s10",
@@ -238,37 +238,37 @@
    "evidence_kind": "SUBMITTED",
    "rule": "risk-management",
    "status": "DRAFT",
-   "text": "The mandate for the committee shall encompass at least a benefit-risk assessment of the presence of phthalates which belong to either of the groups of substances referred to in points (a) and (b) of Section 10.4.1."
+   "text": "The benefit-risk assessment shall consider the intended purpose and context of the use of the device, as well as any available alternative substances and alternative materials, designs or medical treatments."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s11",
-   "paragraph": "10",
-   "addressee": "UNRESOLVED",
-   "modality": "duty",
-   "evidence_kind": "SUBMITTED",
-   "rule": "risk-management",
-   "status": "DRAFT",
-   "text": "The benefit-risk assessment shall take into account the intended purpose and context of the use of the device, as well as any available alternative substances and alternative materials, designs or medical treatments."
-  },
-  {
-   "obligation_id": "EU-mdr-2017:annex-I/p10/s12",
-   "paragraph": "10",
-   "addressee": "UNRESOLVED",
-   "modality": "duty",
-   "evidence_kind": "UNTRIAGED",
-   "rule": "no-rule-matched",
-   "status": "DRAFT",
-   "text": "When deemed appropriate on the basis of the latest scientific evidence, but at least every five years, the guidelines shall be updated.\n10.4.4."
-  },
-  {
-   "obligation_id": "EU-mdr-2017:annex-I/p10/s13",
    "paragraph": "10",
    "addressee": "AUTHORITY",
    "modality": "duty",
    "evidence_kind": "AUTHORITY",
    "rule": "addressee-is-public-body",
    "status": "DRAFT",
-   "text": "Guidelines on other CMR and endocrine-disrupting substances\nSubsequently, the Commission shall mandate the relevant scientific committee to prepare guidelines as referred to in Section 10.4.3. also for other substances referred to in points (a) and (b) of Section 10.4.1., where appropriate.\n10.4.5."
+   "text": "When appropriate or when requested by the Commission, the ECHA shall consult the Committee for Risk Assessment and the Committee for Socio-economic Analysis. 10.4.4."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-I/p10/s12",
+   "paragraph": "10",
+   "addressee": "AUTHORITY",
+   "modality": "duty",
+   "evidence_kind": "AUTHORITY",
+   "rule": "addressee-is-public-body",
+   "status": "DRAFT",
+   "text": "Guidelines on other CMR and endocrine-disrupting substances In addition to the guidelines referred to in Section 10.4.3, the Commission shall request the ECHA to prepare such guidelines for other substances referred to in Section 10.4.1, points (a) and (b), where appropriate."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-I/p10/s13",
+   "paragraph": "10",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "Such guidelines shall be prepared in accordance with the process described in Section 10.4.3. ▼B 10.4.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s14",
@@ -278,7 +278,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Labelling\nWhere devices, parts thereof or materials used therein as referred to in Section 10.4.1. contain substances referred to in points (a) or (b) of Section 10.4.1. in a concentration above 0,1 % weight by weight (w/w), the presence of those substances shall be labelled on the device itself and/or on the packaging for each unit or, where appropriate, on the sales packaging, with the list of such substances."
+   "text": "Labelling Where devices, parts thereof or materials used therein as referred to in Section 10.4.1. contain substances referred to in points (a) or (b) of Section 10.4.1. in a concentration above 0,1 % weight by weight (w/w), the presence of those substances shall be labelled on the device itself and/or on the packaging for each unit or, where appropriate, on the sales packaging, with the list of such substances."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s15",
@@ -288,7 +288,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If the intended use of such devices includes treatment of children or treatment of pregnant or breastfeeding women or treatment of other patient groups considered particularly vulnerable to such substances and/or materials, information on residual risks for those patient groups and, if applicable, on appropriate precautionary measures shall be given in the instructions for use.\n10.5."
+   "text": "If the intended use of such devices includes treatment of children or treatment of pregnant or breastfeeding women or treatment of other patient groups considered particularly vulnerable to such substances and/or materials, information on residual risks for those patient groups and, if applicable, on appropriate precautionary measures shall be given in the instructions for use. 10.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s16",
@@ -298,7 +298,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way as to reduce as far as possible the risks posed by the unintentional ingress of substances into the device taking into account the device and the nature of the environment in which it is intended to be used.\n10.6."
+   "text": "Devices shall be designed and manufactured in such a way as to reduce as far as possible the risks posed by the unintentional ingress of substances into the device taking into account the device and the nature of the environment in which it is intended to be used. 10.6."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p10/s17",
@@ -348,7 +348,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Where necessary devices shall be designed to facilitate their safe cleaning, disinfection, and/or re-sterilisation.\n11.3."
+   "text": "Where necessary devices shall be designed to facilitate their safe cleaning, disinfection, and/or re-sterilisation. 11.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p11/s4",
@@ -358,7 +358,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices labelled as having a specific microbial state shall be designed, manufactured and packaged to ensure that they remain in that state when placed on the market and remain so under the transport and storage conditions specified by the manufacturer.\n11.4."
+   "text": "Devices labelled as having a specific microbial state shall be designed, manufactured and packaged to ensure that they remain in that state when placed on the market and remain so under the transport and storage conditions specified by the manufacturer. 11.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p11/s5",
@@ -378,7 +378,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "It shall be ensured that the integrity of that packaging is clearly evident to the final user.\n11.5."
+   "text": "It shall be ensured that the integrity of that packaging is clearly evident to the final user. 11.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p11/s7",
@@ -388,7 +388,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods.\n11.6."
+   "text": "Devices labelled as sterile shall be processed, manufactured, packaged and, sterilised by means of appropriate, validated methods. 11.6."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p11/s8",
@@ -398,7 +398,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices intended to be sterilised shall be manufactured and packaged in appropriate and controlled conditions and facilities.\n11.7."
+   "text": "Devices intended to be sterilised shall be manufactured and packaged in appropriate and controlled conditions and facilities. 11.7."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p11/s9",
@@ -408,7 +408,7 @@
    "evidence_kind": "SUBMITTED",
    "rule": "management-system",
    "status": "DRAFT",
-   "text": "Packaging systems for non-sterile devices shall maintain the integrity and cleanliness of the product and, where the devices are to be sterilised prior to use, minimise the risk of microbial contamination; the packaging system shall be suitable taking account of the method of sterilisation indicated by the manufacturer.\n11.8."
+   "text": "Packaging systems for non-sterile devices shall maintain the integrity and cleanliness of the product and, where the devices are to be sterilised prior to use, minimise the risk of microbial contamination; the packaging system shall be suitable taking account of the method of sterilisation indicated by the manufacturer. 11.8."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p11/s10",
@@ -428,7 +428,7 @@
    "evidence_kind": "SUBMITTED",
    "rule": "assessment",
    "status": "DRAFT",
-   "text": "In the case of devices referred to in the first subparagraph of Article 1(8), the quality, safety and usefulness of the substance which, if used separately, would be considered to be a medicinal product within the meaning of point (2) of Article 1 of Directive 2001/83/EC, shall be verified by analogy with the methods specified in Annex I to Directive 2001/83/EC, as required by the applicable conformity assessment procedure under this Regulation.\n12.2."
+   "text": "In the case of devices referred to in the first subparagraph of Article 1(8), the quality, safety and usefulness of the substance which, if used separately, would be considered to be a medicinal product within the meaning of point (2) of Article 1 of Directive 2001/83/EC, shall be verified by analogy with the methods specified in Annex I to Directive 2001/83/EC, as required by the applicable conformity assessment procedure under this Regulation. 12.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p12/s2",
@@ -438,7 +438,7 @@
    "evidence_kind": "SUBMITTED",
    "rule": "assessment",
    "status": "DRAFT",
-   "text": "Devices that are composed of substances or of combinations of substances that are intended to be introduced into the human body, and that are absorbed by or locally dispersed in the human body shall comply, where applicable and in a manner limited to the aspects not covered by this Regulation, with the relevant requirements laid down in Annex I to Directive 2001/83/EC for the evaluation of absorption, distribution, metabolism, excretion, local tolerance, toxicity, interaction with other devices, medicinal products or other substances and potential for adverse reactions, as required by the applicable conformity assessment procedure under this Regulation."
+   "text": "Devices that are composed of substances or of combinations of substances that are intended to be introduced into the human body, and that are absorbed by or locally dispersed in the human body shall comply, where applicable and in a manner limited to the aspects not covered by this Regulation, with the relevant requirements laid down in Annex I to Directive 2001/83/EC for the evaluation of absorption, distribution, metabolism, excretion, local tolerance, toxicity, interaction with other devices, medicinal products or other substances and potential for adverse reactions, as required by the applicable conformity assessment procedure under this Regulation."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p13/s2",
@@ -448,7 +448,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(a)\ndonation, procurement and testing of the tissues and cells shall be done in accordance with Directive 2004/23/EC;"
+   "text": "(a) donation, procurement and testing of the tissues and cells shall be done in accordance with Directive 2004/23/EC;"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p13/s3",
@@ -458,7 +458,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nprocessing, preservation and any other handling of those tissues and cells or their derivatives shall be carried out so as to provide safety for patients, users and, where applicable, other persons."
+   "text": "(b) processing, preservation and any other handling of those tissues and cells or their derivatives shall be carried out so as to provide safety for patients, users and, where applicable, other persons."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p13/s4",
@@ -478,7 +478,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(c)\nthe traceability system for those devices shall be complementary and compatible with the traceability and data protection requirements laid down in Directive 2004/23/EC and in Directive 2002/98/EC.\n13.2."
+   "text": "(c) the traceability system for those devices shall be complementary and compatible with the traceability and data protection requirements laid down in Directive 2004/23/EC and in Directive 2002/98/EC. 13.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p13/s7",
@@ -488,7 +488,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(a)\nwhere feasible taking into account the animal species, tissues and cells of animal origin, or their derivatives, shall originate from animals that have been subjected to veterinary controls that are adapted to the intended use of the tissues."
+   "text": "(a) where feasible taking into account the animal species, tissues and cells of animal origin, or their derivatives, shall originate from animals that have been subjected to veterinary controls that are adapted to the intended use of the tissues."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p13/s8",
@@ -508,7 +508,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nsourcing, processing, preservation, testing and handling of tissues, cells and substances of animal origin, or their derivatives, shall be carried out so as to provide safety for patients, users and, where applicable, other persons."
+   "text": "(b) sourcing, processing, preservation, testing and handling of tissues, cells and substances of animal origin, or their derivatives, shall be carried out so as to provide safety for patients, users and, where applicable, other persons."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p13/s10",
@@ -528,7 +528,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "For devices manufactured utilising non-viable biological substances other than those referred to in Sections 13.1 and 13.2, the processing, preservation, testing and handling of those substances shall be carried out so as to provide safety for patients, users and, where applicable, other persons, including in the waste disposal chain."
+   "text": "For devices manufactured utilising non-viable biological substances other than those referred to in Sections 13.1 and 13.2, the processing, preservation, testing and handling of those substances shall be carried out so as to provide safety for patients, users and, where applicable, other persons, including in the waste disposal chain."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p13/s13",
@@ -568,7 +568,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Connections which the user has to handle, such as fluid, gas transfer, electrical or mechanical coupling, shall be designed and constructed in such a way as to minimise all possible risks, such as misconnection.\n14.2."
+   "text": "Connections which the user has to handle, such as fluid, gas transfer, electrical or mechanical coupling, shall be designed and constructed in such a way as to minimise all possible risks, such as misconnection. 14.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p14/s4",
@@ -598,7 +598,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Particular attention shall be paid to devices the intended use of which includes exposure to or use in association with flammable or explosive substances or substances which could cause combustion.\n14.4."
+   "text": "Particular attention shall be paid to devices the intended use of which includes exposure to or use in association with flammable or explosive substances or substances which could cause combustion. 14.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p14/s7",
@@ -608,7 +608,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way that adjustment, calibration, and maintenance can be done safely and effectively.\n14.5."
+   "text": "Devices shall be designed and manufactured in such a way that adjustment, calibration, and maintenance can be done safely and effectively. 14.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p14/s8",
@@ -618,7 +618,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices that are intended to be operated together with other devices or products shall be designed and manufactured in such a way that the interoperability and compatibility are reliable and safe.\n14.6   Any measurement, monitoring or display scale shall be designed and manufactured in line with ergonomic principles, taking account of the intended purpose, users and the environmental conditions in which the devices are intended to be used.\n14.7."
+   "text": "Devices that are intended to be operated together with other devices or products shall be designed and manufactured in such a way that the interoperability and compatibility are reliable and safe. 14.6 Any measurement, monitoring or display scale shall be designed and manufactured in line with ergonomic principles, taking account of the intended purpose, users and the environmental conditions in which the devices are intended to be used. 14.7."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p14/s9",
@@ -668,7 +668,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The limits of accuracy shall be indicated by the manufacturer.\n15.2."
+   "text": "The limits of accuracy shall be indicated by the manufacturer. 15.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p15/s3",
@@ -678,7 +678,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The measurements made by devices with a measuring function shall be expressed in legal units conforming to the provisions of Council Directive 80/181/EEC (4)."
+   "text": "The measurements made by devices with a measuring function shall be expressed in legal units conforming to the provisions of Council Directive 80/181/EEC ( 10 )."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s1",
@@ -688,7 +688,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "General\n(a)\nDevices shall be designed, manufactured and packaged in such a way that exposure of patients, users and other persons to radiation is reduced as far as possible, and in a manner that is compatible with the intended purpose, whilst not restricting the application of appropriate specified levels for therapeutic and diagnostic purposes."
+   "text": "General (a) Devices shall be designed, manufactured and packaged in such a way that exposure of patients, users and other persons to radiation is reduced as far as possible, and in a manner that is compatible with the intended purpose, whilst not restricting the application of appropriate specified levels for therapeutic and diagnostic purposes."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s2",
@@ -698,7 +698,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nThe operating instructions for devices emitting hazardous or potentially hazardous radiation shall contain detailed information as to the nature of the emitted radiation, the means of protecting the patient and the user, and on ways of avoiding misuse and of reducing the risks inherent to installation as far as possible and appropriate."
+   "text": "(b) The operating instructions for devices emitting hazardous or potentially hazardous radiation shall contain detailed information as to the nature of the emitted radiation, the means of protecting the patient and the user, and on ways of avoiding misuse and of reducing the risks inherent to installation as far as possible and appropriate."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s3",
@@ -708,7 +708,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Information regarding the acceptance and performance testing, the acceptance criteria, and the maintenance procedure shall also be specified.\n16.2."
+   "text": "Information regarding the acceptance and performance testing, the acceptance criteria, and the maintenance procedure shall also be specified. 16.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s4",
@@ -718,7 +718,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Intended radiation\n(a)\nWhere devices are designed to emit hazardous, or potentially hazardous, levels of ionizing and/or non-ionizing radiation necessary for a specific medical purpose the benefit of which is considered to outweigh the risks inherent to the emission, it shall be possible for the user to control the emissions."
+   "text": "Intended radiation (a) Where devices are designed to emit hazardous, or potentially hazardous, levels of ionizing and/or non-ionizing radiation necessary for a specific medical purpose the benefit of which is considered to outweigh the risks inherent to the emission, it shall be possible for the user to control the emissions."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s5",
@@ -738,7 +738,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nWhere devices are intended to emit hazardous, or potentially hazardous, ionizing and/or non-ionizing radiation, they shall be fitted, where possible, with visual displays and/or audible warnings of such emissions.\n16.3."
+   "text": "(b) Where devices are intended to emit hazardous, or potentially hazardous, ionizing and/or non-ionizing radiation, they shall be fitted, where possible, with visual displays and/or audible warnings of such emissions. 16.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s7",
@@ -758,7 +758,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Where possible and appropriate, methods shall be selected which reduce the exposure to radiation of patients, users and other persons who may be affected.\n16.4."
+   "text": "Where possible and appropriate, methods shall be selected which reduce the exposure to radiation of patients, users and other persons who may be affected. 16.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s9",
@@ -768,7 +768,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Ionising radiation\n(a)\nDevices intended to emit ionizing radiation shall be designed and manufactured taking into account the requirements of the Directive 2013/59/Euratom laying down basic safety standards for protection against the dangers arising from exposure to ionising radiation."
+   "text": "Ionising radiation (a) Devices intended to emit ionizing radiation shall be designed and manufactured taking into account the requirements of the Directive 2013/59/Euratom laying down basic safety standards for protection against the dangers arising from exposure to ionising radiation."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s10",
@@ -778,7 +778,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nDevices intended to emit ionising radiation shall be designed and manufactured in such a way as to ensure that, where possible, taking into account the intended use, the quantity, geometry and quality of the radiation emitted can be varied and controlled, and, if possible, monitored during treatment."
+   "text": "(b) Devices intended to emit ionising radiation shall be designed and manufactured in such a way as to ensure that, where possible, taking into account the intended use, the quantity, geometry and quality of the radiation emitted can be varied and controlled, and, if possible, monitored during treatment."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s11",
@@ -788,7 +788,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(c)\nDevices emitting ionising radiation intended for diagnostic radiology shall be designed and manufactured in such a way as to achieve an image and/or output quality that are appropriate to the intended medical purpose whilst minimising radiation exposure of the patient and user."
+   "text": "(c) Devices emitting ionising radiation intended for diagnostic radiology shall be designed and manufactured in such a way as to achieve an image and/or output quality that are appropriate to the intended medical purpose whilst minimising radiation exposure of the patient and user."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p16/s12",
@@ -798,7 +798,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(d)\nDevices that emit ionising radiation and are intended for therapeutic radiology shall be designed and manufactured in such a way as to enable reliable monitoring and control of the delivered dose, the beam type, energy and, where appropriate, the quality of radiation."
+   "text": "(d) Devices that emit ionising radiation and are intended for therapeutic radiology shall be designed and manufactured in such a way as to enable reliable monitoring and control of the delivered dose, the beam type, energy and, where appropriate, the quality of radiation."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p17/s1",
@@ -818,7 +818,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "In the event of a single fault condition, appropriate means shall be adopted to eliminate or reduce as far as possible consequent risks or impairment of performance.\n17.2."
+   "text": "In the event of a single fault condition, appropriate means shall be adopted to eliminate or reduce as far as possible consequent risks or impairment of performance. 17.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p17/s3",
@@ -828,7 +828,7 @@
    "evidence_kind": "SUBMITTED",
    "rule": "risk-management",
    "status": "DRAFT",
-   "text": "For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.\n17.3."
+   "text": "For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation. 17.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p17/s4",
@@ -838,7 +838,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Software referred to in this Section that is intended to be used in combination with mobile computing platforms shall be designed and manufactured taking into account the specific features of the mobile platform (e.g. size and contrast ratio of the screen) and the external factors related to their use (varying environment as regards level of light or noise).\n17.4."
+   "text": "Software referred to in this Section that is intended to be used in combination with mobile computing platforms shall be designed and manufactured taking into account the specific features of the mobile platform (e.g. size and contrast ratio of the screen) and the external factors related to their use (varying environment as regards level of light or noise). 17.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p17/s5",
@@ -858,7 +858,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "For non-implantable active devices, in the event of a single fault condition, appropriate means shall be adopted to eliminate or reduce as far as possible consequent risks.\n18.2."
+   "text": "For non-implantable active devices, in the event of a single fault condition, appropriate means shall be adopted to eliminate or reduce as far as possible consequent risks. 18.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p18/s2",
@@ -878,7 +878,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If necessary, such warning or indication shall be given prior to the power supply becoming critical.\n18.3."
+   "text": "If necessary, such warning or indication shall be given prior to the power supply becoming critical. 18.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p18/s4",
@@ -888,7 +888,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices where the safety of the patient depends on an external power supply shall include an alarm system to signal any power failure.\n18.4."
+   "text": "Devices where the safety of the patient depends on an external power supply shall include an alarm system to signal any power failure. 18.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p18/s5",
@@ -898,7 +898,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices intended to monitor one or more clinical parameters of a patient shall be equipped with appropriate alarm systems to alert the user of situations which could lead to death or severe deterioration of the patient's state of health.\n18.5."
+   "text": "Devices intended to monitor one or more clinical parameters of a patient shall be equipped with appropriate alarm systems to alert the user of situations which could lead to death or severe deterioration of the patient's state of health. 18.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p18/s6",
@@ -908,7 +908,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way as to reduce as far as possible the risks of creating electromagnetic interference which could impair the operation of the device in question or other devices or equipment in the intended environment.\n18.6."
+   "text": "Devices shall be designed and manufactured in such a way as to reduce as far as possible the risks of creating electromagnetic interference which could impair the operation of the device in question or other devices or equipment in the intended environment. 18.6."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p18/s7",
@@ -918,7 +918,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way as to provide a level of intrinsic immunity to electromagnetic interference such that is adequate to enable them to operate as intended.\n18.7."
+   "text": "Devices shall be designed and manufactured in such a way as to provide a level of intrinsic immunity to electromagnetic interference such that is adequate to enable them to operate as intended. 18.7."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p18/s8",
@@ -928,7 +928,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way as to avoid, as far as possible, the risk of accidental electric shocks to the patient, user or any other person, both during normal use of the device and in the event of a single fault condition in the device, provided the device is installed and maintained as indicated by the manufacturer.\n18.8."
+   "text": "Devices shall be designed and manufactured in such a way as to avoid, as far as possible, the risk of accidental electric shocks to the patient, user or any other person, both during normal use of the device and in the event of a single fault condition in the device, provided the device is installed and maintained as indicated by the manufacturer. 18.8."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p18/s9",
@@ -958,7 +958,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Active implantable devices shall be designed and manufactured in such a way as to ensure\n—\nif applicable, the compatibility of the devices with the substances they are intended to administer, and\n—\nthe reliability of the source of energy.\n19.3."
+   "text": "Active implantable devices shall be designed and manufactured in such a way as to ensure — if applicable, the compatibility of the devices with the substances they are intended to administer, and — the reliability of the source of energy. 19.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p19/s3",
@@ -968,7 +968,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Active implantable devices and, if appropriate, their component parts shall be identifiable to allow any necessary measure to be taken following the discovery of a potential risk in connection with the devices or their component parts.\n19.4."
+   "text": "Active implantable devices and, if appropriate, their component parts shall be identifiable to allow any necessary measure to be taken following the discovery of a potential risk in connection with the devices or their component parts. 19.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p19/s4",
@@ -988,7 +988,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way as to protect patients and users against mechanical risks connected with, for example, resistance to movement, instability and moving parts.\n20.2."
+   "text": "Devices shall be designed and manufactured in such a way as to protect patients and users against mechanical risks connected with, for example, resistance to movement, instability and moving parts. 20.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p20/s2",
@@ -998,7 +998,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way as to reduce to the lowest possible level the risks arising from vibration generated by the devices, taking account of technical progress and of the means available for limiting vibrations, particularly at source, unless the vibrations are part of the specified performance.\n20.3."
+   "text": "Devices shall be designed and manufactured in such a way as to reduce to the lowest possible level the risks arising from vibration generated by the devices, taking account of technical progress and of the means available for limiting vibrations, particularly at source, unless the vibrations are part of the specified performance. 20.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p20/s3",
@@ -1008,7 +1008,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall be designed and manufactured in such a way as to reduce to the lowest possible level the risks arising from the noise emitted, taking account of technical progress and of the means available to reduce noise, particularly at source, unless the noise emitted is part of the specified performance.\n20.4."
+   "text": "Devices shall be designed and manufactured in such a way as to reduce to the lowest possible level the risks arising from the noise emitted, taking account of technical progress and of the means available to reduce noise, particularly at source, unless the noise emitted is part of the specified performance. 20.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p20/s4",
@@ -1018,7 +1018,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Terminals and connectors to the electricity, gas or hydraulic and pneumatic energy supplies which the user or other person has to handle, shall be designed and constructed in such a way as to minimise all possible risks.\n20.5."
+   "text": "Terminals and connectors to the electricity, gas or hydraulic and pneumatic energy supplies which the user or other person has to handle, shall be designed and constructed in such a way as to minimise all possible risks. 20.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p20/s5",
@@ -1038,7 +1038,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The same information shall be given on moving parts and/or their housings where the direction of movement needs to be known in order to avoid a risk.\n20.6."
+   "text": "The same information shall be given on moving parts and/or their housings where the direction of movement needs to be known in order to avoid a risk. 20.6."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p20/s7",
@@ -1058,7 +1058,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices for supplying the patient with energy or substances shall be designed and constructed in such a way that the amount to be delivered can be set and maintained accurately enough to ensure the safety of the patient and of the user.\n21.2."
+   "text": "Devices for supplying the patient with energy or substances shall be designed and constructed in such a way that the amount to be delivered can be set and maintained accurately enough to ensure the safety of the patient and of the user. 21.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p21/s2",
@@ -1078,7 +1078,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices shall incorporate suitable means to prevent, as far as possible, the accidental release of dangerous levels of energy or substances from an energy and/or substance source.\n21.3."
+   "text": "Devices shall incorporate suitable means to prevent, as far as possible, the accidental release of dangerous levels of energy or substances from an energy and/or substance source. 21.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p21/s4",
@@ -1118,7 +1118,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The information and instructions provided by the manufacturer shall be easy for the lay person to understand and apply.\n22.2."
+   "text": "The information and instructions provided by the manufacturer shall be easy for the lay person to understand and apply. 22.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p22/s3",
@@ -1128,7 +1128,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices for use by lay persons shall be designed and manufactured in such a way as to:\n—\nensure that the device can be used safely and accurately by the intended user at all stages of the procedure, if necessary after appropriate training and/or information,\n—\nreduce, as far as possible and appropriate, the risk from unintended cuts and pricks such as needle stick injuries, and\n—\nreduce as far as possible the risk of error by the intended user in the handling of the device and, if applicable, in the interpretation of the results.\n22.3."
+   "text": "Devices for use by lay persons shall be designed and manufactured in such a way as to: — ensure that the device can be used safely and accurately by the intended user at all stages of the procedure, if necessary after appropriate training and/or information, — reduce, as far as possible and appropriate, the risk from unintended cuts and pricks such as needle stick injuries, and — reduce as far as possible the risk of error by the intended user in the handling of the device and, if applicable, in the interpretation of the results. 22.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p22/s4",
@@ -1138,7 +1138,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Devices for use by lay persons shall, where appropriate, include a procedure by which the lay person:\n—\ncan verify that, at the time of use, the device will perform as intended by the manufacturer, and\n—\nif applicable, is warned if the device has failed to provide a valid result."
+   "text": "Devices for use by lay persons shall, where appropriate, include a procedure by which the lay person: — can verify that, at the time of use, the device will perform as intended by the manufacturer, and — if applicable, is warned if the device has failed to provide a valid result."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s1",
@@ -1148,7 +1148,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "General requirements regarding the information supplied by the manufacturer\nEach device shall be accompanied by the information needed to identify the device and its manufacturer, and by any safety and performance information relevant to the user, or any other person, as appropriate."
+   "text": "General requirements regarding the information supplied by the manufacturer Each device shall be accompanied by the information needed to identify the device and its manufacturer, and by any safety and performance information relevant to the user, or any other person, as appropriate."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s2",
@@ -1168,7 +1168,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(a)\nThe medium, format, content, legibility, and location of the label and instructions for use shall be appropriate to the particular device, its intended purpose and the technical knowledge, experience, education or training of the intended user(s)."
+   "text": "(a) The medium, format, content, legibility, and location of the label and instructions for use shall be appropriate to the particular device, its intended purpose and the technical knowledge, experience, education or training of the intended user(s)."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s4",
@@ -1188,7 +1188,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nThe information required on the label shall be provided on the device itself."
+   "text": "(b) The information required on the label shall be provided on the device itself."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s6",
@@ -1198,7 +1198,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(c)\nLabels shall be provided in a human-readable format and may be supplemented by machine-readable information, such as radio-frequency identification (‘RFID’) or bar codes."
+   "text": "(c) Labels shall be provided in a human-readable format and may be supplemented by machine-readable information, such as radio-frequency identification (‘RFID’) or bar codes."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s7",
@@ -1208,7 +1208,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(d)\nInstructions for use shall be provided together with devices."
+   "text": "(d) Instructions for use shall be provided together with devices."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s8",
@@ -1228,7 +1228,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(g)\nResidual risks which are required to be communicated to the user and/or other person shall be included as limitations, contra-indications, precautions or warnings in the information supplied by the manufacturer."
+   "text": "(g) Residual risks which are required to be communicated to the user and/or other person shall be included as limitations, contra-indications, precautions or warnings in the information supplied by the manufacturer."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s10",
@@ -1238,7 +1238,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(h)\nWhere appropriate, the information supplied by the manufacturer shall take the form of internationally recognised symbols."
+   "text": "(h) Where appropriate, the information supplied by the manufacturer shall take the form of internationally recognised symbols."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s11",
@@ -1258,7 +1258,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "In areas for which no harmonised standards or CS exist, the symbols and colours shall be described in the documentation supplied with the device.\n23.2."
+   "text": "In areas for which no harmonised standards or CS exist, the symbols and colours shall be described in the documentation supplied with the device. 23.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s13",
@@ -1268,7 +1268,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Information on the label\nThe label shall bear all of the following particulars:"
+   "text": "Information on the label The label shall bear all of the following particulars:"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s14",
@@ -1298,7 +1298,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Information on the packaging which maintains the sterile condition of a device (‘sterile packaging’)\nThe following particulars shall appear on the sterile packaging:"
+   "text": "Information on the packaging which maintains the sterile condition of a device (‘sterile packaging’) The following particulars shall appear on the sterile packaging:"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s17",
@@ -1308,7 +1308,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Information in the instructions for use\nThe instructions for use shall contain all of the following particulars:"
+   "text": "Information in the instructions for use The instructions for use shall contain all of the following particulars:"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s18",
@@ -1338,7 +1338,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If in accordance with point (d) of Section 23.1. no instructions for use are required, this information shall be made available to the user upon request;"
+   "text": "If in accordance with point (d) of Section 23.1. no instructions for use are required, this information shall be made available to the user upon request;"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s21",
@@ -1358,7 +1358,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The information shall cover, where appropriate:\n—\nwarnings, precautions and/or measures to be taken in the event of malfunction of the device or changes in its performance that may affect safety,\n—\nwarnings, precautions and/or measures to be taken as regards the exposure to reasonably foreseeable external influences or environmental conditions, such as magnetic fields, external electrical and electromagnetic effects, electrostatic discharge, radiation associated with diagnostic or therapeutic procedures, pressure, humidity, or temperature,\n—\nwarnings, precautions and/or measures to be taken as regards the risks of interference posed by the reasonably foreseeable presence of the device during"
+   "text": "The information shall cover, where appropriate: — warnings, precautions and/or measures to be taken in the event of malfunction of the device or changes in its performance that may affect safety, — warnings, precautions and/or measures to be taken as regards the exposure to reasonably foreseeable external influences or environmental conditions, such as magnetic fields, external electrical and electromagnetic effects, electrostatic discharge, radiation associated with diagnostic or therapeutic procedures, pressure, humidity, or temperature, — warnings, precautions and/or measures to be taken as regards the risks of interference posed by the reasonably foreseeable presence of the device during"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s23",
@@ -1368,7 +1368,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "This information shall cover, where appropriate:\n—\ninfection or microbial hazards such as explants, needles or surgical equipment contaminated with potentially infectious substances of human origin, and\n—\nphysical hazards such as from sharps."
+   "text": "This information shall cover, where appropriate: — infection or microbial hazards such as explants, needles or surgical equipment contaminated with potentially infectious substances of human origin, and — physical hazards such as from sharps."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-I/p23/s24",
@@ -1378,7 +1378,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If in accordance with the point (d) of Section 23.1 no instructions for use are required, this information shall be made available to the user upon request;"
+   "text": "If in accordance with the point (d) of Section 23.1 no instructions for use are required, this information shall be made available to the user upon request;"
   }
  ],
  "door": "/api/evidence-bundle?provision=EU-mdr-2017:annex-I",

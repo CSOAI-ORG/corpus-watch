@@ -3,17 +3,17 @@
  "provision_id": "EU-mdr-2017:annex-II",
  "label": "EU-mdr-2017 Annex II",
  "instrument": "EU-mdr-2017",
- "ladder": "HASH_ONLY",
+ "ladder": "OBLIGATIONS_DRAFTED",
  "evidence_kind": "SUBMITTED",
  "frozen_sha256": "eb7f5b31c96438fe7331754213295f7cb0ecb47e6843ac58ac85251f227d5901",
  "sha256_v1": "",
- "sha256_v2": "",
- "source_state": "UNKNOWN",
+ "sha256_v2": "eb7f5b31c96438fe7331754213295f7cb0ecb47e6843ac58ac85251f227d5901",
+ "source_state": "REPRODUCED",
  "truncated_in_v1": false,
  "jurisdiction": "EU",
- "change_since_oj": "NOT_CHECKED",
+ "change_since_oj": "AMENDED",
  "change_edits": null,
- "sha256_current": "",
+ "sha256_current": "eb7f5b31c96438fe7331754213295f7cb0ecb47e6843ac58ac85251f227d5901",
  "agent_register_kinds": [],
  "predicate_shortlist": false,
  "related_axes": [],
@@ -28,7 +28,7 @@
    "evidence_kind": "SUBMITTED",
    "rule": "documentation",
    "status": "DRAFT",
-   "text": "ANNEX II\nTECHNICAL DOCUMENTATION\nThe technical documentation and, if applicable, the summary thereof to be drawn up by the manufacturer shall be presented in a clear, organised, readily searchable and unambiguous manner and shall include in particular the elements listed in this Annex."
+   "text": "ANNEX II TECHNICAL DOCUMENTATION The technical documentation and, if applicable, the summary thereof to be drawn up by the manufacturer shall be presented in a clear, organised, readily searchable and unambiguous manner and shall include in particular the elements listed in this Annex."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-II/p1/s1",
@@ -58,7 +58,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "GENERAL SAFETY AND PERFORMANCE REQUIREMENTS\nThe documentation shall contain information for the demonstration of conformity with the general safety and performance requirements set out in Annex I that are applicable to the device taking into account its intended purpose, and shall include a justification, validation and verification of the solutions adopted to meet those requirements."
+   "text": "GENERAL SAFETY AND PERFORMANCE REQUIREMENTS The documentation shall contain information for the demonstration of conformity with the general safety and performance requirements set out in Annex I that are applicable to the device taking into account its intended purpose, and shall include a justification, validation and verification of the solutions adopted to meet those requirements."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-II/p4/s2",
@@ -88,7 +88,7 @@
    "evidence_kind": "SUBMITTED",
    "rule": "risk-management",
    "status": "DRAFT",
-   "text": "BENEFIT-RISK ANALYSIS AND RISK MANAGEMENT\nThe documentation shall contain information on:"
+   "text": "BENEFIT-RISK ANALYSIS AND RISK MANAGEMENT The documentation shall contain information on:"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-II/p6/s1",
@@ -98,7 +98,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "PRODUCT VERIFICATION AND VALIDATION\nThe documentation shall contain the results and critical analyses of all verifications and validation tests and/or studies undertaken to demonstrate conformity of the device with the requirements of this Regulation and in particular the applicable general safety and performance requirements.\n6.1."
+   "text": "PRODUCT VERIFICATION AND VALIDATION The documentation shall contain the results and critical analyses of all verifications and validation tests and/or studies undertaken to demonstrate conformity of the device with the requirements of this Regulation and in particular the applicable general safety and performance requirements. 6.1."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-II/p6/s2",
@@ -118,7 +118,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "It shall also address all of the different hardware configurations and, where applicable, operating systems identified in the information supplied by the manufacturer);\n—\nstability, including shelf life; and\n—\nperformance and safety."
+   "text": "It shall also address all of the different hardware configurations and, where applicable, operating systems identified in the information supplied by the manufacturer); — stability, including shelf life; and — performance and safety."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-II/p6/s4",
@@ -128,7 +128,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Where applicable, conformity with the provisions of Directive 2004/10/EC of the European Parliament and of the Council (1) shall be demonstrated."
+   "text": "Where applicable, conformity with the provisions of Directive 2004/10/EC of the European Parliament and of the Council ( 11 ) shall be demonstrated."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-II/p6/s5",
@@ -158,7 +158,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "In such a case, the documentation shall identify all materials of human or animal origin used and provide detailed information concerning the conformity with Sections 13.1. or 13.2., respectively, of Annex I."
+   "text": "In such a case, the documentation shall identify all materials of human or animal origin used and provide detailed information concerning the conformity with Sections 13.1. or 13.2., respectively, of Annex I."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-II/p6/s8",
