@@ -3,17 +3,17 @@
  "provision_id": "EU-mica-2023:81",
  "label": "EU-mica-2023 Article 81",
  "instrument": "EU-mica-2023",
- "ladder": "HASH_ONLY",
+ "ladder": "OBLIGATIONS_DRAFTED",
  "evidence_kind": "SUBMITTED",
  "frozen_sha256": "b363c62ae436b3464d7177fca27ceadc92c13af793fddaf993273fcf6a9f4161",
  "sha256_v1": "",
- "sha256_v2": "",
- "source_state": "UNKNOWN",
+ "sha256_v2": "b363c62ae436b3464d7177fca27ceadc92c13af793fddaf993273fcf6a9f4161",
+ "source_state": "REPRODUCED",
  "truncated_in_v1": false,
  "jurisdiction": "EU",
- "change_since_oj": "NOT_CHECKED",
+ "change_since_oj": "AMENDED",
  "change_edits": null,
- "sha256_current": "",
+ "sha256_current": "b363c62ae436b3464d7177fca27ceadc92c13af793fddaf993273fcf6a9f4161",
  "agent_register_kinds": [],
  "predicate_shortlist": false,
  "related_axes": [],
@@ -58,7 +58,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(a)\nassess a sufficient range of crypto-assets available on the market which must be sufficiently diverse to ensure that the client’s investment objectives can be suitably met and which must not be limited to crypto-assets issued or provided by:"
+   "text": "(a) assess a sufficient range of crypto-assets available on the market which must be sufficiently diverse to ensure that the client’s investment objectives can be suitably met and which must not be limited to crypto-assets issued or provided by:"
   },
   {
    "obligation_id": "EU-mica-2023:81/p3/s3",
@@ -258,7 +258,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "ESMA shall, by 30 December 2024, issue guidelines in accordance with Article 16 of Regulation (EU) No 1095/2010 specifying:"
+   "text": "ESMA shall, by 30 December 2024, issue guidelines in accordance with Article 16 of Regulation (EU) No 1095/2010 specifying: ▼C1 (a) the criteria for the assessment of knowledge and competence in accordance with paragraph 7; ▼B (b) the information referred to in paragraph 8; and (c) the format of the periodic statement referred to in paragraph 14."
   }
  ],
  "door": "/api/evidence-bundle?provision=EU-mica-2023:81",
