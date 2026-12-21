@@ -1,6 +1,6 @@
 {
-  "archive_bytes": 279962949,
-  "archive_sha256": "b38b5c79f49a885187213df232942de47433f3c5c744eb18ea14f35da22cfc87",
+  "archive_bytes": 279962952,
+  "archive_sha256": "722e40b5f374a102e9041069c057f3f262958e20d07f3c7e7076711d0c6a2322",
   "columns": {
     "articles": [
       "revision",
@@ -38,7 +38,7 @@
     "article_elements": 989528,
     "compared_edition_pairs": 1215,
     "editions": 10460,
-    "future_flag_editions": 1452,
+    "future_flag_editions": 1448,
     "without_article_elements": 850
   },
   "files": {
@@ -51,8 +51,8 @@
       "sha256": "de1b6009c810e8c458c16eb726c57549b6b388544086024d1553097e3c6f78ff"
     },
     "documents.jsonl.gz": {
-      "bytes": 620585,
-      "sha256": "00a694ad22ca03cb8025259f2df8c4421dda733998ada45bb86ab3afd336e192"
+      "bytes": 620575,
+      "sha256": "f128e108f868861fdd182a7c9cf11b9c40a314e204781d806e1e4efdd8d88051"
     }
   },
   "images_forms": "OUTSIDE_XML_ONLY_DISTRIBUTION",
@@ -60,7 +60,7 @@
   "legal_effect": "UNASSESSED",
   "locator_method": "Law revision, top-level LawBody division and occurrence, Article Num and occurrence. Moving a provision can change its locator. Comparison uses NFC rendered Article text with collapsed whitespace.",
   "method_sha256": "f20d4bdca08d019fb657d245228acaccca4298be404e9854cd603c36daf09141",
-  "observed_at": "2026-12-20T09:17:09.881951+00:00",
+  "observed_at": "2026-12-21T10:25:24.636434+00:00",
   "schema": "csoai.egov-jp-article-index/1",
   "scope": "XML-only bulk distribution, including publisher-marked prospective editions. Co-published adjacent dated editions are compared within the same law. The official bulk CSV and every XML edition are reconciled.",
   "source_url": "https://laws.e-gov.go.jp/bulkdownload?file_section=1&only_xml_flag=true"
