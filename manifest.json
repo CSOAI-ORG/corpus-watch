@@ -1,6 +1,6 @@
 {
   "archive_bytes": 280379840,
-  "archive_sha256": "9a4e5457f9be7f999b8de0709fd84a71cc399be8eb6883da00d0bee041ee57ac",
+  "archive_sha256": "b10fb942308ed997faa7565d8a04be27e3395c86172174efff1d96e586baba3d",
   "columns": {
     "articles": [
       "revision",
@@ -38,7 +38,7 @@
     "article_elements": 988866,
     "compared_edition_pairs": 1228,
     "editions": 10470,
-    "future_flag_editions": 1466,
+    "future_flag_editions": 1465,
     "without_article_elements": 847
   },
   "files": {
@@ -51,8 +51,8 @@
       "sha256": "4d812a87fceaa0c09e703386639b7422e06de11ca3282ceb4a4ad21b197f5ffa"
     },
     "documents.jsonl.gz": {
-      "bytes": 621297,
-      "sha256": "6ed968c1c91f2e1e7f9923a5ba056682eaeb1f2a9f023857d4ac063067abee19"
+      "bytes": 621295,
+      "sha256": "8ef104096a1cc3d42187da1807c05a0a9e3eec64ec230e932efba3a4170f2edb"
     }
   },
   "images_forms": "OUTSIDE_XML_ONLY_DISTRIBUTION",
@@ -60,7 +60,7 @@
   "legal_effect": "UNASSESSED",
   "locator_method": "Law revision, top-level LawBody division and occurrence, Article Num and occurrence. Moving a provision can change its locator. Comparison uses NFC rendered Article text with collapsed whitespace.",
   "method_sha256": "f20d4bdca08d019fb657d245228acaccca4298be404e9854cd603c36daf09141",
-  "observed_at": "2026-12-28T23:35:36.278352+00:00",
+  "observed_at": "2026-12-30T10:34:24.046305+00:00",
   "schema": "csoai.egov-jp-article-index/1",
   "scope": "XML-only bulk distribution, including publisher-marked prospective editions. Co-published adjacent dated editions are compared within the same law. The official bulk CSV and every XML edition are reconciled.",
   "source_url": "https://laws.e-gov.go.jp/bulkdownload?file_section=1&only_xml_flag=true"
