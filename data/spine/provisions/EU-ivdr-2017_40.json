@@ -3,17 +3,17 @@
  "provision_id": "EU-ivdr-2017:40",
  "label": "EU-ivdr-2017 Article 40",
  "instrument": "EU-ivdr-2017",
- "ladder": "HASH_ONLY",
+ "ladder": "OBLIGATIONS_DRAFTED",
  "evidence_kind": "OBSERVED",
  "frozen_sha256": "77b235d11453d524c3c65ade6fb5c91bf21dd14c77ee810dd9c4120cf67bebd7",
  "sha256_v1": "",
- "sha256_v2": "",
- "source_state": "UNKNOWN",
+ "sha256_v2": "77b235d11453d524c3c65ade6fb5c91bf21dd14c77ee810dd9c4120cf67bebd7",
+ "source_state": "REPRODUCED",
  "truncated_in_v1": false,
  "jurisdiction": "EU",
- "change_since_oj": "NOT_CHECKED",
+ "change_since_oj": "AMENDED",
  "change_edits": null,
- "sha256_current": "",
+ "sha256_current": "77b235d11453d524c3c65ade6fb5c91bf21dd14c77ee810dd9c4120cf67bebd7",
  "agent_register_kinds": [],
  "predicate_shortlist": false,
  "related_axes": [],
@@ -178,17 +178,27 @@
    "evidence_kind": "SUBMITTED",
    "rule": "documentation",
    "status": "DRAFT",
-   "text": "The authority responsible for notified bodies shall document and record any findings regarding non-compliance of the notified body with the requirements set out in Annex VII and shall monitor the timely implementation of corrective and preventive actions."
+   "text": "The authority responsible for notified bodies shall document and record any findings regarding non-compliance of the notified body with the requirements set out in Annex VII and shall monitor the timely implementation of corrective and preventive actions. ▼M2 10. 5 years after notification of a notified body, and again every 5 years thereafter, a complete re-assessment to determine whether the notified body still satisfies the requirements set out in Annex VII shall be conducted by the authority responsible for notified bodies of the Member State in which the body is established and by a joint assessment team in accordance with the procedure described in Article"
   },
   {
-   "obligation_id": "EU-ivdr-2017:40/p10/s1",
-   "paragraph": "10",
+   "obligation_id": "EU-ivdr-2017:40/p35/s1",
+   "paragraph": "35",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "Complete re-assessments that have already started prior to 11 March 2023 shall continue to be conducted, unless the authority responsible for notified bodies of the Member State in which the notified body is established decides to suspend or terminate the ongoing complete re-assessment taking into account its own resources and the resources of the notified body already spent on the re-assessment, as well as the results of the annual assessments conducted in accordance with paragraph 4 of this Article."
+  },
+  {
+   "obligation_id": "EU-ivdr-2017:40/p35/s2",
+   "paragraph": "35",
    "addressee": "notified_body",
    "modality": "duty",
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Three years after notification of a notified body, and again every fourth year thereafter, a complete re-assessment to determine whether the notified body still satisfies the requirements set out in Annex VII shall be conducted by the authority responsible for notified bodies of the Member State in which the body is established and by a joint assessment team appointed for the purpose of the procedure described in Articles 34 and 35."
+   "text": "Before suspending or terminating an ongoing complete re-assessment, the authority responsible for notified bodies shall hear the notified body concerned. ▼B"
   },
   {
    "obligation_id": "EU-ivdr-2017:40/p12/s1",
@@ -218,7 +228,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The summary of the report shall be uploaded to the electronic system referred to in Article 52."
+   "text": "The summary of the report shall be uploaded to the electronic system referred to in Article 52."
   }
  ],
  "door": "/api/evidence-bundle?provision=EU-ivdr-2017:40",

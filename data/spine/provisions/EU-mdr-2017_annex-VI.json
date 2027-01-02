@@ -3,17 +3,17 @@
  "provision_id": "EU-mdr-2017:annex-VI",
  "label": "EU-mdr-2017 Annex VI",
  "instrument": "EU-mdr-2017",
- "ladder": "HASH_ONLY",
+ "ladder": "OBLIGATIONS_DRAFTED",
  "evidence_kind": "SUBMITTED",
  "frozen_sha256": "17c6b1fc39c0edcc81caa088011f04a4f906803edff2742a461ad3e7f1c67e01",
  "sha256_v1": "",
- "sha256_v2": "",
- "source_state": "UNKNOWN",
+ "sha256_v2": "17c6b1fc39c0edcc81caa088011f04a4f906803edff2742a461ad3e7f1c67e01",
+ "source_state": "REPRODUCED",
  "truncated_in_v1": false,
  "jurisdiction": "EU",
- "change_since_oj": "NOT_CHECKED",
+ "change_since_oj": "AMENDED",
  "change_edits": null,
- "sha256_current": "",
+ "sha256_current": "17c6b1fc39c0edcc81caa088011f04a4f906803edff2742a461ad3e7f1c67e01",
  "agent_register_kinds": [],
  "predicate_shortlist": false,
  "related_axes": [],
@@ -28,7 +28,7 @@
    "evidence_kind": "SUBMITTED",
    "rule": "ensure",
    "status": "DRAFT",
-   "text": "ANNEX VI\nINFORMATION TO BE SUBMITTED UPON THE REGISTRATION OF DEVICES AND ECONOMIC OPERATORS IN ACCORDANCE WITH ARTICLES 29(4) AND 31, CORE DATA ELEMENTS TO BE PROVIDED TO THE UDI DATABASE TOGETHER WITH THE UDI-DI IN ACCORDANCE WITH ARTICLES 28 AND 29, AND THE UDI SYSTEM\nPART A\nINFORMATION TO BE SUBMITTED UPON THE REGISTRATION OF DEVICES AND ECONOMIC OPERATORS IN ACCORDANCE WITH ARTICLES 29(4) AND 31\nManufacturers or, when applicable, authorised representatives, and, when applicable, importers shall submit the information referred to in Section 1 and shall ensure that the information on their devices referred to in Section 2 is complete, correct and updated by the relevant party."
+   "text": "ANNEX VI INFORMATION TO BE SUBMITTED UPON THE REGISTRATION OF DEVICES AND ECONOMIC OPERATORS IN ACCORDANCE WITH ARTICLES 29(4) AND 31, CORE DATA ELEMENTS TO BE PROVIDED TO THE UDI DATABASE TOGETHER WITH THE UDI-DI IN ACCORDANCE WITH ARTICLES 28 AND 29, AND THE UDI SYSTEM PART A INFORMATION TO BE SUBMITTED UPON THE REGISTRATION OF DEVICES AND ECONOMIC OPERATORS IN ACCORDANCE WITH ARTICLES 29(4) AND 31 Manufacturers or, when applicable, authorised representatives, and, when applicable, importers shall submit the information referred to in Section 1 and shall ensure that the information on their devices referred to in Section 2 is complete, correct and updated by the relevant party."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p2/s1",
@@ -38,7 +38,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "PART B\nCORE DATA ELEMENTS TO BE PROVIDED TO THE UDI DATABASE TOGETHER WITH THE UDI-DI IN ACCORDANCE WITH ARTICLES 28 AND 29\nThe manufacturer shall provide to the UDI database the UDI-DI and all of the following information relating to the manufacturer and the device:\n1.\nquantity per package configuration,\n2.\nthe Basic UDI-DI as referred to in Article 29 and any additional UDI-DIs,\n3.\nthe manner in which production of the device is controlled (expiry date or manufacturing date, lot number, serial number),\n4.\nif applicable, the unit of use UDI-DI (where a UDI is not labelled on the device at the level of its unit of use, a ‘unit of use’ DI shall be assigned so as to associate the use of a devi"
+   "text": "PART B CORE DATA ELEMENTS TO BE PROVIDED TO THE UDI DATABASE TOGETHER WITH THE UDI-DI IN ACCORDANCE WITH ARTICLES 28 AND 29 The manufacturer shall provide to the UDI database the UDI-DI and all of the following information relating to the manufacturer and the device: 1. quantity per package configuration, 2. the Basic UDI-DI as referred to in Article 29 and any additional UDI-DIs, 3. the manner in which production of the device is controlled (expiry date or manufacturing date, lot number, serial number), 4. if applicable, the unit of use UDI-DI (where a UDI is not labelled on the device at the level of its unit of use, a ‘unit of use’ DI shall be assigned so as to associate the use of a devi"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p2/s1",
@@ -48,7 +48,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The manufacturer shall assign and maintain unique UDIs for its devices.\n2.3."
+   "text": "The manufacturer shall assign and maintain unique UDIs for its devices. 2.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s1",
@@ -68,7 +68,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Higher levels of packaging shall have their own UDI.\n3.2."
+   "text": "Higher levels of packaging shall have their own UDI. 3.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s3",
@@ -78,7 +78,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Shipping containers shall be exempted from the requirement in Section 3.1."
+   "text": "Shipping containers shall be exempted from the requirement in Section 3.1."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s4",
@@ -88,7 +88,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "By way of example, a UDI shall not be required on a logistics unit; where a healthcare provider orders multiple devices using the UDI or model number of individual devices and the manufacturer places those devices in a container for shipping or to protect the individually packaged devices, the container (logistics unit) shall not be subject to UDI requirements.\n3.3."
+   "text": "By way of example, a UDI shall not be required on a logistics unit; where a healthcare provider orders multiple devices using the UDI or model number of individual devices and the manufacturer places those devices in a container for shipping or to protect the individually packaged devices, the container (logistics unit) shall not be subject to UDI requirements. 3.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s5",
@@ -98,7 +98,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI shall contain two parts: a UDI-DI and a UDI-PI.\n3.4."
+   "text": "The UDI shall contain two parts: a UDI-DI and a UDI-PI. 3.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s6",
@@ -108,7 +108,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI-DI shall be unique at each level of device packaging.\n3.5."
+   "text": "The UDI-DI shall be unique at each level of device packaging. 3.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s7",
@@ -128,7 +128,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If there is only a manufacturing date on the label, this shall be used as the UDI-PI.\n3.6."
+   "text": "If there is only a manufacturing date on the label, this shall be used as the UDI-PI. 3.6."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s9",
@@ -138,7 +138,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Each component that is considered to be a device and is commercially available on its own shall be assigned a separate UDI unless the components are part of a configurable device that is marked with its own UDI.\n3.7."
+   "text": "Each component that is considered to be a device and is commercially available on its own shall be assigned a separate UDI unless the components are part of a configurable device that is marked with its own UDI. 3.7."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s10",
@@ -148,7 +148,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Systems and procedure packs as referred to in Article 22 shall be assigned and bear their own UDI.\n3.8."
+   "text": "Systems and procedure packs as referred to in Article 22 shall be assigned and bear their own UDI. 3.8."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s11",
@@ -158,7 +158,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The manufacturer shall assign the UDI to a device following the relevant coding standard.\n3.9."
+   "text": "The manufacturer shall assign the UDI to a device following the relevant coding standard. 3.9."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p3/s12",
@@ -198,7 +198,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "For single-use devices of classes I and IIa packaged and labelled individually, the UDI carrier shall not be required to appear on the packaging but it shall appear on a higher level of packaging, e.g. a carton containing several individually packaged devices."
+   "text": "For single-use devices of classes I and IIa packaged and labelled individually, the UDI carrier shall not be required to appear on the packaging but it shall appear on a higher level of packaging, e.g. a carton containing several individually packaged devices."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s3",
@@ -208,7 +208,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "However, when the healthcare provider is not expected to have access, in cases such as in home healthcare settings, to the higher level of device packaging, the UDI shall be placed on the packaging of the individual device.\n4.4."
+   "text": "However, when the healthcare provider is not expected to have access, in cases such as in home healthcare settings, to the higher level of device packaging, the UDI shall be placed on the packaging of the individual device. 4.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s4",
@@ -218,7 +218,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "For devices exclusively intended for retail point of sale the UDI-PIs in AIDC shall not be required to appear on the point of sale packaging.\n4.5."
+   "text": "For devices exclusively intended for retail point of sale the UDI-PIs in AIDC shall not be required to appear on the point of sale packaging. 4.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s5",
@@ -228,7 +228,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "When AIDC carriers other than the UDI carrier are part of the product labelling, the UDI carrier shall be readily identifiable.\n4.6."
+   "text": "When AIDC carriers other than the UDI carrier are part of the product labelling, the UDI carrier shall be readily identifiable. 4.6."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s6",
@@ -238,7 +238,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "All parts and elements of the linear bar code shall be distinguishable and identifiable.\n4.7."
+   "text": "All parts and elements of the linear bar code shall be distinguishable and identifiable. 4.7."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s7",
@@ -258,7 +258,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "For devices intended to be used outside healthcare facilities, such as devices for home care, the HRI shall however appear on the label even if this results in there being no space for the AIDC.\n4.8."
+   "text": "For devices intended to be used outside healthcare facilities, such as devices for home care, the HRI shall however appear on the label even if this results in there being no space for the AIDC. 4.8."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s9",
@@ -268,7 +268,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The HRI format shall follow the rules of the UDI code-issuing entity.\n4.9."
+   "text": "The HRI format shall follow the rules of the UDI code-issuing entity. 4.9."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s10",
@@ -278,7 +278,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If the manufacturer is using RFID technology, a linear or 2D bar code in line with the standard provided by the issuing entities shall also be provided on the label.\n4.10."
+   "text": "If the manufacturer is using RFID technology, a linear or 2D bar code in line with the standard provided by the issuing entities shall also be provided on the label. 4.10."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s11",
@@ -308,7 +308,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI carrier shall be readable during normal use and throughout the intended lifetime of the device.\n4.12."
+   "text": "The UDI carrier shall be readable during normal use and throughout the intended lifetime of the device. 4.12."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s15",
@@ -318,7 +318,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If the UDI carrier is readily readable or, in the case of AIDC, scannable, through the device's packaging, the placing of the UDI carrier on the packaging shall not be required.\n4.13."
+   "text": "If the UDI carrier is readily readable or, in the case of AIDC, scannable, through the device's packaging, the placing of the UDI carrier on the packaging shall not be required. 4.13."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s16",
@@ -328,7 +328,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "In the case of single finished devices made up of multiple parts that must be assembled before their first use, it shall be sufficient to place the UDI carrier on only one part of each device.\n4.14."
+   "text": "In the case of single finished devices made up of multiple parts that must be assembled before their first use, it shall be sufficient to place the UDI carrier on only one part of each device. 4.14."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p4/s17",
@@ -338,7 +338,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI carrier shall be placed in a manner such that the AIDC can be accessed during normal operation or storage.\n4.15."
+   "text": "The UDI carrier shall be placed in a manner such that the AIDC can be accessed during normal operation or storage. 4.15."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s1",
@@ -348,7 +348,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI database shall support the use of all core UDI database data elements referred to in Part B of this Annex.\n5.2."
+   "text": "The UDI database shall support the use of all core UDI database data elements referred to in Part B of this Annex. 5.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s2",
@@ -358,7 +358,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Manufacturers shall be responsible for the initial submission and updates of the identifying information and other device data elements in the UDI database.\n5.3."
+   "text": "Manufacturers shall be responsible for the initial submission and updates of the identifying information and other device data elements in the UDI database. 5.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s3",
@@ -368,7 +368,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Appropriate methods/procedures for validation of the data provided shall be implemented.\n5.4."
+   "text": "Appropriate methods/procedures for validation of the data provided shall be implemented. 5.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s4",
@@ -378,7 +378,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Manufacturers shall periodically verify the correctness of all of the data relevant to devices they have placed on the market, except for devices that are no longer available on the market.\n5.5."
+   "text": "Manufacturers shall periodically verify the correctness of all of the data relevant to devices they have placed on the market, except for devices that are no longer available on the market. 5.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s5",
@@ -388,7 +388,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The presence of the device UDI-DI in the UDI database shall not be assumed to mean that the device is in conformity with this Regulation.\n5.6."
+   "text": "The presence of the device UDI-DI in the UDI database shall not be assumed to mean that the device is in conformity with this Regulation. 5.6."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s6",
@@ -398,7 +398,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The database shall allow for the linking of all the packaging levels of the device.\n5.7."
+   "text": "The database shall allow for the linking of all the packaging levels of the device. 5.7."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s7",
@@ -408,7 +408,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The data for new UDI-DIs shall be available at the time the device is placed on the market.\n5.8."
+   "text": "The data for new UDI-DIs shall be available at the time the device is placed on the market. 5.8."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s8",
@@ -418,7 +418,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Manufacturers shall update the relevant UDI database record within 30 days of a change being made to an element, which does not require a new UDI-DI.\n5.9."
+   "text": "Manufacturers shall update the relevant UDI database record within 30 days of a change being made to an element, which does not require a new UDI-DI. 5.9."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s9",
@@ -428,7 +428,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Internationally-accepted standards for data submission and updates shall, wherever possible, be used by the UDI database.\n5.10."
+   "text": "Internationally-accepted standards for data submission and updates shall, wherever possible, be used by the UDI database. 5.10."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s10",
@@ -448,7 +448,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The use of free-text fields shall, however, be minimized in order to reduce translations.\n5.11."
+   "text": "The use of free-text fields shall, however, be minimized in order to reduce translations. 5.11."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p5/s12",
@@ -468,7 +468,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Implantable devices shall, at their lowest level of packaging (‘unit packs’), be identified, or marked using AIDC, with a UDI (UDI-DI + UDI-PI);\n6.1.2."
+   "text": "Implantable devices shall, at their lowest level of packaging (‘unit packs’), be identified, or marked using AIDC, with a UDI (UDI-DI + UDI-PI); 6.1.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s2",
@@ -488,7 +488,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI of the implantable device shall be identifiable prior to implantation.\n6.2."
+   "text": "The UDI of the implantable device shall be identifiable prior to implantation. 6.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s4",
@@ -498,7 +498,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI of such devices shall be placed on the device and be readable after each procedure to make the device ready for the next use.\n6.2.2."
+   "text": "The UDI of such devices shall be placed on the device and be readable after each procedure to make the device ready for the next use. 6.2.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s5",
@@ -508,7 +508,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The UDI-PI characteristics such as the lot or serial number shall be defined by the manufacturer.\n6.3."
+   "text": "The UDI-PI characteristics such as the lot or serial number shall be defined by the manufacturer. 6.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s6",
@@ -518,7 +518,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The natural or legal person referred to in Article 22 shall be responsible for identifying the system or procedure pack with a UDI including both UDI-DI and UDI-PI.\n6.3.2."
+   "text": "The natural or legal person referred to in Article 22 shall be responsible for identifying the system or procedure pack with a UDI including both UDI-DI and UDI-PI. 6.3.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s7",
@@ -538,7 +538,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(a)\nindividual single-use disposable devices, the uses of which are generally known to the persons by whom they are intended to be used, which are contained within a system or procedure pack, and which are not intended for individual use outside the context of the system or procedure pack, shall not be required to bear their own UDI carrier;"
+   "text": "(a) individual single-use disposable devices, the uses of which are generally known to the persons by whom they are intended to be used, which are contained within a system or procedure pack, and which are not intended for individual use outside the context of the system or procedure pack, shall not be required to bear their own UDI carrier;"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s9",
@@ -548,7 +548,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\ndevices that are exempted from bearing a UDI carrier on the relevant level of packaging shall not be required to bear a UDI carrier when included within a system or procedure pack.\n6.3.3."
+   "text": "(b) devices that are exempted from bearing a UDI carrier on the relevant level of packaging shall not be required to bear a UDI carrier when included within a system or procedure pack. 6.3.3."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s10",
@@ -558,7 +558,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Placement of the UDI carrier on systems or procedure packs\n(a)\nThe system or procedure pack UDI carrier shall as a general rule be affixed to the outside of the packaging."
+   "text": "Placement of the UDI carrier on systems or procedure packs (a) The system or procedure pack UDI carrier shall as a general rule be affixed to the outside of the packaging."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s11",
@@ -568,7 +568,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nThe UDI carrier shall be readable, or, in the case of AIDC, scannable, whether placed on the outside of the packaging of the system or procedure pack or inside transparent packaging.\n6.4."
+   "text": "(b) The UDI carrier shall be readable, or, in the case of AIDC, scannable, whether placed on the outside of the packaging of the system or procedure pack or inside transparent packaging. 6.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s12",
@@ -578,7 +578,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "A UDI shall be assigned to the configurable device in its entirety and shall be called the configurable device UDI.\n6.4.2."
+   "text": "A UDI shall be assigned to the configurable device in its entirety and shall be called the configurable device UDI. 6.4.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s13",
@@ -598,7 +598,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "A configurable device UDI-PI shall be assigned to each individual configurable device.\n6.4.4."
+   "text": "A configurable device UDI-PI shall be assigned to each individual configurable device. 6.4.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s15",
@@ -608,7 +608,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The carrier of the configurable device UDI shall be placed on the assembly that is most unlikely to be exchanged during the lifetime of the system and shall be identified as the configurable device UDI.\n6.4.5."
+   "text": "The carrier of the configurable device UDI shall be placed on the assembly that is most unlikely to be exchanged during the lifetime of the system and shall be identified as the configurable device UDI. 6.4.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s16",
@@ -618,7 +618,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Each component that is considered a device and is commercially available on its own shall be assigned a separate UDI.\n6.5."
+   "text": "Each component that is considered a device and is commercially available on its own shall be assigned a separate UDI. 6.5."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s17",
@@ -628,7 +628,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "UDI assignment Criteria\nThe UDI shall be assigned at the system level of the software."
+   "text": "UDI assignment Criteria The UDI shall be assigned at the system level of the software."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s18",
@@ -648,7 +648,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "The software identification shall be considered to be the manufacturing control mechanism and shall be displayed in the UDI-PI.\n6.5.2."
+   "text": "The software identification shall be considered to be the manufacturing control mechanism and shall be displayed in the UDI-PI. 6.5.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s20",
@@ -678,7 +678,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Minor software revisions shall be identified by a manufacturer-specific form of identification.\n6.5.4."
+   "text": "Minor software revisions shall be identified by a manufacturer-specific form of identification. 6.5.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s23",
@@ -708,7 +708,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(b)\nthe UDI shall be provided on a readily accessible screen for the user in an easily-readable plain-text format, such as an ‘about’ file, or included on the start-up screen;"
+   "text": "(b) the UDI shall be provided on a readily accessible screen for the user in an easily-readable plain-text format, such as an ‘about’ file, or included on the start-up screen;"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s26",
@@ -718,7 +718,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(c)\nsoftware lacking a user interface such as middleware for image conversion, shall be capable of transmitting the UDI through an application programming interface (API);"
+   "text": "(c) software lacking a user interface such as middleware for image conversion, shall be capable of transmitting the UDI through an application programming interface (API);"
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s27",
@@ -728,7 +728,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(d)\nonly the human readable portion of the UDI shall be required in electronic displays of the software."
+   "text": "(d) only the human readable portion of the UDI shall be required in electronic displays of the software."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VI/p6/s28",
@@ -748,7 +748,47 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "(e)\nthe human readable format of the UDI for the software shall include the Application Identifiers (AI) for the standard used by the issuing entities, so as to assist the user in identifying the UDI and determining which standard is being used to create the UDI."
+   "text": "(e) the human readable format of the UDI for the software shall include the Application Identifiers (AI) for the standard used by the issuing entities, so as to assist the user in identifying the UDI and determining which standard is being used to create the UDI. ▼M4 6.6."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-VI/p6/s30",
+   "paragraph": "6",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "Standard contact lenses A UDI-DI shall be assigned to standard contact lenses that have the same combination of contact lens design parameters, including at least base curve and diameter (‘Master UDI-DI’)."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-VI/p6/s31",
+   "paragraph": "6",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "In addition to the requirement laid down in Section 3.9, a new Master UDI-DI shall be required whenever there is a change in the combination of the design parameters referred to in the first paragraph. 6.6.1.2."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-VI/p6/s32",
+   "paragraph": "6",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "Made to order contact lenses A UDI-DI shall be assigned to made to order contact lenses that have the same combination of contact lens design parameters, including at least base curve and diameter (‘Master UDI-DI’)."
+  },
+  {
+   "obligation_id": "EU-mdr-2017:annex-VI/p6/s33",
+   "paragraph": "6",
+   "addressee": "UNRESOLVED",
+   "modality": "duty",
+   "evidence_kind": "UNTRIAGED",
+   "rule": "no-rule-matched",
+   "status": "DRAFT",
+   "text": "In addition to the requirement laid down in Section 3.9, a new Master UDI-DI shall be required whenever there is a change in the combination of the design parameters referred to in the first paragraph. ▼B"
   }
  ],
  "door": "/api/evidence-bundle?provision=EU-mdr-2017:annex-VI",
