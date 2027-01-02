@@ -3,17 +3,17 @@
  "provision_id": "EU-mdr-2017:annex-VIII",
  "label": "EU-mdr-2017 Annex VIII",
  "instrument": "EU-mdr-2017",
- "ladder": "HASH_ONLY",
+ "ladder": "OBLIGATIONS_DRAFTED",
  "evidence_kind": "UNTRIAGED",
  "frozen_sha256": "229a91ea5d56c12b572730257285d9661e9bf63f3cdb46ef3933b6e8b0627743",
  "sha256_v1": "",
- "sha256_v2": "",
- "source_state": "UNKNOWN",
+ "sha256_v2": "229a91ea5d56c12b572730257285d9661e9bf63f3cdb46ef3933b6e8b0627743",
+ "source_state": "REPRODUCED",
  "truncated_in_v1": false,
  "jurisdiction": "EU",
- "change_since_oj": "NOT_CHECKED",
+ "change_since_oj": "AMENDED",
  "change_edits": null,
- "sha256_current": "",
+ "sha256_current": "229a91ea5d56c12b572730257285d9661e9bf63f3cdb46ef3933b6e8b0627743",
  "agent_register_kinds": [],
  "predicate_shortlist": false,
  "related_axes": [],
@@ -28,7 +28,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Application of the classification rules shall be governed by the intended purpose of the devices.\n3.2."
+   "text": "Application of the classification rules shall be governed by the intended purpose of the devices. 3.2."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VIII/p2/s3",
@@ -38,7 +38,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Accessories for a medical device and for a product listed in Annex XVI shall be classified in their own right separately from the device with which they are used.\n3.3."
+   "text": "Software, which drives a device or influences the use of a device, shall fall within the same class as the device."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VIII/p2/s4",
@@ -48,7 +48,7 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "Software, which drives a device or influences the use of a device, shall fall within the same class as the device."
+   "text": "If the software is independent of any other device, it shall be classified in its own right. 3.4."
   },
   {
    "obligation_id": "EU-mdr-2017:annex-VIII/p2/s5",
@@ -58,27 +58,17 @@
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If the software is independent of any other device, it shall be classified in its own right.\n3.4."
+   "text": "If the device is not intended to be used solely or principally in a specific part of the body, it shall be considered and classified on the basis of the most critical specified use. 3.5."
   },
   {
-   "obligation_id": "EU-mdr-2017:annex-VIII/p2/s6",
+   "obligation_id": "EU-mdr-2017:annex-VIII/p2/s8",
    "paragraph": "2",
    "addressee": "UNRESOLVED",
    "modality": "duty",
    "evidence_kind": "UNTRIAGED",
    "rule": "no-rule-matched",
    "status": "DRAFT",
-   "text": "If the device is not intended to be used solely or principally in a specific part of the body, it shall be considered and classified on the basis of the most critical specified use.\n3.5."
-  },
-  {
-   "obligation_id": "EU-mdr-2017:annex-VIII/p2/s9",
-   "paragraph": "2",
-   "addressee": "UNRESOLVED",
-   "modality": "duty",
-   "evidence_kind": "UNTRIAGED",
-   "rule": "no-rule-matched",
-   "status": "DRAFT",
-   "text": "Whether the interruption of use or the removal is temporary shall be established in relation to the duration of the use prior to and after the period when the use is interrupted or the device removed; and\n(b)\nthe accumulated use of a device that is intended by the manufacturer to be replaced immediately with another of the same type.\n3.7."
+   "text": "Whether the interruption of use or the removal is temporary shall be established in relation to the duration of the use prior to and after the period when the use is interrupted or the device removed; and (b) the accumulated use of a device that is intended by the manufacturer to be replaced immediately with another of the same type. 3.7."
   }
  ],
  "door": "/api/evidence-bundle?provision=EU-mdr-2017:annex-VIII",
